@@ -235,6 +235,9 @@ window.rwFormFail=function(){var f=document.getElementById('f');var fe=f.querySe
 if(!fe){fe=document.createElement('div');fe.className='fer';fe.setAttribute('role','alert');fe.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0442b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>'+"We couldn't send your request."+'</b>'+"Please check your connection and try again, or email us at <a href=\"mailto:hello@ringwork.co\">hello@ringwork.co</a>."+'</div>';btn.insertAdjacentElement('afterend',fe)}
 fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')};
 </script>
+<style>
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+</style>
 </head>
 <body>
 <div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg>ringwork</div><div class="lbar"><i id="lbi"></i></div><div class="lpc" id="lpc">0%</div></div></div>
