@@ -829,7 +829,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).
  const lines=[`Free preview request`,`Name: ${v('nm')}`,`Business: ${v('biz')}`,`Website: ${v('site')}`,`Email: ${v('eml')}`,`Country: ${v('reg2')||'-'}`];
  const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
  if(CONTACT.formEndpoint){const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
-  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2')})});
+  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2'),page:'en',_replyto:v('eml'),_subject:'Free preview: '+v('biz')})});
    if(!r.ok)throw 0;ok.innerHTML=`Thank you, ${esc(first)}. Your request for ${esc(v('biz'))} is with your designer. Your preview arrives within 24 hours.`;ok.classList.add('on');$('f').reset()}
   catch(_){err.textContent='That didn\'t send. Check your connection and try again'+(CONTACT.whatsapp?', or message us on WhatsApp.':'.')}
   btn.disabled=false;btn.textContent='Request my free preview';return}

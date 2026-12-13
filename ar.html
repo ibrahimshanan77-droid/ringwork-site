@@ -863,7 +863,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).
  const lines=[`طلب معاينة مجانية`,`الاسم: ${v('nm')}`,`النشاط: ${v('biz')}`,`الموقع: ${v('site')}`,`البريد: ${v('eml')}`,`الدولة: ${v('reg2')||'-'}`];
  const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
  if(CONTACT.formEndpoint){const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;btn.textContent='جارٍ الإرسال…';
-  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2')})});
+  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2'),page:'ar',_replyto:v('eml'),_subject:'Free preview (AR): '+v('biz')})});
    if(!r.ok)throw 0;ok.innerHTML=`شكرًا ${esc(first)}. وصل طلب ${esc(v('biz'))} إلى مصمّمك، وستصلك المعاينة خلال 24 ساعة.`;ok.classList.add('on');$('f').reset()}
   catch(_){err.textContent='لم يتم الإرسال. تحقق من اتصالك وحاول مجددًا'+(CONTACT.whatsapp?'، أو راسلنا على واتساب.':'.')}
   btn.disabled=false;btn.textContent='اطلب معاينتي المجانية';return}

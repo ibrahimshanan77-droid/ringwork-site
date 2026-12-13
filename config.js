@@ -6,6 +6,6 @@
 window.RINGWORK_CONTACT = {
   whatsapp: '',
   email: 'hello@ringwork.co',
-  formEndpoint: '',
+  formEndpoint: 'https://formspree.io/f/xgaykepa',
   booking: 'https://cal.com/ringwork/website'
 };
