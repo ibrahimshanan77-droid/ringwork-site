@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://ringwork.co/ar.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d2925">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0d2925">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0d2925">
 <meta name="claude:search" content="Website for Ringwork, a web design studio that redesigns outdated websites for local service businesses and looks after them for a monthly fee. A looping film in the hero shows old websites breaking apart and rebuilding, followed by a word-by-word statement, recent redesigns, the studio in numbers, a today versus with us comparison, services, optional smart tools, pricing, questions and a private preview form. Warm off-white with deep teal and coral, very large type, like a modern creative agency site.">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ar" href="ar.html">
@@ -286,10 +286,11 @@ fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classLi
   requestAnimationFrame(upd)};
  function finish(){if(window.rwReady)return;window.rwReady=true;setTimeout(()=>{document.getElementById('ldr').classList.add('out');h.classList.remove('lding');dispatchEvent(new Event('rw:ready'))},220)}
  requestAnimationFrame(upd);
- document.addEventListener('DOMContentLoaded',()=>{const L=[...document.images].filter(i=>i.loading!=='lazy');imgs=L.length;L.forEach(i=>{if(i.complete)imgsDone++;else{i.addEventListener('load',()=>imgsDone++);i.addEventListener('error',()=>imgsDone++)}})});
- if(document.fonts)document.fonts.ready.then(()=>fonts=1);
- addEventListener('load',()=>done=true);
- setTimeout(()=>done=true,7000);}
+ let loaded=false,listed=false;const chk=()=>{if(loaded&&fonts&&listed&&imgsDone>=imgs)done=true};
+ document.addEventListener('DOMContentLoaded',()=>{const L=[...document.images];imgs=L.length;L.forEach(i=>{if(i.loading==='lazy')i.loading='eager';if(i.complete)imgsDone++;else{const d=()=>{imgsDone++;chk()};i.addEventListener('load',d);i.addEventListener('error',d)}});listed=true;chk()});
+ if(document.fonts)document.fonts.ready.then(()=>{fonts=1;chk()});else fonts=1;
+ addEventListener('load',()=>{loaded=true;chk()});
+ setTimeout(()=>done=true,12000);}
 </script>
 
 <style>
@@ -796,7 +797,7 @@ form.f{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);b
 @media(max-width:900px){.fdx{grid-template-columns:1fr}.fpic{width:min(72%,300px)}.fpr{grid-template-columns:1fr}}
 </style>
 <section class="band" id="founder"><div class="w fdx">
-  <div class="fpw rv"><div class="fpic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="48.6" pathLength="360" stroke-dasharray="324 36" transform="rotate(-72 50 50)"/><circle class="pulse" cx="50" cy="1.4" r="3"/><circle class="dot" cx="50" cy="1.4" r="3"/></svg><img src="img/ibrahim-founder.webp?v=4" alt="Ibrahim Shanan، مؤسس Ringwork" width="400" height="400" loading="lazy" decoding="async"></div><div class="fpn"><b>Ibrahim Shanan</b><span>مؤسس <bdi>Ringwork</bdi></span></div></div>
+  <div class="fpw rv"><div class="fpic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="48.6" pathLength="360" stroke-dasharray="324 36" transform="rotate(-72 50 50)"/><circle class="pulse" cx="50" cy="1.4" r="3"/><circle class="dot" cx="50" cy="1.4" r="3"/></svg><img src="img/ibrahim-founder.webp?v=5" alt="Ibrahim Shanan، مؤسس Ringwork" width="400" height="400" loading="lazy" decoding="async"></div><div class="fpn"><b>Ibrahim Shanan</b><span>مؤسس <bdi>Ringwork</bdi></span></div></div>
   <div class="ftxt rv">
     <span class="fey">كلمة المؤسس</span>
     <h2>سمعتك بنيتها على أرض الواقع، ونحن نُظهرها على الإنترنت.</h2>
