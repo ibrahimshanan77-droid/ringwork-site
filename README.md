@@ -1,2 +1,3 @@
-# ringwork-site
-Ringwork website (ringwork.co)
+# Ringwork site
+
+Live at https://ringwork.co (GitHub Pages).

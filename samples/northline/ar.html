@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إصلاح المكيفات والمدافئ في كولومبوس | نورثلاين للتدفئة والتكييف</title>
+<meta name="description" content="نورثلاين للتدفئة والتكييف: إصلاح المكيفات والمدافئ في اليوم نفسه في كولومبوس، والسعر متفق عليه أولًا. موقع تجريبي من تصميم Ringwork.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111318'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%23ff5f2e'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A concept website by Ringwork for a fictional heating and air conditioning company in Columbus, Ohio. The hero is a large thermostat dial the visitor drags to their indoor temperature; the whole page warms or cools and the headline, likely cause and booking button change with it. Includes a repair-or-replace calculator, cooling and heating services with prices, a Comfort Plan, a visit timeline and booking. Crisp off-white and graphite with hot orange and cool blue, set in Onest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@300..800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, reassuring, a technician who explains things plainly.
+   IDEA: the page is the thermostat. Turn the dial and the whole page warms or cools.
+   COLOUR+TYPE: off-white and graphite, with hot orange and cool blue that only appear as temperature; Onest only.
+   LAYOUT: thermostat hero, a calculator that answers the big money question, split hot/cold services, graphite plan band. */
+:root{--bg:#f6f7f9;--white:#fff;--ink:#111318;--g2:#2a2f37;--mute:#5d6470;--line:#e3e6eb;--hot:#ff5f2e;--hot2:#ffb27a;--cold:#2f86ff;--cold2:#a9d1ff;--acc:#ff5f2e;--acc2:#ffb27a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Onest",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,66px)}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font:600 16px "Onest",sans-serif;text-decoration:none;border:0;cursor:pointer;white-space:nowrap;transition:transform .2s,background .4s,box-shadow .4s}
+.btn:hover{transform:translateY(-2px)}
+.btn.k{background:var(--ink);color:#fff}
+.btn.c{background:var(--acc);color:#fff;box-shadow:0 16px 34px -16px var(--acc)}
+.btn.l{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--mute);max-width:34em}
+.num{font-variant-numeric:tabular-nums}
+
+nav{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(17,19,24,.06)}
+nav .w{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px "Onest";letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo svg{width:32px;height:32px}
+.lk{display:flex;gap:26px;font-size:15px;font-weight:500}
+.lk a{text-decoration:none;color:var(--mute)}.lk a:hover{color:var(--ink)}
+.ph{font-weight:600;font-size:15px;text-decoration:none}
+nav .btn{min-height:46px;padding:0 20px;font-size:15px;border-radius:13px}
+@media(max-width:980px){.lk,.ph{display:none}}
+
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.glow{position:absolute;inset:-10%;pointer-events:none;transition:opacity .6s}
+.hero .w{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,4vw,70px);align-items:center;padding-top:clamp(32px,4vw,64px);padding-bottom:clamp(60px,7vw,110px)}
+.live{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;color:var(--g2);background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:99px;padding:7px 15px 7px 11px;backdrop-filter:blur(8px)}
+.live i{width:9px;height:9px;border-radius:50%;background:#1fb36b;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,179,107,.55)}70%{box-shadow:0 0 0 9px rgba(31,179,107,0)}100%{box-shadow:0 0 0 0 rgba(31,179,107,0)}}
+.hero h1{font-size:clamp(44px,5.5vw,84px);letter-spacing:-.05em;line-height:.98;margin:24px 0 20px}
+.hero h1 span{display:block}
+.hero h1 .t2{display:block;color:var(--acc);transition:color .4s}
+.sub{font-size:clamp(18px,1.5vw,21px);color:var(--g2);max-width:30em;min-height:3.2em}
+.cause{display:flex;gap:12px;align-items:flex-start;margin-top:26px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:34em}
+.cause svg{width:24px;height:24px;flex:none;color:var(--acc);margin-top:2px;transition:color .4s}
+.cause b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.cause span{font-weight:600}
+.ct{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.mini{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:26px;font-size:15px;color:var(--mute)}
+.mini b{color:var(--ink)}
+
+.dialw{position:relative;justify-self:center;width:min(100%,470px)}
+.dial{display:block;width:100%;height:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 40px 60px rgba(17,19,24,.22))}
+.dial:active{cursor:grabbing}
+.dial:focus-visible{outline:none}
+.dial:focus-visible .face{stroke:var(--acc);stroke-width:4}
+.dial .tick{stroke:#3a414c;stroke-width:3;stroke-linecap:round;transition:stroke .15s}
+.dial .tick.m{stroke-width:4}
+.dial .tick.on{stroke:var(--acc)}
+.dial text{font-family:"Onest";fill:#fff}
+.dctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px}
+.dctl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);font:500 26px "Onest";color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.dctl button:hover{border-color:var(--ink)}
+.dctl span{font-size:14px;color:var(--mute);min-width:12em;text-align:center}
+@media(max-width:920px){.hero .w{grid-template-columns:1fr}.hero h1{min-height:0}.sub{min-height:0}.dialw{order:-1;width:min(84%,380px)}}
+
+.strip{background:var(--ink);color:#d9dde3}
+.strip .w{display:flex;justify-content:space-between;gap:14px 30px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px;font-size:15px;font-weight:500}
+.strip span{display:flex;align-items:center;gap:10px}
+.strip svg{width:18px;height:18px;color:var(--hot2)}
+
+section{padding:clamp(80px,10vw,140px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap;margin-bottom:clamp(36px,4.5vw,64px)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cin,.cout{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.seg{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:30px}
+.seg button{flex:1;border:0;background:none;border-radius:11px;padding:11px 8px;font:600 15px "Onest";color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 2px 10px -4px rgba(17,19,24,.25)}
+.rg{margin-bottom:30px}
+.rg label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-bottom:12px}
+.rg label b{font-size:30px;letter-spacing:-.03em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--line) var(--p,50%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--ink);cursor:pointer}
+input[type=range]:focus-visible{outline:3px solid var(--acc);outline-offset:6px}
+.rule{font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:20px}
+.cout{background:var(--ink);color:#fff;display:flex;flex-direction:column}
+.cout .k{font-size:15px;color:#9aa3af;font-weight:500}
+.verdict{font-size:clamp(56px,6.4vw,96px);font-weight:700;letter-spacing:-.055em;line-height:1;margin:10px 0 18px;transition:color .3s}
+.verdict.rep{color:#7ee0a8}.verdict.new{color:var(--hot2)}
+.why{font-size:18px;color:#d2d7de;max-width:28em}
+.meter{margin:30px 0 10px;position:relative;height:14px;border-radius:9px;background:#262b33;overflow:visible}
+.meter i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#7ee0a8,#ffd166,#ff7a45);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.meter s{position:absolute;left:50%;top:-8px;bottom:-8px;width:2px;background:#fff;text-decoration:none}
+.mlab{display:flex;justify-content:space-between;font-size:13px;color:#9aa3af}
+.cout .btn{margin-top:auto;align-self:flex-start}
+.cout .sp{height:28px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+
+/* services split */
+.split{display:grid;grid-template-columns:1fr 1fr;border-radius:32px;overflow:hidden}
+.side{padding:clamp(28px,4vw,56px);color:#fff;position:relative}
+.side.cool{background:linear-gradient(160deg,#2f86ff,#1559d6)}
+.side.heat{background:linear-gradient(160deg,#ff7a45,#e8471c)}
+.side h3{font-size:clamp(34px,3.6vw,52px);letter-spacing:-.045em;line-height:1}
+.side p{opacity:.85;margin:12px 0 26px;font-size:18px;max-width:24em}
+.svc{display:grid;gap:0}
+.svc div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.25);font-size:18px;font-weight:500}
+.svc div span:last-child{font-weight:700;white-space:nowrap}
+.svc small{font-weight:400;opacity:.75;margin-right:6px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+
+/* plan */
+.plan{background:var(--ink);color:#fff}
+.plan .lead{color:#aab2bd}
+.pg{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.perk{background:#1b1f26;border-radius:22px;padding:22px}
+.perk b{display:block;font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1;margin-bottom:10px;background:linear-gradient(90deg,var(--cold2),var(--hot2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.perk span{color:#c7cdd5;font-size:16px}
+.pc{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(26px,3vw,40px)}
+.pc .lbl{font-weight:600;color:var(--mute);font-size:15px}
+.pc .amt{font-size:clamp(60px,6vw,88px);font-weight:700;letter-spacing:-.055em;line-height:1;margin:8px 0 4px}
+.pc .amt small{font-size:18px;letter-spacing:0;font-weight:500;color:var(--mute);margin-left:6px}
+.pc .n{color:var(--mute);margin-bottom:24px}
+.pc .btn{width:100%}
+@media(max-width:900px){.pg{grid-template-columns:1fr}}
+@media(max-width:480px){.perks{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--cold),var(--hot))}
+.st{position:relative}
+.st .tm{display:inline-flex;align-items:center;height:56px;padding:0 18px;border-radius:99px;background:var(--white);border:1.5px solid var(--line);font-weight:700;font-size:18px;letter-spacing:-.02em;position:relative}
+.st h3{margin:22px 0 8px}
+.st p{color:var(--mute);font-size:16px}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr;row-gap:36px}.tl::before{display:none}}
+@media(max-width:520px){.tl{grid-template-columns:1fr}}
+
+/* reviews */
+.rv{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
+.score{font-size:clamp(110px,14vw,200px);font-weight:700;letter-spacing:-.07em;line-height:.85}
+.score+p{color:var(--mute);margin-top:14px}
+.quotes{display:grid;gap:16px}
+.q{background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px 28px}
+.q p{font-size:20px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
+.q div{margin-top:14px;font-size:15px;color:var(--mute)}
+.q div b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:900px){.rv{grid-template-columns:1fr}}
+
+/* booking */
+.book{background:var(--white);border-top:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,80px);align-items:start}
+.form{background:var(--bg);border-radius:28px;padding:clamp(22px,3vw,38px)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:600;margin-bottom:10px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1.5px solid var(--line);background:var(--white);border-radius:12px;padding:10px 15px;font:500 15px "Onest";cursor:pointer;color:var(--ink)}
+.opts button:hover{border-color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slots button{display:flex;flex-direction:column;align-items:flex-start;line-height:1.3;min-width:130px}
+.slots small{font-size:12px;opacity:.7}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:block;font-weight:600;font-size:15px}
+.form input{display:block;width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--white);border-radius:13px;padding:13px 14px;font:400 16px "Onest";color:var(--ink)}
+.form input:focus{border-color:var(--ink);outline:none}
+.err{color:#d8381a;font-size:14px;font-weight:600;min-height:22px;margin:10px 0 4px}
+.form .btn{width:100%}
+.ok{display:none;text-align:center;padding:20px 0}
+.ok svg{width:76px;height:76px;margin-bottom:14px}
+.ok h3{font-size:32px}
+.ok .sum{background:var(--white);border-radius:16px;padding:18px;margin:20px 0;text-align:left;display:grid;gap:6px}
+.ok p{color:var(--mute);font-size:14px}
+.call{margin-top:30px;display:flex;align-items:center;gap:16px;background:var(--ink);color:#fff;border-radius:22px;padding:20px 22px;text-decoration:none}
+.call svg{width:46px;height:46px;flex:none}
+.call b{display:block;font-size:24px;letter-spacing:-.02em}
+.call span{font-size:14px;color:#aab2bd}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+@media(max-width:520px){.fl{grid-template-columns:1fr}}
+
+.faq{max-width:900px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:clamp(19px,1.8vw,22px);font-weight:600;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;transition:transform .3s;color:var(--hot)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:var(--mute);max-width:46em}
+
+footer{background:var(--ink);color:#fff;padding:clamp(60px,8vw,100px) 0 30px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.ft h4{margin:0 0 10px;font-size:14px;color:#9aa3af;font-weight:500}
+.ft p,.ft a{font-size:16px;line-height:1.8;text-decoration:none;color:#dfe3e8}
+.wm{display:flex;align-items:center;gap:.2em;font-size:clamp(56px,11vw,168px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:clamp(50px,7vw,90px) 0 30px}
+.wm svg{width:.8em;height:.8em;flex:none}
+.fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:#9aa3af;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.fb a{color:#fff}
+@media(max-width:800px){.ft{grid-template-columns:1fr}}
+
+.mbar{display:none}
+@media(max-width:700px){.mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:var(--ink);padding:8px;border-radius:20px;box-shadow:0 16px 40px -10px rgba(0,0,0,.5)}.mbar .btn{min-height:48px;padding:0 10px}.mbar .btn.l{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}body{padding-bottom:78px}}
+.in{opacity:0;transform:translateY(20px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+@keyframes up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.in{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+
+<style>
+/* Arabic version */
+[dir=rtl] *{letter-spacing:0!important}
+[dir=rtl] body{line-height:1.8}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.3}
+[dir=rtl] h3,[dir=rtl] h4{line-height:1.45}
+[dir=rtl] .logo{margin-right:0;margin-left:auto;direction:ltr}
+.lng{font-weight:600;font-size:14px;text-decoration:none;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;white-space:nowrap;opacity:.85;transition:opacity .2s}
+.lng:hover{opacity:1}
+bdi{unicode-bidi:isolate}
+</style>
+<style>
+[dir=rtl] *:not(svg):not(svg *){font-family:"Onest","IBM Plex Sans Arabic",system-ui,sans-serif}
+[dir=rtl] svg text{font-family:"Onest","IBM Plex Sans Arabic",sans-serif}
+[dir=rtl] .num{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .tm.num{text-align:right}
+[dir=rtl] .wm{direction:ltr}
+</style>
+
+<!-- Local SEO: business details and FAQ for Google and AI search -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "نورثلاين للتدفئة والتكييف", "alternateName": ["Northline Heating and Air"], "telephone": "+1-614-555-0142", "priceRange": "$$", "areaServed": {"@type": "City", "name": "Columbus, Ohio"}, "address": {"@type": "PostalAddress", "addressLocality": "Columbus", "addressRegion": "OH", "addressCountry": "US"}, "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AC repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Furnace repair"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AC and furnace installation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Heating and cooling maintenance plan"}}], "openingHours": "Mo-Su 00:00-23:59"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "كم تكلّف الزيارة؟", "acceptedAnswer": {"@type": "Answer", "text": ""}}, {"@type": "Question", "name": "هل تأخذون أكثر في الليل أو في العطل؟", "acceptedAnswer": {"@type": "Answer", "text": ""}}, {"@type": "Question", "name": "هل ستحاولون فقط بيعي نظامًا جديدًا؟", "acceptedAnswer": {"@type": "Answer", "text": ""}}, {"@type": "Question", "name": "هل توفرون التقسيط على الأنظمة الجديدة؟", "acceptedAnswer": {"@type": "Answer", "text": ""}}]}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#111318"/><path d="M16 5l7 16-7-4z" fill="#ff5f2e"/><path d="M16 5l-7 16 7-4z" fill="#2f86ff"/><circle cx="16" cy="24.5" r="1.8" fill="#fff"/></symbol>
+  <symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav aria-label="Main"><div class="w">
+  <a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Northline</a>
+  <div class="lk"><a href="#calc">إصلاح أم استبدال</a><a href="#services">الخدمات</a><a href="#plan">خطة الراحة</a><a href="#reviews">التقييمات</a></div>
+  <a class="lng" href="index.html" lang="en" hreflang="en">English</a>
+  <a class="ph" href="tel:+16145550142"><bdi dir="ltr">(614) 555-0142</bdi></a>
+  <a class="btn k" href="#book">احجز زيارة</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="glow" id="glow"></div>
+  <div class="w">
+    <div>
+      <div class="live in"><i></i><span>6 فنيين في جولات داخل كولومبوس الآن</span></div>
+      <h1 class="in d1" aria-live="polite"><span id="h1a">الجو حار في البيت؟</span><span class="t2" id="h1b">يعود باردًا قبل الليل.</span></h1>
+      <p class="sub in d2" id="sub">إصلاح المكيفات في كل كولومبوس. فني عند بابك اليوم، والسعر متفق عليه قبل بدء أي عمل.</p>
+      <div class="cause in d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div><b>السبب الأرجح</b><span id="cause">نقص غاز التبريد، أو مكثف تالف، أو ملف متجمد. معظمها يُصلَح من الزيارة الأولى.</span></div></div>
+      <div class="ct in d4"><a class="btn c" href="#book" id="cta">احجز زيارة اليوم</a><a class="btn l" href="tel:+16145550142">اتصل <bdi dir="ltr">(614) 555-0142</bdi></a></div>
+      <div class="mini in d4"><span><b>4.9</b> على Google من 640 تقييمًا</span><span><b>أقرب موعد</b> <span id="slot">اليوم، 2 إلى 4 مساءً</span></span></div>
+    </div>
+    <div class="dialw in d2">
+      <svg class="dial" id="dial" viewBox="0 0 400 400" role="slider" tabindex="0" aria-label="درجة الحرارة داخل بيتك" aria-valuemin="50" aria-valuemax="95" aria-valuenow="84" aria-valuetext="84 درجة">
+        <defs>
+          <radialGradient id="face" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#2b313a"/><stop offset="1" stop-color="#101318"/></radialGradient>
+          <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe3e8"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="url(#rim)"/>
+        <circle class="face" cx="200" cy="200" r="174" fill="url(#face)"/>
+        <g id="ticks"></g>
+        <circle id="knob" r="11" fill="#fff" stroke="#101318" stroke-width="3"/>
+        <text x="200" y="150" text-anchor="middle" font-size="17" fill="#9aa3af" style="fill:#9aa3af">داخل البيت الآن</text>
+        <text id="tv" x="206" y="238" text-anchor="middle" font-size="104" font-weight="600" letter-spacing="-5">84°</text>
+        <text id="tg" x="200" y="280" text-anchor="middle" font-size="18" font-weight="600">تبريد إلى &#x2066;72°&#x2069;</text>
+      </svg>
+      <div class="dctl"><button type="button" id="dn" aria-label="خفض الحرارة">−</button><span id="hint">أدِر القرص إلى درجة حرارتك</span><button type="button" id="up" aria-label="رفع الحرارة">+</button></div>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="w">
+  <span><svg><use href="#ck"/></svg>السعر متفق عليه قبل بدء العمل</span>
+  <span><svg><use href="#ck"/></svg>بلا رسوم إضافية في الليل أو العطل</span>
+  <span><svg><use href="#ck"/></svg>مواعيد وصول ضمن ساعتين</span>
+  <span><svg><use href="#ck"/></svg>ضمان سنة على كل إصلاح</span>
+</div></div>
+
+<section id="calc"><div class="w">
+  <div class="sh"><h2>تُصلحه،<br>أم تستبدله؟</h2><p class="lead">السؤال الذي يطرحه كل صاحب بيت عندما يتعطل نظام قديم. حرّك المؤشرات واحصل على الجواب نفسه الذي يعطيه فنيونا.</p></div>
+  <div class="calc">
+    <div class="cin">
+      <div class="seg" id="sys" role="group" aria-label="نوع النظام"><button type="button" data-v="AC" aria-pressed="true">مكيف</button><button type="button" data-v="Furnace" aria-pressed="false">مدفأة مركزية</button><button type="button" data-v="Heat pump" aria-pressed="false">مضخة حرارية</button></div>
+      <div class="rg"><label for="age">كم عمره؟ <b class="num"><span id="agev">12</span> سنة</b></label><input id="age" type="range" min="1" max="25" value="12"></div>
+      <div class="rg"><label for="cost">تكلفة الإصلاح <b class="num"><span id="costv">650</span>$</b></label><input id="cost" type="range" min="100" max="3000" step="50" value="650"></div>
+      <p class="rule"><b>قاعدة الـ 5,000:</b> اضرب عمر النظام في تكلفة الإصلاح. أقل من 5,000؟ أصلحه. أكثر من 5,000؟ النظام الجديد يوفّر عليك المال غالبًا.</p>
+    </div>
+    <div class="cout" aria-live="polite">
+      <div class="k">جوابنا الصريح</div>
+      <div class="verdict" id="verd">استبدله.</div>
+      <p class="why" id="why"></p>
+      <div class="meter"><i id="mfill"></i><s></s></div>
+      <div class="mlab"><span>0</span><span>5,000</span><span>10,000+</span></div>
+      <div class="sp"></div>
+      <a class="btn c" href="#book" id="calcBtn">احصل على عرض سعر مجاني للاستبدال</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="w">
+  <div class="sh"><h2>تبريد وتدفئة،<br>والسعر واضح مسبقًا.</h2><p class="lead">كل زيارة تبدأ بتشخيص وسعر ثابت. توافق أنت قبل أن نمسك أي أداة.</p></div>
+  <div class="split">
+    <div class="side cool"><h3>التبريد</h3><p>مكيفات ومضخات حرارية تتوقف في أحرّ يوم في السنة.</p>
+      <div class="svc"><div><span>إصلاح المكيف</span><span><small>من</small>$149</span></div><div><span>تعبئة غاز التبريد</span><span><small>من</small>$229</span></div><div><span>صيانة دورية للمكيف</span><span><small>من</small>$89</span></div><div><span>مكيف جديد مع التركيب</span><span><small>من</small>$4,900</span></div></div></div>
+    <div class="side heat"><h3>التدفئة</h3><p>مدافئ وغلايات تتوقف في أبرد ليلة.</p>
+      <div class="svc"><div><span>إصلاح المدفأة</span><span><small>من</small>$149</span></div><div><span>إصلاح الشرارة أو الحساس</span><span><small>من</small>$189</span></div><div><span>صيانة دورية للمدفأة</span><span><small>من</small>$89</span></div><div><span>مدفأة جديدة مع التركيب</span><span><small>من</small>$3,800</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="plan" id="plan"><div class="w pg">
+  <div>
+    <h2>خطة الراحة.</h2>
+    <p class="lead" style="margin:20px 0 36px">صيانتان في السنة تعنيان أن نظامك لن يتعطل في اليوم الذي تحتاجه فيه أكثر.</p>
+    <div class="perks">
+      <div class="perk"><b>2</b><span>صيانة في السنة، في الربيع والخريف</span></div>
+      <div class="perk"><b>اليوم نفسه</b><span>أولوية في الحجز عند أي عطل</span></div>
+      <div class="perk"><b>15%</b><span>خصم على كل إصلاح</span></div>
+      <div class="perk"><b>$0</b><span>رسوم إضافية، أبدًا</span></div>
+    </div>
+  </div>
+  <div class="pc">
+    <div class="lbl">خطة الراحة</div>
+    <div class="amt num">$19<small>شهريًا</small></div>
+    <p class="n">تغطي نظام تدفئة واحدًا ونظام تبريد واحدًا. ألغِ متى شئت.</p>
+    <a class="btn k" href="#book">اشترك في خطة الراحة</a>
+  </div>
+</div></section>
+
+<section id="how"><div class="w">
+  <div class="sh"><h2>الزيارة، من البداية إلى النهاية.</h2><p class="lead">تعرف دائمًا من القادم، ومتى، وكم ستكلّف.</p></div>
+  <div class="tl">
+    <div class="st"><div class="tm num">8:02 ص</div><h3>تحجز عبر الإنترنت</h3><p>اختر موعدًا من ساعتين في أقل من دقيقة، ليلًا أو نهارًا.</p></div>
+    <div class="st"><div class="tm num">8:03 ص</div><h3>نؤكد برسالة نصية</h3><p>موعدك، واسم الفني وصورته.</p></div>
+    <div class="st"><div class="tm num">10:24 ص</div><h3>الفني في الطريق</h3><p>رسالة بموعد الوصول المباشر قبل 30 دقيقة.</p></div>
+    <div class="st"><div class="tm num">10:55 ص</div><h3>سعر ثابت، ثم العمل</h3><p>تشخيص، وسعر واضح على جهازه اللوحي، وموافقتك أولًا.</p></div>
+  </div>
+</div></section>
+
+<section id="reviews" style="padding-top:0"><div class="w rv">
+  <div><div class="score num">4.9</div><p>من 640 تقييمًا على Google في كولومبوس ودبلن وويسترفيل.</p></div>
+  <div>
+    <div class="quotes">
+      <div class="q"><p>تعطّل المكيف وسط موجة حر. حجزت الساعة 7 صباحًا وأُصلح بحلول 11. أراني المكثف المحترق والسعر قبل أن يلمس أي شيء.</p><div><b>جيسيكا م.</b>، دبلن</div></div>
+      <div class="q"><p>نصحوني بإصلاح مدفأتي التي عمرها 9 سنوات بدل أن يبيعوني واحدة جديدة. لهذا سأتعامل معهم مدى الحياة.</p><div><b>روبرت ك.</b>، ويسترفيل</div></div>
+    </div>
+    <p class="note">تقييمات نموذجية كُتبت لهذا الموقع التجريبي.</p>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="w bk">
+  <div>
+    <h2>احجز زيارة.</h2>
+    <p class="lead" style="margin-top:18px">اختر المشكلة وموعدًا يناسبك. سنرسل لك رسالة تأكيد خلال دقائق.</p>
+    <a class="call" href="tel:+16145550142"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#ff5f2e"/><path d="M18 14l4 1 2 6-3 2a14 14 0 006 6l2-3 6 2 1 4c0 2-2 4-4 4-11 0-20-9-20-20 0-2 2-4 4-4" fill="#fff"/></svg><div><b><bdi dir="ltr">(614) 555-0142</bdi></b><span>أشخاص حقيقيون، على مدار 24 ساعة</span></div></a>
+  </div>
+  <div class="form">
+    <form id="bf" novalidate>
+      <fieldset><legend>ما المشكلة؟</legend><div class="opts" id="opP"></div></fieldset>
+      <fieldset><legend>اختر موعدًا</legend><div class="opts slots" id="opS"></div></fieldset>
+      <div class="fl"><label>اسمك<input id="fn" autocomplete="name"></label><label>رقم الجوال<input id="fp" type="tel" inputmode="tel" autocomplete="tel"></label></div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn k" type="submit">احجز زيارتي</button>
+    </form>
+    <div class="ok" id="ok" aria-live="polite">
+      <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#111318"/><path d="M23 39l10 10 20-22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>تم الحجز.</h3>
+      <div class="sum" id="sum"></div>
+      <p>هذا موقع تجريبي، لذلك لم يُرسَل أي حجز.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w">
+  <div class="sh"><h2>أسئلة يطرحها الناس.</h2></div>
+  <div class="faq">
+    <details><summary>كم تكلّف الزيارة؟</summary><p>التشخيص بـ 79$، ومجاني إذا وافقت على الإصلاح. تحصل على سعر ثابت قبل بدء أي عمل، فلا مفاجآت في الفاتورة.</p></details>
+    <details><summary>هل تأخذون أكثر في الليل أو في العطل؟</summary><p>لا. الأسعار نفسها على مدار 24 ساعة، 7 أيام في الأسبوع، والعطل الرسمية ضمنها.</p></details>
+    <details><summary>هل ستحاولون فقط بيعي نظامًا جديدًا؟</summary><p>لا. فنيونا يستخدمون قاعدة الـ 5,000 أعلاه. إن كان الإصلاح أفضل لك سنخبرك، حتى لو كان العمل أصغر بالنسبة لنا.</p></details>
+    <details><summary>هل توفرون التقسيط على الأنظمة الجديدة؟</summary><p>نعم، بدفعات شهرية وموافقة خلال دقائق. اسأل الفني أو اذكر ذلك عند الحجز.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="w">
+  <div class="ft">
+    <div><a class="logo" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Northline</a><p style="margin-top:12px;max-width:24em">التدفئة والتكييف لبيوت كولومبوس منذ 2004.</p></div>
+    <div><h4>اتصل أو راسلنا</h4><a href="tel:+16145550142"><bdi dir="ltr">(614) 555-0142</bdi></a><p>نعمل 24 ساعة، كل يوم</p></div>
+    <div><h4>مناطق الخدمة</h4><p>كولومبوس، دبلن، ويسترفيل، هيليارد، غروف سيتي، غاهانا</p></div>
+  </div>
+  <div class="wm" aria-label="Northline"><svg aria-hidden="true"><use href="#logo"/></svg><span aria-hidden="true">Northline</span></div>
+  <div class="fb"><span>موقع تجريبي من تصميم <a href="../../ar.html">Ringwork</a>. نورثلاين للتدفئة والتكييف شركة خيالية، والتقييمات والأرقام محتوى نموذجي.</span><span>مرخّصون ومؤمَّنون</span></div>
+</div></footer>
+
+<div class="mbar"><a class="btn l" href="tel:+16145550142">اتصل الآن</a><a class="btn c" href="#book">احجز زيارة</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MIN=50,MAX=95,TARGET=72,A0=-135,A1=135,R=155,C=200;
+let T=reduce?84:72,mode='';
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const HOT=[255,95,46],HOT2=[255,178,122],COLD=[47,134,255],COLD2=[169,209,255],GREY=[42,47,55];
+const ang=t=>A0+(t-MIN)/(MAX-MIN)*(A1-A0);
+const pt=(a,r)=>{const rad=(a-90)*Math.PI/180;return[C+Math.cos(rad)*r,C+Math.sin(rad)*r]};
+(()=>{let h='';for(let i=0;i<=60;i++){const a=A0+i*(A1-A0)/60,m=i%10===0,[x1,y1]=pt(a,m?138:143),[x2,y2]=pt(a,162);h+=`<line class="tick${m?' m':''}" data-t="${(MIN+i*(MAX-MIN)/60).toFixed(2)}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}"/>`}$('ticks').innerHTML=h})();
+const ticks=[...document.querySelectorAll('.tick')];
+const MODES={
+ hot:{a:'الجو حار في البيت؟',b:'يعود باردًا قبل الليل.',s:'إصلاح المكيفات في كل كولومبوس. فني عند بابك اليوم، والسعر متفق عليه قبل بدء أي عمل.',c:'نقص غاز التبريد، أو مكثف تالف، أو ملف متجمد. معظمها يُصلَح من الزيارة الأولى.',cta:'احجز إصلاح المكيف اليوم',p:'المكيف لا يبرّد'},
+ cold:{a:'الجو بارد في البيت؟',b:'يعود دافئًا قبل الليل.',s:'إصلاح المدافئ والمضخات الحرارية في كل كولومبوس. فني عند بابك اليوم، والسعر متفق عليه أولًا.',c:'حساس لهب متسخ، أو شرارة تالفة، أو مفتاح حماية مفصول. يُصلح عادة في اليوم نفسه.',cta:'احجز إصلاح التدفئة اليوم',p:'التدفئة لا تعمل'},
+ ok:{a:'مرتاح اليوم؟',b:'حافظ على ذلك.',s:'صيانتان في السنة توقفان العطل قبل حدوثه، بأقل من دولار في اليوم.',c:'لا مشكلة الآن. معظم الأعطال تبدأ بقطعة تتآكل بصمت.',cta:'شاهد خطة الراحة',p:'صيانة دورية'}};
+function set(t,fromUser){T=Math.max(MIN,Math.min(MAX,Math.round(t)));
+ const h=Math.max(0,Math.min(1,(T-TARGET)/14)),c=Math.max(0,Math.min(1,(TARGET-T)/14));
+ const acc=h>0?mix(GREY,HOT,Math.min(1,h*2.2)):c>0?mix(GREY,COLD,Math.min(1,c*2.2)):GREY;
+ const acc2=h>0?HOT2:c>0?COLD2:[200,205,212];
+ const r=document.documentElement.style;r.setProperty('--acc',`rgb(${acc})`);r.setProperty('--acc2',`rgb(${acc2})`);
+ const g=h>0?[HOT,HOT2,h]:[COLD,COLD2,c];
+ const nar=innerWidth<920;$('glow').style.background=`radial-gradient(${nar?'70% 34% at 50% 22%':'42% 52% at 78% 46%'},rgba(${g[0]},${.55*g[2]}),transparent 70%),radial-gradient(${nar?'60% 26% at 80% 34%':'38% 46% at 66% 70%'},rgba(${g[1]},${.6*g[2]}),transparent 70%),radial-gradient(30% 40% at 12% 8%,rgba(${g[1]},${.35*g[2]}),transparent 70%)`;
+ const a=ang(T),[kx,ky]=pt(a,R);$('knob').setAttribute('cx',kx.toFixed(1));$('knob').setAttribute('cy',ky.toFixed(1));
+ const lo=Math.min(T,TARGET),hi=Math.max(T,TARGET);ticks.forEach(el=>{const v=+el.dataset.t;el.classList.toggle('on',v>=lo-.01&&v<=hi+.01&&T!==TARGET)});
+ $('tv').textContent=T+'°';const tg=$('tg');tg.textContent=T>TARGET+1?`تبريد إلى \u2066${TARGET}°\u2069`:T<TARGET-1?`تدفئة إلى \u2066${TARGET}°\u2069`:'في الدرجة المثالية';tg.style.fill=T>TARGET+1||T<TARGET-1?`rgb(${mix(acc,[255,255,255],.25)})`:'#7ee0a8';
+ const d=$('dial');d.setAttribute('aria-valuenow',T);d.setAttribute('aria-valuetext',T+' درجة');
+ const m=T>=TARGET+4?'hot':T<=TARGET-4?'cold':'ok';
+ if(m!==mode){mode=m;const o=MODES[m];$('h1a').textContent=o.a;$('h1b').textContent=o.b;$('sub').textContent=o.s;$('cause').textContent=o.c;$('cta').textContent=o.cta;$('cta').href=m==='ok'?'#plan':'#book';if(!sel.user)setP(o.p)}
+ if(fromUser)$('hint').textContent='داخل بيتك: \u2066'+T+'°F\u2069'}
+const dial=$('dial');let drag=false;
+function fromEvt(e){const r=dial.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*400-C,y=(e.clientY-r.top)/r.height*400-C;let a=Math.atan2(x,-y)*180/Math.PI;if(a>A1+20)a=A1;if(a<A0-20)a=A0;a=Math.max(A0,Math.min(A1,a));set(MIN+(a-A0)/(A1-A0)*(MAX-MIN),1)}
+dial.addEventListener('pointerdown',e=>{drag=true;dial.setPointerCapture(e.pointerId);stopIntro();fromEvt(e)});
+dial.addEventListener('pointermove',e=>{if(drag)fromEvt(e)});
+dial.addEventListener('pointerup',()=>drag=false);dial.addEventListener('pointercancel',()=>drag=false);
+dial.addEventListener('keydown',e=>{const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();stopIntro();set(T+k,1)}});
+$('up').onclick=()=>{stopIntro();set(T+1,1)};$('dn').onclick=()=>{stopIntro();set(T-1,1)};
+
+/* intro: the dial climbs from 72 to 84 so visitors see it move */
+let introId=0;function stopIntro(){cancelAnimationFrame(introId);introId=0}
+function intro(){let s=0;const st=performance.now()+700;function f(n){if(n<st){introId=requestAnimationFrame(f);return}s=Math.min(1,(n-st)/1600);const e=1-Math.pow(1-s,3);set(72+12*e);if(s<1)introId=requestAnimationFrame(f)}introId=requestAnimationFrame(f)}
+
+/* calculator */
+let sys='AC';
+function calc(){const a=+$('age').value,c=+$('cost').value,score=a*c;
+ $('agev').textContent=a;$('costv').textContent=c.toLocaleString('en-US');
+ $('age').style.setProperty('--p',((a-1)/24*100)+'%');$('cost').style.setProperty('--p',((c-100)/2900*100)+'%');
+ const rep=score<5000,v=$('verd');v.textContent=rep?'أصلحه.':'استبدله.';v.className='verdict '+(rep?'rep':'new');
+ const life={AC:'15',Furnace:'20','Heat pump':'15'}[sys];
+ const SN={AC:'المكيف',Furnace:'المدفأة المركزية','Heat pump':'المضخة الحرارية'}[sys];$('why').textContent=`${a} سنة × ${c.toLocaleString('en-US')}$ = ${score.toLocaleString('en-US')}. `+(rep?`النتيجة أقل من 5,000، لذا إصلاح ${SN} هو القرار الذكي، وما زال أمامه عمر طويل.`:`النتيجة أكثر من 5,000. ${SN} يعيش عادة نحو ${life} سنة، لذا الأفضل أن تنفق هذا المبلغ على نظام جديد أكثر كفاءة.`);
+ $('mfill').style.width=Math.min(100,score/10000*100)+'%';
+ $('calcBtn').textContent=rep?'احجز هذا الإصلاح':'احصل على عرض سعر مجاني للاستبدال'}
+$('age').oninput=calc;$('cost').oninput=calc;
+$('sys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sys=b.dataset.v;$('sys').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+calc();
+
+/* booking */
+const PROB=['المكيف لا يبرّد','التدفئة لا تعمل','صوت غريب','تسريب ماء','صيانة دورية','عرض سعر لنظام جديد'];
+const sel={};
+const now=new Date(),hr=now.getHours();
+const SL=[];const W=[[8,'8 إلى 10 صباحًا'],[10,'10 صباحًا إلى 12 ظهرًا'],[12,'12 إلى 2 ظهرًا'],[14,'2 إلى 4 مساءً'],[16,'4 إلى 6 مساءً'],[18,'6 إلى 8 مساءً']];
+W.forEach(w=>{if(w[0]>hr+1)SL.push(['اليوم',w[1]])});W.slice(0,Math.max(2,6-SL.length)).forEach(w=>SL.push(['غدًا',w[1]]));
+const slots=SL.slice(0,6);$('slot').textContent=slots[0][0]+'، '+slots[0][1];
+function setP(v,quiet){sel.p=v;$('opP').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$('opP').innerHTML=PROB.map(p=>`<button type="button" data-v="${p}" aria-pressed="false">${p}</button>`).join('');
+$('opS').innerHTML=slots.map((s,i)=>`<button type="button" data-v="${i}" aria-pressed="false"><span>${s[1]}</span><small>${s[0]}</small></button>`).join('');
+$('opP').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel.user=1;setP(b.dataset.v)}});
+$('opS').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel.s=+b.dataset.v;$('opS').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('bf').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim(),p=$('fp').value.replace(/\D/g,'');let m='';
+ if(!sel.p)m='اختر المشكلة.';else if(sel.s==null)m='اختر موعدًا.';else if(n.length<2)m='أضف اسمك.';else if(p.length<10)m='أضف رقم جوال من 10 أرقام لنرسل لك رسالة.';
+ $('err').textContent=m;if(m)return;const s=slots[sel.s];
+ $('sum').innerHTML=`<div><b>المشكلة:</b> ${sel.p}</div><div><b>الموعد:</b> ${s[0]}، ${s[1]}</div><div><b>الاسم:</b> ${n.replace(/[<>&]/g,'')}</div>`;
+ $('bf').style.display='none';$('ok').style.display='block'});
+
+set(T);if(!reduce)intro();
+</script>
+<script>
+/* Ringwork tap tracking. Counts every tap on Call and WhatsApp buttons and where the visitor came from.
+   On a client's live site each tap is also sent to their analytics and shown in the monthly report.
+   On this sample site a small note appears so you can see it working. */
+(function(){
+ var site=(location.pathname.split('/').slice(-2,-1)[0]||'site');
+ function source(){
+  var m=[['google','Google'],['instagram','Instagram'],['facebook','Facebook'],['bing','Bing'],['tiktok','TikTok'],['linkedin','LinkedIn']];
+  function nice(h){h=String(h).toLowerCase();for(var i=0;i<m.length;i++)if(h.indexOf(m[i][0])>-1)return m[i][1];return h.replace(/^www\./,'')}
+  try{var u=new URLSearchParams(location.search).get('utm_source');if(u)return nice(u)}catch(e){}
+  var r=document.referrer,h='';if(!r)return 'Direct';
+  try{h=new URL(r).hostname}catch(e){return 'Direct'}
+  if(h===location.hostname)return 'Direct';
+  return nice(h);
+ }
+ var SRC=source();
+ try{var s0=sessionStorage.getItem('rw-src');if(s0&&SRC==='Direct')SRC=s0;else sessionStorage.setItem('rw-src',SRC)}catch(e){}
+ function kind(a){
+  var h=a.getAttribute('href')||'';
+  if(/^tel:/i.test(h))return 'call';
+  if(/wa\.me|whatsapp\.com/i.test(h)||a.querySelector('use[href="#wa"]'))return 'wa';
+  var t=(a.textContent||'').trim();
+  if(t.length<40&&/whatsapp|واتساب/i.test(t))return 'wa';
+  return null;
+ }
+ var box=null,timer=0;
+ function note(k,c){
+  var ar=(document.documentElement.lang||'').slice(0,2)==='ar';
+  var src=ar&&SRC==='Direct'?'زيارة مباشرة':SRC;
+  var head=ar?(k==='call'?'تم تسجيل نقرة اتصال':'تم تسجيل نقرة واتساب'):(k==='call'?'Call tap tracked':'WhatsApp tap tracked');
+  var sub=ar?('هذا الشهر: اتصالات '+c.call+'، واتساب '+c.wa+'. تظهر في تقريرك الشهري.'):('This month: '+c.call+(c.call===1?' call, ':' calls, ')+c.wa+' WhatsApp. Shown in your monthly report.');
+  if(!box){box=document.createElement('div');box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+  var mob=innerWidth<900;
+  box.style.cssText='position:fixed;z-index:2147483000;'+(ar?'right':'left')+':16px;bottom:'+(mob?'86px':'20px')+';max-width:min(340px,calc(100vw - 32px));background:#0d2925;color:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.28);font:500 13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;direction:'+(ar?'rtl':'ltr')+';text-align:start;opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s';
+  box.innerHTML='';
+  var b=document.createElement('b');b.style.cssText='display:block;font-size:14px;color:#7ee2a8';b.textContent=(k==='call'?'📞 ':'💬 ')+head;
+  var p=document.createElement('div');p.textContent=(ar?'المصدر: ':'Source: ')+src;
+  var q=document.createElement('div');q.style.cssText='opacity:.7;font-size:12px;margin-top:2px';q.textContent=sub;
+  box.appendChild(b);box.appendChild(p);box.appendChild(q);
+  requestAnimationFrame(function(){box.style.opacity='1';box.style.transform='none'});
+  clearTimeout(timer);timer=setTimeout(function(){box.style.opacity='0';box.style.transform='translateY(10px)'},4200);
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!a)return;
+  var k=kind(a);if(!k)return;
+  var key='rw-taps-'+site+'-'+new Date().toISOString().slice(0,7),c={call:0,wa:0};
+  try{c=JSON.parse(localStorage.getItem(key)||'null')||c}catch(err){}
+  c[k]=(c[k]||0)+1;try{localStorage.setItem(key,JSON.stringify(c))}catch(err){}
+  if(window.gtag)window.gtag('event',k==='call'?'click_call':'click_whatsapp',{source:SRC,page_path:location.pathname});
+  if(window.plausible)window.plausible(k==='call'?'Call tap':'WhatsApp tap',{props:{source:SRC}});
+  note(k,c);
+ },true);
+})();
+</script>
+</body>
+</html>
