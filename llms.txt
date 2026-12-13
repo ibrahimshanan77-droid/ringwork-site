@@ -35,6 +35,14 @@ Local service businesses whose websites look dated, load slowly or are hard to u
 - After 12 paid months the client can buy the site outright or keep renting.
 - If payment stops, Ringwork sends written notice; after 15 days unpaid the site pauses until the account is settled. The domain stays the client's.
 
+## Common questions
+
+- Is the free preview free? Yes: no payment, no contract.
+- How long until launch? About a week after the plan is approved.
+- Can I keep my domain and email? Yes. Only the records pointing the domain to the website change; email keeps working.
+- Do I need to write text? No. Ringwork writes all the text; real photos help.
+- Does Ringwork guarantee Google rankings? No. Sites are built to be easy for Google and AI assistants to read, and the monthly report shows the calls and messages the site brings.
+
 ## Founder
 
 Ibrahim Shanan founded Ringwork after seeing service businesses with excellent reviews and loyal customers held back by websites that didn't show it.
