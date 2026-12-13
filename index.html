@@ -334,6 +334,7 @@ html.lding{overflow:hidden}
 <style>
 .work-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .cases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
+.peek{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:rgba(255,255,255,.94);color:#0f2a25;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;transition:transform .25s,background .25s}.peek b{font-weight:700;margin-inline-start:2px}.case:hover .peek{transform:translateY(-2px);background:#fff}
 .case{grid-column:span 6;display:block;text-decoration:none;color:inherit}
 .case.big{grid-column:span 12}
 .thumb{border-radius:clamp(18px,2vw,28px);overflow:hidden;position:relative;aspect-ratio:16/10;display:grid;place-items:center}
@@ -780,7 +781,7 @@ const st=$('stmt');const keys=['Building','websites','that','scale.'];
 const C=[{n:'Northline Heating and Air',t:'HVAC',big:1,bg:'#1d3fd6',acc:'#ff5b2e',h:'Too hot, too cold? We fix it today.',href:'samples/northline/index.html',img:'img/northline.jpg',d:'Thermostat problem picker, online booking, missed-call text-back.'},
  {n:'Shieldline Pest Control',t:'Pest control',bg:'#0d2619',acc:'#ffd23f',h:'Bugs out. For good.',href:'samples/shieldline/index.html',img:'img/shieldline.jpg',d:'Shield hero, tap-a-room pest finder, seasonal plan.'},
  {n:'Clearflow Plumbing',t:'Plumbing',bg:'#062b3f',acc:'#13b5d6',h:'A plumber at your door in 60 minutes.',href:'samples/clearflow/index.html?lang=en',img:'img/clearflow.jpg',d:'Live arrival map, emergency guide, English and Arabic.'}];
-$('cases').innerHTML=C.map(c=>{const inner=`<div class="thumb" style="background:${c.bg}"><div class="mock"><div class="mb"><i></i><i></i><i></i></div>${c.img?`<img src="${c.img}" alt="${c.n} concept website, home page" loading="lazy">`:`<div class="mc"><div><h4>${c.h}</h4><p></p><span class="bt" style="background:${c.acc}"></span></div><div class="im" style="background:linear-gradient(140deg,${c.bg},${c.acc})"></div></div>`}</div></div><div class="meta"><h3>${c.n}</h3><span>${c.soon?'<span class="tag">Coming soon</span>':c.t+' concept'}</span></div>`;
+$('cases').innerHTML=C.map(c=>{const inner=`<div class="thumb" style="background:${c.bg}">${c.soon?'':`<span class="peek">${(matchMedia('(pointer:coarse)').matches?'Tap to preview':'Click to preview')} <b>↗</b></span>`}<div class="mock"><div class="mb"><i></i><i></i><i></i></div>${c.img?`<img src="${c.img}" alt="${c.n} concept website, home page" loading="lazy">`:`<div class="mc"><div><h4>${c.h}</h4><p></p><span class="bt" style="background:${c.acc}"></span></div><div class="im" style="background:linear-gradient(140deg,${c.bg},${c.acc})"></div></div>`}</div></div><div class="meta"><h3>${c.n}</h3><span>${c.soon?'<span class="tag">Coming soon</span>':c.t+' concept'}</span></div>`;
  return c.href?`<a class="case rv${c.big?' big':''}" href="${c.href}" target="_blank" rel="noopener" aria-label="${c.n}, opens the full concept website in a new tab">${inner}</a>`:`<div class="case rv">${inner}</div>`}).join('');
 
 // ---------- numbers + clocks ----------
