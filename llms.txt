@@ -1,0 +1,55 @@
+# Ringwork
+
+> Ringwork is a web design agency for local service businesses. It redesigns outdated websites, then hosts, secures, updates and improves them for one monthly fee, starting at $129 a month. Any business can get a free preview of its new homepage within 24 hours. Websites are available in English and Arabic.
+
+The name means "we turn our work into your phone ringing": a clean, professional website makes customers expect clean, professional work, which brings more calls and sales.
+
+## Who it is for
+
+Local service businesses whose websites look dated, load slowly or are hard to use on phones: HVAC (heating and air conditioning), plumbing, pest control, electrical, cleaning, home services, single-location clinics and other trades.
+
+## Services
+
+- Website redesign: a custom website designed and written for the business's trade and town, with real photos, clear prices and easy call or booking buttons. Mobile first, English and Arabic.
+- Hosting and care: hosting, security, backups, speed, and two edits a month, so the site never goes stale.
+- Google and speed: clean page structure, service pages, Google Business Profile cleanup, local SEO for Google and AI answers, and a monthly report.
+- Smart tools (optional add-on, from $49 or AED 179 a month): missed-call text-back, booking assistant, Google review requests, WhatsApp replies, visit reminders and quote follow-ups.
+
+## Pricing
+
+- Monthly: $129 a month founding price (regular $200), plus $299 one-time setup (regular $499). 12-month minimum.
+- Yearly: $1,290 a year founding price (regular $2,000). Setup waived and two months free.
+- AED plans: AED 475 a month founding price (regular AED 735) plus AED 1,100 setup (regular AED 1,850); or AED 4,750 a year (regular AED 7,350). AED plans include English and Arabic.
+- Founding price: the first five clients keep the lower price for as long as they stay, even when prices go up.
+
+## How it works
+
+1. Free preview: send the current website; within 24 hours Ringwork sends a preview of the new homepage and a short note on what is holding the current site back.
+2. Agree the plan: monthly or yearly. The client keeps their own domain.
+3. Build and launch: the new website goes live in about a week.
+4. Care every month: hosting, security, updates and a short monthly report on calls and messages.
+
+## Ownership and terms
+
+- The client owns their domain, name, photos and content from day one. Ringwork licenses the design and code while the client rents.
+- After 12 paid months the client can buy the site outright or keep renting.
+- If payment stops, Ringwork sends written notice; after 15 days unpaid the site pauses until the account is settled. The domain stays the client's.
+
+## Founder
+
+Ibrahim Shanan founded Ringwork after seeing service businesses with excellent reviews and loyal customers held back by websites that didn't show it.
+
+## Contact
+
+- Email: hello@ringwork.co
+- Book a call: https://cal.com/ringwork/website
+- Free preview form: https://ringwork.co/#preview
+
+## Pages
+
+- [Home (English)](https://ringwork.co/): services, sample work, pricing, FAQ, free preview
+- [Home (Arabic)](https://ringwork.co/ar.html): the same content in Arabic
+- [Privacy](https://ringwork.co/privacy.html)
+- [Sample: Northline Heating and Air](https://ringwork.co/samples/northline/index.html): concept website for a fictional HVAC company
+- [Sample: Shieldline Pest Control](https://ringwork.co/samples/shieldline/index.html): concept website for a fictional pest control company
+- [Sample: Clearflow Plumbing](https://ringwork.co/samples/clearflow/index.html): concept website for a fictional plumbing company, English and Arabic
