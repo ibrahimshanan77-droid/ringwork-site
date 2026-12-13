@@ -20,7 +20,7 @@
 <link rel="alternate" hreflang="ar" href="ar.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a confident studio; few words, said big.
    IDEA: the before and after of a renovation, filmed.
@@ -609,6 +609,7 @@ function calc(){const m=+$('mc').value,j=+$('jv').value,b=+$('br').value;
   <ol class="steps" id="steps"></ol>
 </div></section>
 
+
 <style>
 .price{background:var(--teal2);color:#eaf6f2}
 .price .lead{color:#a9cbc2}
@@ -670,19 +671,56 @@ form.f{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);b
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .err{color:#c4321a;font-size:14px;margin:0;min-height:1.2em}
 .done{display:none;background:var(--teal);color:#fff;border-radius:16px;padding:18px}.done.on{display:block}
-.fdr{display:flex;gap:18px;align-items:center;margin:30px 0 0;padding:18px 22px 18px 18px;background:#fff;border:1px solid var(--line);border-radius:24px;max-width:560px;box-shadow:0 18px 40px -30px rgba(13,41,37,.35)}
-.fdr img{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
-.fdr figcaption{display:grid;gap:8px}
-.fdr p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55}
-.fdr small{color:var(--mute);font-size:13.5px}.fdr small b{color:var(--ink);font-weight:700}
-@media(max-width:560px){.fdr{align-items:flex-start;padding:16px}.fdr img{width:60px;height:60px}.fdr p{font-size:15px}}
 .promise{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
 .promise li{display:flex;gap:12px;color:var(--mute)}.promise li b{color:var(--ink);font-weight:600}.promise svg{flex:none;margin-top:3px}
 @media(max-width:820px){.pvb{grid-template-columns:1fr}}
 @media(max-width:480px){.two{grid-template-columns:1fr}}
 </style>
+<style>
+.fdx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,110px);align-items:center}
+.fpw{display:grid;justify-items:center;text-align:center}
+.fpic{position:relative;width:min(100%,400px);aspect-ratio:1}
+.fpic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fpic .arc{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round}
+.fpic .dot{fill:var(--co)}
+.fpic img{position:absolute;inset:5.5%;width:89%;height:89%;border-radius:50%;object-fit:cover;box-shadow:0 34px 70px -34px rgba(13,41,37,.55)}
+.fpn{margin-top:22px;display:grid;gap:4px}
+.fpn b{font:700 clamp(22px,1.9vw,27px)/1.2 "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;color:var(--ink);letter-spacing:-.01em}
+.fpn span{font-size:16px;color:var(--mute)}
+.fey{display:inline-block;font:700 13px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--co);margin-bottom:18px}
+.ftxt h2{font-size:clamp(34px,4.3vw,60px);line-height:1.06;letter-spacing:-.035em;margin:0}
+.ftxt .story{margin-top:26px;display:grid;gap:16px;max-width:37em}
+.ftxt .story p{margin:0;color:var(--mute);font-size:clamp(16.5px,1.25vw,18.5px);line-height:1.7}
+.ftxt .story b{color:var(--ink);font-weight:600}
+.fpr{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fpr li{padding:18px 18px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.fpr b{display:block;font:700 15.5px/1.3 "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;color:var(--ink)}
+.fpr span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--mute)}
+.fsig{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:30px}
+.fsig .sg{font:400 clamp(40px,3.6vw,52px)/1.2 "Pinyon Script",cursive;color:var(--teal)}
+.fsig small{font-size:14px;color:var(--mute);padding-bottom:10px}
+.fcta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.fcta .btn{flex:none}
+.fcta .b1{background:var(--co);color:#2a0d05}.fcta .b2{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.fcta .btn:hover{transform:translateY(-2px)}
+@media(max-width:900px){.fdx{grid-template-columns:1fr}.fpic{width:min(72%,300px)}.fpr{grid-template-columns:1fr}.fcta .btn{width:100%}}
+</style>
+<section class="band" id="founder"><div class="w fdx">
+  <div class="fpw rv"><div class="fpic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="48.6" pathLength="360" stroke-dasharray="324 36" transform="rotate(-72 50 50)"/><circle class="dot" cx="50" cy="1.4" r="3"/></svg><img src="img/ibrahim-founder.webp" alt="Ibrahim Shanan, founder of Ringwork" width="400" height="400" loading="lazy" decoding="async"></div><div class="fpn"><b>Ibrahim Shanan</b><span>Founder, Ringwork</span></div></div>
+  <div class="ftxt rv">
+    <span class="fey">From the founder</span>
+    <h2>You earned your reputation offline. We make it show online.</h2>
+    <div class="story">
+      <p>I founded Ringwork after seeing the same gap again and again: service businesses with excellent reviews and loyal customers, held back by a website that doesn't show it.</p>
+      <p>Your website has two jobs: <b>bring you new clients and strengthen the reputation you've built.</b> When customers land on a clean, professional website, they expect clean, professional work as well, and that trust turns into more calls and more sales.</p>
+      <p>That's what Ringwork means: <b>we turn our work into your phone ringing.</b> We rebuild your website, host it, improve it every month and report on the calls and messages it brings, so your website works as hard as you do.</p>
+    </div>
+    <div class="fsig"><span class="sg" aria-hidden="true">Ibrahim Shanan</span></div>
+    <div class="fcta"><a class="btn b1" href="#preview">Get your free website preview</a><a class="btn b2" href="https://cal.com/ringwork/website" target="_blank" rel="noopener">Book a 15-min strategy call</a></div>
+  </div>
+</div></section>
+
 <section class="band pv" id="preview"><div class="w pvb">
-  <div class="rv"><h2>See your new website first.</h2><p class="lead">Send us your current website. Within 24 hours, your designer sends back a preview of your new homepage and a short note on what's holding your current site back.</p><ul class="promise" id="promise"></ul><figure class="fdr"><img src="img/ibrahim.webp" alt="Ibrahim Shanan, founder of Ringwork" width="84" height="84" loading="lazy" decoding="async"><figcaption><p>&ldquo;You deal with me directly, not a sales team. I build every preview myself and stay with your site after it goes live.&rdquo;</p><small><b>Ibrahim Shanan</b> &middot; Founder, Ringwork</small></figcaption></figure></div>
+  <div class="rv"><h2>See your new website first.</h2><p class="lead">Send us your current website. Within 24 hours, your designer sends back a preview of your new homepage and a short note on what's holding your current site back.</p><ul class="promise" id="promise"></ul></div>
   <form class="f rv" id="f" novalidate>
     <div class="two"><label>Your name<input id="nm" autocomplete="name"></label><label>Business name<input id="biz" autocomplete="organization"></label></div>
     <label>Current website<input id="site" inputmode="url" placeholder="yourbusiness.com"></label>
@@ -816,7 +854,7 @@ $('steps').innerHTML=[['Free preview','Send your current site. Within 24 hours y
 // ---------- pricing ----------
 const SPOTS_LEFT=5; // founding spots still open: change this as clients sign
 const P={us:{plans:[{n:'Monthly',a:'$129',was:'$200',u:'a month',s:'Regular price $200. Founding clients save $852 a year. Plus $299 one-time setup (regular $499). 12-month minimum.',f:['Custom website, written and designed for your trade','Hosting, security, speed and backups','Google Business Profile cleanup','Local SEO, so you show up on Google and in AI answers','Call and WhatsApp buttons, every tap tracked','Two edits a month and a monthly report']},{n:'Yearly',hl:1,a:'$1,290',was:'$2,000',u:'a year',s:'Regular price $2,000. Setup waived and two months free.',f:['Everything in Monthly','Two months free, setup waived','Edits within 24 hours','Priority support','One invoice a year']}]},
- gcc:{plans:[{n:'Monthly',a:'AED 349',was:'AED 499',u:'a month',s:'Regular price AED 499. Founding clients save AED 1,800 a year. Plus AED 1,500 one-time setup (regular AED 2,500). 12-month minimum.',f:['Website in English and Arabic','Hosting, security, speed and backups','Google Maps profile cleanup','Local SEO, so you show up on Google and in AI answers','WhatsApp and call buttons, every tap tracked','Two edits a month and a monthly report']},{n:'Yearly',hl:1,a:'AED 3,490',was:'AED 4,990',u:'a year',s:'Regular price AED 4,990. Setup waived and two months free.',f:['Everything in Monthly','Two months free, setup waived','Edits within 24 hours','Priority support','Pay by bank transfer, once a year']}]}};
+ gcc:{plans:[{n:'Monthly',a:'AED 475',was:'AED 735',u:'a month',s:'Regular price AED 735. Founding clients save AED 3,120 a year. Plus AED 1,100 one-time setup (regular AED 1,850). 12-month minimum.',f:['Website in English and Arabic','Hosting, security, speed and backups','Google Maps profile cleanup','Local SEO, so you show up on Google and in AI answers','WhatsApp and call buttons, every tap tracked','Two edits a month and a monthly report']},{n:'Yearly',hl:1,a:'AED 4,750',was:'AED 7,350',u:'a year',s:'Regular price AED 7,350. Setup waived and two months free.',f:['Everything in Monthly','Two months free, setup waived','Edits within 24 hours','Priority support','Pay by bank transfer, once a year']}]}};
 const FT={tag:'Founding price',title:n=>`Founding price: ${n} of 5 spots open`,body:'The first five businesses pay less than the regular price and keep that price for as long as they stay, even when prices go up. When the five spots are taken, new clients pay the regular price.',was:'Regular',cta:'Start with a free preview'};
 let reg='us';
 function drawP(){const d=P[reg];const open=SPOTS_LEFT>0;$('fdots').innerHTML=Array.from({length:5},(_,i)=>`<i class="${i<5-SPOTS_LEFT?'taken':''}"></i>`).join('');$('ftitle').textContent=FT.title(SPOTS_LEFT);$('fbody').textContent=FT.body;$('fnd').hidden=!open;
@@ -882,7 +920,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).
 
 
 // ---------- v6: phone section bar ----------
-(()=>{const nav=$('nav');const SEL=['#work','.nums','#why','#services','#ai','#how','#pricing','#faq','#preview'],NM=["Sample work", "In numbers", "Today vs with us", "Services", "Smart tools", "Process", "Pricing", "FAQ", "Free preview"];
+(()=>{const nav=$('nav');const SEL=['#work','.nums','#why','#services','#ai','#how','#pricing','#faq','#founder','#preview'],NM=["Sample work", "In numbers", "Today vs with us", "Services", "Smart tools", "Process", "Pricing", "FAQ", "Founder", "Free preview"];
  const secs=SEL.map(s=>document.querySelector(s));
  const bar=document.createElement('button');bar.type='button';bar.className='secbar';bar.setAttribute('aria-label',"All sections");
  bar.innerHTML='<b></b><span></span><small>All sections ☰</small><i></i>';nav.appendChild(bar);
