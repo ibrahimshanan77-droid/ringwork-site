@@ -1,53 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
-#f{position:relative}
-#f button[type=submit].busy{pointer-events:none;opacity:.85}
-#f button[type=submit].busy::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rwspin .7s linear infinite}
-@keyframes rwspin{to{transform:rotate(360deg)}}
-.fsx{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;border-radius:inherit;background:var(--paper,#fffdf9);opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
-.fsx.on{opacity:1;transform:none}
-.fsx .ic{position:relative;width:96px;height:96px;margin-bottom:22px}
-.fsx .ic svg{width:96px;height:96px;overflow:visible}
-.fsx .ring{fill:none;stroke:var(--teal,#0f4c45);stroke-width:4;stroke-dasharray:290;stroke-dashoffset:290;transform:rotate(-90deg);transform-origin:center}
-.fsx .bg{fill:var(--mint,#e3f0eb);transform:scale(0);transform-origin:center}
-.fsx .tick{fill:none;stroke:var(--teal,#0f4c45);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
-.fsx.on .ring{animation:rwdraw .7s .1s cubic-bezier(.65,0,.35,1) forwards}
-.fsx.on .bg{animation:rwpop .5s .55s cubic-bezier(.2,1.6,.4,1) forwards}
-.fsx.on .tick{animation:rwdraw .4s .8s cubic-bezier(.65,0,.35,1) forwards}
-@keyframes rwdraw{to{stroke-dashoffset:0}}
-@keyframes rwpop{to{transform:scale(1)}}
-.fsx .sp{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;opacity:0}
-.fsx.on .sp{animation:rwburst .9s .85s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes rwburst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
-.fsx h3{font:800 clamp(24px,2.4vw,30px)/1.15 "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;color:var(--ink,#0d2925);margin:0 0 10px;opacity:0;transform:translateY(10px)}
-.fsx p{margin:0 auto;max-width:30em;color:var(--mute,#5d6f6a);font-size:16px;line-height:1.6;opacity:0;transform:translateY(10px)}
-.fsx p b{color:var(--ink,#0d2925)}
-.fsx small{display:block;margin-top:10px;color:var(--mute,#5d6f6a);font-size:13.5px;opacity:0}
-.fsx .again{margin-top:22px;background:none;border:0;color:var(--teal,#0f4c45);font:600 15px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:0}
-.fsx.on h3{animation:rwup .5s 1s forwards}.fsx.on p{animation:rwup .5s 1.1s forwards}.fsx.on small,.fsx.on .again{animation:rwup .5s 1.2s forwards}
-@keyframes rwup{to{opacity:1;transform:none}}
-.fer{display:none;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdecea;border:1px solid #f5c2bb;color:#8a1f10;font-size:14.5px;line-height:1.5}
-.fer.on{display:flex;animation:rwup .35s forwards}
-.fer svg{flex:none;margin-top:1px}.fer b{display:block;color:#7a1a0c}
-.fer a{color:#7a1a0c;font-weight:600}
-.shake{animation:rwshake .45s}
-@keyframes rwshake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.fsx,.fsx *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
-</style>
-<script>
-window.rwFormOK=function(n,b,e){var f=document.getElementById('f');var x=f.querySelector('.fsx');if(x)x.remove();var fe=f.querySelector('.fer');if(fe)fe.classList.remove('on');
-var C=['#ff6b4a','#0f4c45','#22a06b','#f5b041','#ff6b4a','#0f4c45','#22a06b','#f5b041','#ff6b4a','#0f4c45','#22a06b','#f5b041'],sp='';
-C.forEach(function(c,i){var a=i/C.length*Math.PI*2,r=62+(i%3)*12;sp+='<i class="sp" style="background:'+c+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px"></i>'});
-var P="Thank you, <b>{n}</b>. We're building the preview for <b>{b}</b>. It arrives at <b>{e}</b> within 24 hours.";
-var d=document.createElement('div');d.className='fsx';d.setAttribute('role','status');
-d.innerHTML='<div class="ic">'+sp+'<svg viewBox="0 0 96 96" aria-hidden="true"><circle class="bg" cx="48" cy="48" r="42"/><circle class="ring" cx="48" cy="48" r="46"/><path class="tick" d="M31 49l11 11 23-25"/></svg></div><h3>'+"Request received"+'</h3><p>'+P.replace('{n}',n).replace('{b}',b).replace('{e}',e)+'</p><small>'+"Check your inbox, and your spam folder just in case."+'</small><button type="button" class="again">'+"Send another request"+'</button>';
-f.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});
-d.querySelector('.again').onclick=function(){d.classList.remove('on');setTimeout(function(){d.remove()},450)};
-try{d.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};
-window.rwFormFail=function(){var f=document.getElementById('f');var fe=f.querySelector('.fer');var btn=f.querySelector('button[type=submit]');
-if(!fe){fe=document.createElement('div');fe.className='fer';fe.setAttribute('role','alert');fe.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0442b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>'+"We couldn't send your request."+'</b>'+"Please check your connection and try again, or email us at <a href=\"mailto:hello@ringwork.co\">hello@ringwork.co</a>."+'</div>';btn.insertAdjacentElement('afterend',fe)}
-fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')};
-</script>
-</head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -236,6 +186,55 @@ html.lding{overflow:hidden}
  .won .res.lit{text-shadow:none}
 }
 </style>
+<style>
+#f{position:relative}
+#f button[type=submit].busy{pointer-events:none;opacity:.85}
+#f button[type=submit].busy::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:rwspin .7s linear infinite}
+@keyframes rwspin{to{transform:rotate(360deg)}}
+.fsx{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;border-radius:inherit;background:var(--paper,#fffdf9);opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.fsx.on{opacity:1;transform:none}
+.fsx .ic{position:relative;width:96px;height:96px;margin-bottom:22px}
+.fsx .ic svg{width:96px;height:96px;overflow:visible}
+.fsx .ring{fill:none;stroke:var(--teal,#0f4c45);stroke-width:4;stroke-dasharray:290;stroke-dashoffset:290;transform:rotate(-90deg);transform-origin:center}
+.fsx .bg{fill:var(--mint,#e3f0eb);transform:scale(0);transform-origin:center}
+.fsx .tick{fill:none;stroke:var(--teal,#0f4c45);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.fsx.on .ring{animation:rwdraw .7s .1s cubic-bezier(.65,0,.35,1) forwards}
+.fsx.on .bg{animation:rwpop .5s .55s cubic-bezier(.2,1.6,.4,1) forwards}
+.fsx.on .tick{animation:rwdraw .4s .8s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes rwdraw{to{stroke-dashoffset:0}}
+@keyframes rwpop{to{transform:scale(1)}}
+.fsx .sp{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;opacity:0}
+.fsx.on .sp{animation:rwburst .9s .85s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rwburst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+.fsx h3{font:800 clamp(24px,2.4vw,30px)/1.15 "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.02em;color:var(--ink,#0d2925);margin:0 0 10px;opacity:0;transform:translateY(10px)}
+.fsx p{margin:0 auto;max-width:30em;color:var(--mute,#5d6f6a);font-size:16px;line-height:1.6;opacity:0;transform:translateY(10px)}
+.fsx p b{color:var(--ink,#0d2925)}
+.fsx small{display:block;margin-top:10px;color:var(--mute,#5d6f6a);font-size:13.5px;opacity:0}
+.fsx .again{margin-top:22px;background:none;border:0;color:var(--teal,#0f4c45);font:600 15px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:0}
+.fsx.on h3{animation:rwup .5s 1s forwards}.fsx.on p{animation:rwup .5s 1.1s forwards}.fsx.on small,.fsx.on .again{animation:rwup .5s 1.2s forwards}
+@keyframes rwup{to{opacity:1;transform:none}}
+.fer{display:none;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:14px;background:#fdecea;border:1px solid #f5c2bb;color:#8a1f10;font-size:14.5px;line-height:1.5}
+.fer.on{display:flex;animation:rwup .35s forwards}
+.fer svg{flex:none;margin-top:1px}.fer b{display:block;color:#7a1a0c}
+.fer a{color:#7a1a0c;font-weight:600}
+.shake{animation:rwshake .45s}
+@keyframes rwshake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.fsx,.fsx *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+<script>
+window.rwFormOK=function(n,b,e){var f=document.getElementById('f');var x=f.querySelector('.fsx');if(x)x.remove();var fe=f.querySelector('.fer');if(fe)fe.classList.remove('on');
+var C=['#ff6b4a','#0f4c45','#22a06b','#f5b041','#ff6b4a','#0f4c45','#22a06b','#f5b041','#ff6b4a','#0f4c45','#22a06b','#f5b041'],sp='';
+C.forEach(function(c,i){var a=i/C.length*Math.PI*2,r=62+(i%3)*12;sp+='<i class="sp" style="background:'+c+';--x:'+Math.round(Math.cos(a)*r)+'px;--y:'+Math.round(Math.sin(a)*r)+'px"></i>'});
+var P="Thank you, <b>{n}</b>. We're building the preview for <b>{b}</b>. It arrives at <b>{e}</b> within 24 hours.";
+var d=document.createElement('div');d.className='fsx';d.setAttribute('role','status');
+d.innerHTML='<div class="ic">'+sp+'<svg viewBox="0 0 96 96" aria-hidden="true"><circle class="bg" cx="48" cy="48" r="42"/><circle class="ring" cx="48" cy="48" r="46"/><path class="tick" d="M31 49l11 11 23-25"/></svg></div><h3>'+"Request received"+'</h3><p>'+P.replace('{n}',n).replace('{b}',b).replace('{e}',e)+'</p><small>'+"Check your inbox, and your spam folder just in case."+'</small><button type="button" class="again">'+"Send another request"+'</button>';
+f.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});
+d.querySelector('.again').onclick=function(){d.classList.remove('on');setTimeout(function(){d.remove()},450)};
+try{d.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}};
+window.rwFormFail=function(){var f=document.getElementById('f');var fe=f.querySelector('.fer');var btn=f.querySelector('button[type=submit]');
+if(!fe){fe=document.createElement('div');fe.className='fer';fe.setAttribute('role','alert');fe.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e0442b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><div><b>'+"We couldn't send your request."+'</b>'+"Please check your connection and try again, or email us at <a href=\"mailto:hello@ringwork.co\">hello@ringwork.co</a>."+'</div>';btn.insertAdjacentElement('afterend',fe)}
+fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake')};
+</script>
 </head>
 <body>
 <div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg>ringwork</div><div class="lbar"><i id="lbi"></i></div><div class="lpc" id="lpc">0%</div></div></div>
@@ -760,6 +759,7 @@ form.f{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);b
 .fpic img{transform:scale(.96);opacity:.0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
 .fpic.in img{transform:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.fpic .arc{stroke-dasharray:324 36;transition:none}.fpic .dot{transform:none;transition:none}.fpic .pulse{display:none}.fpic img{opacity:1;transform:none;transition:none}}
+.ftxt .story p{text-wrap:pretty}
 @media(max-width:900px){.fdx{grid-template-columns:1fr}.fpic{width:min(72%,300px)}.fpr{grid-template-columns:1fr}}
 </style>
 <section class="band" id="founder"><div class="w fdx">
@@ -1034,8 +1034,6 @@ if(G&&ST&&!reduce){
 }else{show();setTrade(TR[0]);old.style.visibility='hidden';neu.style.visibility='visible'}
 }
 </script>
+<script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
 </body>
 </html>
-
-<script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
-</body></html>
