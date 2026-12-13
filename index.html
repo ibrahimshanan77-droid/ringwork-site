@@ -63,7 +63,7 @@ fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classLi
 <meta property="og:url" content="https://ringwork.co/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d2925">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2925'/%3E%3Cpath d='M44.5 19.5A18 18 0 1 0 50 32' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%23ff6b4a'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0d2925">
 <meta name="claude:search" content="Website for Ringwork, a web design studio that redesigns outdated websites for local service businesses and looks after them for a monthly fee. A looping film in the hero shows old websites breaking apart and rebuilding, followed by a word-by-word statement, recent redesigns, the studio in numbers, a today versus with us comparison, services, optional smart tools, pricing, questions and a private preview form. Warm off-white with deep teal and coral, very large type, like a modern creative agency site.">
 <link rel="alternate" hreflang="en" href="index.html">
 <link rel="alternate" hreflang="ar" href="ar.html">
@@ -748,10 +748,21 @@ form.f{display:grid;gap:14px;background:var(--bg);border:1px solid var(--line);b
 .fsig{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-top:30px}
 .fsig .sg{font:400 clamp(40px,3.6vw,52px)/1.2 "Pinyon Script",cursive;color:var(--teal)}
 .fsig small{font-size:14px;color:var(--mute);padding-bottom:10px}
+.fpic .arc{stroke-dasharray:0 360;transition:stroke-dasharray 1.6s cubic-bezier(.65,0,.35,1) .15s}
+.fpic.in .arc{stroke-dasharray:324 36}
+.fpic .dot,.fpic .pulse{transform-box:fill-box;transform-origin:center}
+.fpic .dot{transform:scale(0);transition:transform .55s cubic-bezier(.2,1.8,.4,1) 1.5s}
+.fpic.in .dot{transform:scale(1)}
+.fpic .pulse{fill:var(--co);opacity:0}
+.fpic.in .pulse{animation:rwpulse 2.6s ease-out 2.1s infinite}
+@keyframes rwpulse{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.fpic img{transform:scale(.96);opacity:.0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .8s}
+.fpic.in img{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.fpic .arc{stroke-dasharray:324 36;transition:none}.fpic .dot{transform:none;transition:none}.fpic .pulse{display:none}.fpic img{opacity:1;transform:none;transition:none}}
 @media(max-width:900px){.fdx{grid-template-columns:1fr}.fpic{width:min(72%,300px)}.fpr{grid-template-columns:1fr}}
 </style>
 <section class="band" id="founder"><div class="w fdx">
-  <div class="fpw rv"><div class="fpic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="48.6" pathLength="360" stroke-dasharray="324 36" transform="rotate(-72 50 50)"/><circle class="dot" cx="50" cy="1.4" r="3"/></svg><img src="img/ibrahim-founder.webp?v=2" alt="Ibrahim Shanan, founder of Ringwork" width="400" height="400" loading="lazy" decoding="async"></div><div class="fpn"><b>Ibrahim Shanan</b><span>Founder, Ringwork</span></div></div>
+  <div class="fpw rv"><div class="fpic"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="arc" cx="50" cy="50" r="48.6" pathLength="360" stroke-dasharray="324 36" transform="rotate(-72 50 50)"/><circle class="pulse" cx="50" cy="1.4" r="3"/><circle class="dot" cx="50" cy="1.4" r="3"/></svg><img src="img/ibrahim-founder.webp?v=3" alt="Ibrahim Shanan, founder of Ringwork" width="400" height="400" loading="lazy" decoding="async"></div><div class="fpn"><b>Ibrahim Shanan</b><span>Founder, Ringwork</span></div></div>
   <div class="ftxt rv">
     <span class="fey">From the founder</span>
     <h2>You earned your reputation offline. We make it show online.</h2>
@@ -1025,4 +1036,5 @@ if(G&&ST&&!reduce){
 </body>
 </html>
 
+<script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
 </body></html>
