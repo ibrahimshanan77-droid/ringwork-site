@@ -226,7 +226,24 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 .hero .w>div:first-child{position:relative;z-index:2}
 #cv{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent 100%);mask-image:radial-gradient(closest-side,#000 82%,transparent 100%)}
 </style>
-</head>
+<style>nav .logo,nav .btn,nav .ph,nav .lk a,.rate b{flex:none;white-space:nowrap}
+.rate b{font-family:Arial,sans-serif;letter-spacing:1px}
+.hero h1{line-height:.98;letter-spacing:-.032em}
+h2,.panel h3{line-height:1.06}
+.btn{text-align:center}
+@media(max-width:1140px){nav .w{gap:14px}nav .lk{gap:14px}}
+@media(max-width:1000px){nav .lk{display:none}}
+@media(max-width:480px){
+nav .w{gap:8px;padding-inline:12px}
+nav .logo{gap:5px;font-size:clamp(16px,4.8vw,22px)}
+nav .logo svg{width:1.22em;height:1.22em}
+nav .lng{font-size:13px;padding:7px 8px}
+nav .btn{font-size:clamp(12px,3.5vw,15px);padding:0 10px}
+.rate{flex-direction:column;align-items:flex-start;gap:5px;margin-top:24px}
+.price .btn,.form .btn{white-space:normal;padding:10px;line-height:1.25}
+}
+@media(max-width:345px){nav .w{gap:5px;padding-inline:8px}nav .btn{padding-inline:7px}.hero h1{font-size:17vw}}
+</style></head>
 <body>
 
 <nav aria-label="Main"><div class="w">
@@ -456,7 +473,7 @@ const ROOMS={
 let room='kitchen';
 function pick(r,user){room=r;document.querySelectorAll('.rm').forEach(g=>g.classList.toggle('on',g.dataset.r===r));
  $('rlist').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
- const o=ROOMS[r];$('panel').innerHTML=`<div class="swap"><div class="k">In the ${o.n.toLowerCase()}, it's usually</div><h3>${o.n}</h3><div class="pests">${o.p.map(p=>`<span>${p}</span>`).join('')}</div><dl><div><dt>Signs to look for</dt><dd>${o.s}</dd></div><div><dt>What we do</dt><dd>${o.d}</dd></div><div><dt>Visit length</dt><dd>${o.t}</dd></div></dl><a class="btn y" href="#book" data-pest="${o.b}">Book this treatment</a></div>`;
+ const o=ROOMS[r];$('panel').innerHTML=`<div class="swap"><div class="k">Common pests</div><h3>${o.n}</h3><div class="pests">${o.p.map(p=>`<span>${p}</span>`).join('')}</div><dl><div><dt>Signs to look for</dt><dd>${o.s}</dd></div><div><dt>What we do</dt><dd>${o.d}</dd></div><div><dt>Visit length</dt><dd>${o.t}</dd></div></dl><a class="btn y" href="#book" data-pest="${o.b}">Book this treatment</a></div>`;
  if(user)$('tapHint').style.display='none'}
 document.querySelectorAll('.rm').forEach(g=>{g.addEventListener('click',()=>pick(g.dataset.r,1));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(g.dataset.r,1)}})});
 $('rlist').innerHTML=Object.entries(ROOMS).map(([k,v])=>`<button type="button" data-r="${k}">${v.n}</button>`).join('');
@@ -555,3 +572,4 @@ $('bf').addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.t
 </script>
 </body>
 </html>
+
