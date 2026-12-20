@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumière Dental — Sample by Ringwork</title>
+<meta name="claude:search" content="A bilingual English and Arabic scroll-story website for a fictional dental clinic. A realistic 3D molar stays on screen and changes as you scroll: stained to white, plaque cleaned, a chip repaired, an x-ray root canal and porcelain crown, an implant, and teeth straightened by clear aligners, each with a price card in US dollars. Ends with reviews, an FAQ, a chat-style booking, an illustrated location map that opens Google Maps, and a click-to-call band. A Ringwork sample site.">
+<meta name="description" content="Lumière Dental: whitening, deep cleans, same-day repairs, root canals, implants and clear aligners, with every price shown up front. Book in 30 seconds or call us.">
+<meta name="theme-color" content="#f4f2ee">
+<meta property="og:title" content="Lumière Dental — clear prices, brilliant smiles">
+<meta property="og:description" content="Watch one tooth go from dull to brilliant, see what each treatment costs, and book in 30 seconds.">
+<meta property="og:type" content="website">
+<script>
+/* language: #ar or #en in the link, then the visitor's saved choice, then their browser language */
+(function(){var h=document.documentElement,l='';
+  try{l=localStorage.getItem('lumiere-lang')||''}catch(e){}
+  if(location.hash==='#ar')l='ar';else if(location.hash==='#en')l='en';
+  if(!l)l=/^ar/i.test(navigator.language||'')?'ar':'en';
+  window.__lang=l;
+  window.__addArFonts=function(){if(document.getElementById('arf'))return;var k=document.createElement('link');k.id='arf';k.rel='stylesheet';k.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Aref+Ruqaa:wght@700&display=swap';document.head.appendChild(k)};
+  if(l==='ar'){h.lang='ar';h.dir='rtl';h.classList.add('i18n-wait');window.__addArFonts();setTimeout(function(){h.classList.remove('i18n-wait')},2500)}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@600&text=%D8%B9%D8%B1%D8%A8%D9%8A&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dentist","name":"Lumière Dental","telephone":"+97140000000","priceRange":"$$","currenciesAccepted":"USD","availableLanguage":["English","Arabic"],"address":{"@type":"PostalAddress","streetAddress":"Villa 24, Al Wasl Road","addressLocality":"Jumeirah 1, Dubai","addressCountry":"AE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"09:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"21:00"}]}</script>
+<style>
+:root{--bg:#f4f2ee;--ink:#141312;--mut:#6d6a64;--acc:#13806c;--gold:#b08d57;--glass:rgba(255,255,255,.58);--gb:rgba(255,255,255,.75);--line:rgba(20,19,18,.09);--serif:"Instrument Serif",Amiri,Georgia,serif;--sans:Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+body.dark{--ink:#f4efe7;--mut:#b9b1a5;--acc:#3fd0b0;--glass:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0}
+html{background:#eee3cc}
+html.i18n-wait body{opacity:0}
+body{color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;transition:color .6s;overflow-x:clip}
+h1,h2,h3,.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 30px rgba(40,30,10,.07);transition:background .6s,border-color .6s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;min-height:44px;border-radius:99px;font-weight:600;font-size:14px;transition:transform .25s,background .6s,color .6s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--ink);color:var(--bgc,#fff)}
+body.dark .btn.dark{color:#141312}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Arabic: no letter-spacing (it breaks the joins), no fake italics, roomier lines */
+html[dir=rtl] *{letter-spacing:0!important}
+html[dir=rtl] :is(em,i,blockquote){font-style:normal!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M7 3C4.5 3 3 5 3 7.5c0 3 1.5 5 2 8 .4 3 1 5.5 2.5 5.5S9.5 18 10 16s1-3 2-3 1.5 1 2 3 .9 5 2.5 5 2.1-2.5 2.5-5.5c.5-3 2-5 2-8C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14zM5 19l7-7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></symbol>
+  <symbol id="i-light" viewBox="0 0 24 24"><circle cx="12" cy="10" r="4"/><path d="M12 2v2M4 10H2M22 10h-2M5.6 4.6L7 6M18.4 4.6L17 6M10 17h4M10.5 20h3"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-2 2-2H17a4 4 0 004-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></symbol>
+  <symbol id="i-screw" viewBox="0 0 24 24"><path d="M9 3h6v4l-1 2v10l-2 2-2-2V9L9 7z"/><path d="M10 11h4M10 14h4M10 17h4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 004 0V3M9 11v10M17 3c-2 2-2 6 0 8v10"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V8h3a3 3 0 010 6h-3"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 005.4 5.4L15 13.5l5 2V19a2 2 0 01-2 2C10 21 3 14 3 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4.2A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol>
+</svg>
+
+<style>
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;padding:8px;padding-inline-start:20px;border-radius:99px;width:min(900px,calc(100% - 28px))}
+nav .logo{font-family:var(--serif);font-size:24px;letter-spacing:-.01em;flex:1;white-space:nowrap}
+nav .logo i{font-style:italic;color:var(--acc)}
+nav .links{display:flex;gap:20px;font-size:14px;color:var(--mut);margin-inline-end:6px}
+nav .links a:hover{color:var(--ink)}
+.lang{min-height:44px;padding:0 14px;border-radius:99px;font-size:14px;font-weight:600;border:1px solid var(--line);font-family:"IBM Plex Sans Arabic",var(--sans)}
+html[dir=rtl] .lang{font-family:Inter,var(--sans)}
+.lang:hover{background:rgba(255,255,255,.4)}
+@media(max-width:900px){nav .links{display:none}}
+@media(max-width:420px){nav{gap:6px;padding-inline-start:16px}nav .logo{font-size:21px}nav .btn{padding:10px 14px}.lang{padding:0 11px}}
+</style>
+<nav class="glass" aria-label="Main">
+  <a class="logo" href="#top" data-i18n="logo">Lumière <i>Dental</i></a>
+  <div class="links"><a href="#c1" data-i18n="nW">Whitening</a><a href="#c3" data-i18n="nR">Repair</a><a href="#c5" data-i18n="nI">Implants</a><a href="#reviews" data-i18n="nRv">Reviews</a><a href="#visit" data-i18n="nV">Visit us</a></div>
+  <button class="lang" id="lang" type="button" lang="ar" aria-label="Switch to Arabic">عربي</button>
+  <a class="btn dark" href="#book" data-svc="" data-i18n="book">Book a visit</a>
+</nav>
+
+<style>
+#stage{position:fixed;top:0;right:0;width:56vw;height:100vh;z-index:0;pointer-events:none;overflow:hidden}
+html[dir=rtl] #stage{right:auto;left:0}
+#spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,var(--spot,rgba(255,255,255,.7)),transparent 58%);transition:background .8s}
+#words span{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);font-family:var(--serif);font-style:italic;font-size:clamp(110px,17vw,330px);letter-spacing:-.05em;line-height:1;white-space:nowrap;color:var(--ink);opacity:0;transition:opacity .9s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+html[dir=rtl] #words span{font-family:"Aref Ruqaa",Amiri,serif;font-size:clamp(90px,13vw,260px);line-height:1.4}
+#words span.on{opacity:.06;transform:translate(-50%,-50%) scale(1)}
+body.dark #words span.on{opacity:.09}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#fallback{position:absolute;inset:0;display:none;place-items:center;color:var(--acc)}
+#fallback svg{width:38%;height:38%;stroke-width:.8}
+#dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px}
+html[dir=rtl] #dots{left:auto;right:22px}
+#dots button{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s;position:relative}
+#dots button::after{content:"";position:absolute;inset:-8px}
+#dots button.on{background:var(--acc);transform:scale(1.6)}
+#dots.gone{opacity:0;pointer-events:none}
+#dots{transition:opacity .4s}
+@media(max-width:820px){#stage{top:64px;width:100vw;height:calc(46vh - 64px)}#words span{font-size:30vw}html[dir=rtl] #words span{font-size:24vw}#dots{display:none}}
+</style>
+<div id="stage" aria-hidden="true">
+  <div id="spot"></div>
+  <div id="words"><span data-i18n="w0">Smile</span><span data-i18n="w1">White</span><span data-i18n="w2">Clean</span><span data-i18n="w3">Repair</span><span data-i18n="w4">Crown</span><span data-i18n="w5">Implant</span><span data-i18n="w6">Align</span><span data-i18n="w7">Yours</span></div>
+  <canvas id="gl"></canvas>
+  <div id="fallback"><svg class="i"><use href="#i-tooth"/></svg></div>
+</div>
+<div id="dots"></div>
+
+<style>
+#story{position:relative;z-index:1}
+.chap{position:relative;height:170vh}
+.copy{position:fixed;top:18vh;inset-inline-start:8vw;width:min(500px,40vw);opacity:0;visibility:hidden}
+.chap[data-c="0"] .copy{opacity:1;visibility:visible}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:14px;transition:color .6s}
+html[dir=rtl] .kick{font-size:14px}
+.copy h1{font-size:clamp(52px,7.4vw,112px);line-height:.95;margin-bottom:20px}
+html[dir=rtl] .copy h1{font-size:clamp(46px,6.2vw,94px);line-height:1.22}
+.copy h1 em,.copy h2 em{font-style:italic;color:var(--acc);transition:color .6s}
+.copy h2{font-size:clamp(38px,4.6vw,66px);line-height:1;margin-bottom:14px}
+html[dir=rtl] .copy h2{font-size:clamp(34px,4.2vw,60px);line-height:1.3}
+.copy p.lead{color:var(--mut);max-width:430px;margin-bottom:16px;transition:color .6s}
+.pops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pop,.price,.pack,.stats,.shade{opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),filter .7s,background .6s,border-color .6s}
+.pop.in,.price.in,.pack.in,.stats.in,.shade.in{opacity:1;transform:none;filter:none}
+.pop{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:500}
+.pop svg{color:var(--acc)}
+.stats{display:flex;gap:26px;margin-bottom:16px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.05;letter-spacing:-.02em}
+.stats small{color:var(--mut);font-size:12.5px;transition:color .6s}
+.shade{max-width:440px;margin-bottom:16px}
+.shade .bar{position:relative;height:30px;border-radius:10px;display:flex;border:1px solid var(--line)}
+.shade .bar i{flex:1}
+.shade .bar i:first-child{border-start-start-radius:9px;border-end-start-radius:9px}
+.shade .bar i:nth-child(8){border-start-end-radius:9px;border-end-end-radius:9px}
+.shade .knob{position:absolute;top:-6px;width:4px;height:42px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.7);inset-inline-start:0;margin-inline-start:-2px}
+.shade .lab{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:6px;letter-spacing:.05em}
+.price{border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:440px}
+.price small{display:block;color:var(--mut);font-size:12px}
+.price .amt{font-family:var(--serif);font-size:46px;line-height:1.05}
+.price .amt span{font-size:20px}
+.price .amt bdi>span{font-size:24px;vertical-align:.62em;margin-inline-end:2px}
+.price .split{font-size:13px;color:var(--acc);font-weight:500}
+.split bdi{white-space:nowrap}
+.price .grow{flex:1;min-width:170px}
+.pack{margin-top:10px;border-radius:18px;padding:14px 18px;max-width:440px;background:linear-gradient(135deg,rgba(19,128,108,.12),rgba(176,141,87,.14));border:1px solid rgba(19,128,108,.25)}
+.pack small{color:var(--acc);font-weight:600;letter-spacing:.1em}
+.pack s{color:var(--mut);margin:0 6px}
+.pack b{font-family:var(--serif);font-size:26px;font-weight:400}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.btn.ghost{border:1px solid var(--line);background:rgba(255,255,255,.35)}
+.scrollcue{font-size:13px;color:var(--mut);display:inline-flex;gap:8px;align-items:center}
+.scrollcue i{display:inline-block;width:1px;height:28px;background:var(--ink);opacity:.4;animation:cue 1.6s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:820px){
+ .copy{top:46vh;left:18px;right:18px;width:auto;padding:6px 0}
+ .copy h1{font-size:42px}html[dir=rtl] .copy h1{font-size:38px}
+ .copy h2{font-size:31px;margin-bottom:6px}html[dir=rtl] .copy h2{font-size:28px;line-height:1.35}
+ .copy p.lead{font-size:14px;margin-bottom:10px;line-height:1.45}
+ .kick{margin-bottom:6px}.pops{gap:6px;margin-bottom:10px}.pop{font-size:12.5px;padding:6px 11px}
+ .stats{gap:18px;margin-bottom:10px}.stats b{font-size:30px}
+ .price .amt{font-size:34px}.price{padding:12px 14px;gap:10px}.price .grow{min-width:140px}
+ .price .btn{padding:10px 16px}
+ .shade{margin-bottom:10px}.hero-cta{margin-bottom:12px}
+ #stage{height:calc(42vh - 64px)}.copy{top:42vh}
+ .pops{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:2px 18px}
+ .pops::-webkit-scrollbar{display:none}.pop{flex:none}
+}
+/* short laptop screens: tighter type and spacing so each chapter fits */
+@media(min-width:821px) and (max-height:860px){
+ .copy{top:max(92px,13vh)}
+ .copy h1{font-size:clamp(44px,min(7.4vw,11vh),112px);margin-bottom:14px}
+ html[dir=rtl] .copy h1{font-size:clamp(40px,min(6.2vw,9vh),94px)}
+ .copy h2{font-size:clamp(32px,min(4.6vw,7vh),66px);margin-bottom:10px}
+ html[dir=rtl] .copy h2{font-size:clamp(30px,min(4.2vw,6vh),60px)}
+ .copy p.lead{font-size:15px;margin-bottom:12px}.kick{margin-bottom:10px}
+ .pops{margin-bottom:10px}.pop{padding:6px 12px;font-size:13.5px}
+ .stats{margin-bottom:10px}.stats b{font-size:clamp(30px,4.6vh,44px)}
+ .shade{margin-bottom:12px}.price{padding:14px 18px}.price .amt{font-size:clamp(34px,5vh,46px)}
+ .hero-cta{margin-bottom:14px}.pack{margin-top:8px;padding:10px 16px}
+}
+/* short phones: keep every price card on screen */
+@media(max-width:820px) and (max-height:760px){
+ .copy{top:40vh}#stage{height:calc(40vh - 64px)}.copy p.lead{display:none}.chap[data-c="0"] .copy p.lead{display:block}
+ .pops .pop:nth-child(n+3){display:none}.stats{display:none}.chap[data-c="0"] .stats{display:flex}
+ .copy h1{font-size:36px}
+}
+</style>
+<main id="story">
+
+<section class="chap" data-c="0" id="top">
+  <div class="copy">
+    <div class="kick" data-i18n="k0">Lumière Dental Clinic</div>
+    <h1 data-i18n="h0">Your smile speaks <em>before</em> you do.</h1>
+    <p class="lead" data-i18n="l0">Scroll to watch one tooth go from dull to brilliant, and see exactly what each step costs.</p>
+    <div class="hero-cta"><a class="btn dark" href="#book" data-svc="" data-i18n="book">Book a visit</a><a class="btn ghost" href="#c1" data-i18n="see">See the treatments</a></div>
+    <div class="stats" data-at="0"><div><b data-to="4.9" data-dec="1">0</b><small data-i18n="s0a">Google rating</small></div><div><b data-to="1200" data-suf="+">0</b><small data-i18n="s0b">happy patients</small></div><div><b data-to="7">0</b><small data-i18n="s0c">days a week</small></div></div>
+    <span class="scrollcue"><i></i><span data-i18n="cue">Scroll to fix it</span></span>
+  </div>
+</section>
+
+<section class="chap" data-c="1" id="c1">
+  <div class="copy">
+    <div class="kick" data-i18n="k1">01 · Whitening</div>
+    <h2 data-i18n="h1">From coffee-stained to <em>camera-ready.</em></h2>
+    <p class="lead" data-i18n="l1">Professional in-chair whitening lifts years of stains in a single visit.</p>
+    <div class="shade" data-at=".05"><div class="bar" id="shadebar"></div><div class="lab"><span data-i18n="sh1">A4 · stained</span><span data-i18n="sh2">BL1 · brilliant</span></div></div>
+    <div class="stats" data-at=".35"><div><b data-to="8" data-pre="up to " data-pre-ar="حتى ">0</b><small data-i18n="s1a">shades whiter</small></div><div><b data-to="60">0</b><small data-i18n="s1b">minutes, one visit</small></div></div>
+    <div class="pops"><span class="pop glass" data-at=".45"><svg class="i"><use href="#i-shield"/></svg><span data-i18n="p1a">Gentle on sensitive teeth</span></span></div>
+    <div class="price glass" data-at=".6"><div class="grow"><small data-i18n="pr1">Whitening from</small><div class="amt"><bdi dir="ltr"><span>$</span>240</bdi></div><div class="split" data-i18n="sp1">or 4 interest-free payments of $60</div></div><a class="btn dark" href="#book" data-svc="Whitening" data-i18n="b1">Book whitening</a></div>
+  </div>
+</section>
+
+<section class="chap" data-c="2" id="c2">
+  <div class="copy">
+    <div class="kick" data-i18n="k2">02 · Deep clean</div>
+    <h2 data-i18n="h2">Plaque leaves. <em>Fresh</em> stays.</h2>
+    <p class="lead" data-i18n="l2">Ultrasonic scaling and polish clear the buildup your brush can't reach.</p>
+    <div class="stats" data-at=".15"><div><b data-to="45">0</b><small data-i18n="s2a">minutes</small></div><div><b data-to="2" data-suf="×">0</b><small data-i18n="s2b">a year keeps it away</small></div></div>
+    <div class="pops"><span class="pop glass" data-at=".3"><svg class="i"><use href="#i-tooth"/></svg><span data-i18n="p2a">Scaling + polish</span></span><span class="pop glass" data-at=".4"><svg class="i"><use href="#i-leaf"/></svg><span data-i18n="p2b">Fresher breath, healthier gums</span></span></div>
+    <div class="price glass" data-at=".55"><div class="grow"><small data-i18n="pr2">Deep clean</small><div class="amt"><bdi dir="ltr"><span>$</span>95</bdi></div><div class="split" data-i18n="sp2">check-up and polish included</div></div><a class="btn dark" href="#book" data-svc="Deep clean" data-i18n="b2">Book a clean</a></div>
+    <div class="pack" data-at=".72"><small data-i18n="pkL">SMILE PACKAGE</small><div><span data-i18n="pkN">Whitening + Deep clean</span> <s><bdi dir="ltr">$335</bdi></s><b><bdi dir="ltr">$269</bdi></b></div></div>
+  </div>
+</section>
+
+<section class="chap" data-c="3" id="c3">
+  <div class="copy">
+    <div class="kick" data-i18n="k3">03 · Tooth repair</div>
+    <h2 data-i18n="h3">Chipped today. <em>Fixed</em> today.</h2>
+    <p class="lead" data-i18n="l3">Tooth-coloured bonding is shaped and light-cured in one sitting. No one will ever know.</p>
+    <div class="pops"><span class="pop glass" data-at=".12"><svg class="i"><use href="#i-bolt"/></svg><span data-i18n="p3a">Chips and cracks</span></span><span class="pop glass" data-at=".5"><svg class="i"><use href="#i-light"/></svg><span data-i18n="p3b">Light-cured in minutes</span></span><span class="pop glass" data-at=".78"><svg class="i"><use href="#i-palette"/></svg><span data-i18n="p3c">Matched to your shade</span></span></div>
+    <div class="stats" data-at=".6"><div><b data-to="1">0</b><small data-i18n="s3a">visit</small></div><div><b data-to="30">0</b><small data-i18n="s3b">minutes per tooth</small></div></div>
+    <div class="price glass" data-at=".68"><div class="grow"><small data-i18n="pr3">Bonding from</small><div class="amt"><bdi dir="ltr"><span>$</span>125</bdi></div><div class="split" data-i18n="sp3">per tooth · same-day</div></div><a class="btn dark" href="#book" data-svc="Tooth repair" data-i18n="b3">Book a repair</a></div>
+  </div>
+</section>
+
+<section class="chap" data-c="4" id="c4">
+  <div class="copy">
+    <div class="kick" data-i18n="k4">04 · Root canal + crown</div>
+    <h2 data-i18n="h4">Save the tooth. Crown it in <em>porcelain.</em></h2>
+    <p class="lead" data-i18n="l4">We clear the infection deep in the root, then seal it under a custom ceramic crown that looks and feels natural.</p>
+    <div class="pops"><span class="pop glass" data-at=".14"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="p4a">Digital x-ray diagnosis</span></span><span class="pop glass" data-at=".36"><svg class="i"><use href="#i-heart"/></svg><span data-i18n="p4b">Pain-managed treatment</span></span><span class="pop glass" data-at=".6"><svg class="i"><use href="#i-crown"/></svg><span data-i18n="p4c">Custom porcelain crown</span></span></div>
+    <div class="stats" data-at=".66"><div><b data-to="2">0</b><small data-i18n="s4a">visits</small></div><div><b data-to="10" data-suf="+">0</b><small data-i18n="s4b">years of strength</small></div></div>
+    <div class="price glass" data-at=".74"><div class="grow"><small data-i18n="pr4">Root canal + crown from</small><div class="amt"><bdi dir="ltr"><span>$</span>800</bdi></div><div class="split" data-i18n="sp4">or 4 interest-free payments of $200</div></div><a class="btn dark" href="#book" data-svc="Root canal + crown" data-i18n="b4">Book a check</a></div>
+  </div>
+</section>
+
+<section class="chap" data-c="5" id="c5">
+  <div class="copy">
+    <div class="kick" data-i18n="k5">05 · Dental implant</div>
+    <h2 data-i18n="h5">A missing tooth, <em>replaced</em> for good.</h2>
+    <p class="lead" data-i18n="l5">A titanium implant becomes a new root, topped with a crown matched to your smile.</p>
+    <div class="pops"><span class="pop glass" data-at=".25"><svg class="i"><use href="#i-screw"/></svg><span data-i18n="p5a">Titanium implant</span></span><span class="pop glass" data-at=".55"><svg class="i"><use href="#i-tooth"/></svg><span data-i18n="p5b">Natural-looking crown</span></span></div>
+    <div class="stats" data-at=".62"><div><b data-to="15">0</b><small data-i18n="s5a">year warranty</small></div><div><b data-to="98" data-suf="%">0</b><small data-i18n="s5b">success rate</small></div></div>
+    <div class="price glass" data-at=".72"><div class="grow"><small data-i18n="pr5">Implant + crown from</small><div class="amt"><bdi dir="ltr"><span>$</span>1,200</bdi></div><div class="split" data-i18n="sp5">or 4 interest-free payments of $300</div></div><a class="btn dark" href="#book" data-svc="Dental implant" data-i18n="b5">Book a consult</a></div>
+  </div>
+</section>
+
+<section class="chap" data-c="6" id="c6">
+  <div class="copy">
+    <div class="kick" data-i18n="k6">06 · Clear aligners</div>
+    <h2 data-i18n="h6">Straighter, <em>without</em> the metal.</h2>
+    <p class="lead" data-i18n="l6">Custom clear aligners move teeth into line, quietly, while you get on with life.</p>
+    <div class="pops"><span class="pop glass" data-at=".3"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="p6a">Nearly invisible</span></span><span class="pop glass" data-at=".45"><svg class="i"><use href="#i-fork"/></svg><span data-i18n="p6b">Remove to eat</span></span><span class="pop glass" data-at=".55"><svg class="i"><use href="#i-phone"/></svg><span data-i18n="p6c">Progress check-ins</span></span></div>
+    <div class="stats" data-at=".62"><div><b data-to="22">0</b><small data-i18n="s6a">hours a day</small></div><div><b data-to="6" data-suf="–18">0</b><small data-i18n="s6b">months typical</small></div></div>
+    <div class="price glass" data-at=".75"><div class="grow"><small data-i18n="pr6">Aligners from</small><div class="amt"><bdi dir="ltr"><span>$</span>109</bdi><span data-i18n="mo">/mo</span></div><div class="split" data-i18n="sp6">free smile scan at your first visit</div></div><a class="btn dark" href="#book" data-svc="Clear aligners" data-i18n="b6">Book a scan</a></div>
+  </div>
+</section>
+
+<section class="chap" data-c="7" id="c7">
+  <div class="copy">
+    <div class="kick" data-i18n="k7">Your new smile</div>
+    <h2 data-i18n="h7">Brilliant. Healthy. <em>Yours.</em></h2>
+    <p class="lead" data-i18n="l7">One clinic for every step, with clear prices before you sit in the chair.</p>
+    <div class="pops"><span class="pop glass" data-at=".05"><svg class="i"><use href="#i-star"/></svg><span data-i18n="p7a">4.9 Google rating</span></span><span class="pop glass" data-at=".12"><svg class="i"><use href="#i-cal"/></svg><span data-i18n="p7b">Open 7 days</span></span><span class="pop glass" data-at=".19"><svg class="i"><use href="#i-park"/></svg><span data-i18n="p7c">Free parking</span></span></div>
+    <div class="price glass" data-at=".25" style="max-width:400px"><div class="grow"><small data-i18n="pr7">First visit</small><div class="amt" style="font-size:34px" data-i18n="free">Free consultation</div></div><a class="btn dark" href="#book" data-svc="" data-i18n="b7">Book now</a></div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.after{position:relative;z-index:2;background:#f4f2ee;color:#141312;--ink:#141312;--mut:#6d6a64;--acc:#13806c;--line:rgba(20,19,18,.09)}
+.after h2 em{color:var(--acc)}
+html[dir=rtl] .after h2{line-height:1.25}
+.wrap{max-width:1180px;margin:0 auto;padding:110px 24px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(38px,5vw,64px);line-height:1}
+.tag{display:inline-block;font-size:12px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.rev{border-radius:22px;padding:24px;background:#fff;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.rev:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(40,30,10,.08)}
+.rev .st{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
+.rev p{font-family:var(--serif);font-size:23px;line-height:1.25;margin-bottom:16px}
+html[dir=rtl] .rev p{font-size:21px;line-height:1.6}
+.rev small{color:var(--mut)}
+.doc{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;border-radius:28px;padding:36px;background:linear-gradient(135deg,#fff,#efe9df);border:1px solid var(--line)}
+.mono{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:64px;color:#fff;background:radial-gradient(circle at 30% 25%,#2aa58c,#0d5c4e)}
+.doc h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.1}
+.doc .role{color:var(--acc);font-weight:600;font-size:14px;margin:8px 0 14px}
+.doc blockquote{font-size:18px;color:var(--mut);max-width:580px}
+@media(max-width:700px){.doc{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 22px}.mono{width:110px;height:110px;font-size:48px}}
+</style>
+<section class="after" id="reviews">
+  <div class="wrap">
+    <div class="sec-h"><h2 data-i18n="rvH">Smiles we're <em>proud</em> of.</h2><span class="tag" data-i18n="rvT">Demo reviews</span></div>
+    <div class="revs">
+      <div class="rev"><div class="st" aria-label="5 stars">★★★★★</div><p data-i18n="r1">"Whitening in under an hour, and they told me the price before anything started."</p><small data-i18n="r1n">Mariam A. · Whitening</small></div>
+      <div class="rev"><div class="st" aria-label="5 stars">★★★★★</div><p data-i18n="r2">"Chipped my front tooth on a Friday, walked out fixed the same afternoon."</p><small data-i18n="r2n">Omar K. · Tooth repair</small></div>
+      <div class="rev"><div class="st" aria-label="5 stars">★★★★★</div><p data-i18n="r3">"I was scared of implants. Painless, clear plan, and it looks completely real."</p><small data-i18n="r3n">Rania S. · Implant</small></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:0">
+    <div class="doc">
+      <div class="mono" aria-hidden="true">LH</div>
+      <div><h3 data-i18n="dN">Dr. Layla Haddad</h3><div class="role" data-i18n="dR">Cosmetic &amp; restorative dentist · 12 years</div><blockquote data-i18n="dQ">"Most people put off the dentist because they fear the bill and the chair. We fix both: every price is on this page, and every step is explained before we begin."</blockquote></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#faq .wrap{padding-top:0}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.faq h2{font-size:clamp(38px,5vw,64px);line-height:1;margin-bottom:14px}
+.faq .side p{color:var(--mut);max-width:340px;margin-bottom:16px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:17px;padding:20px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .3s,background .3s,color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;background:currentColor;transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq details[open] summary i{transform:rotate(45deg);background:var(--acc);color:#fff;border-color:var(--acc)}
+.faq summary:hover{color:var(--acc)}
+.faq details p{color:var(--mut);padding:0 0 20px;max-width:600px}
+@media(max-width:860px){.faq{grid-template-columns:1fr;gap:18px}}
+</style>
+<section class="after" id="faq">
+  <div class="wrap">
+    <div class="faq">
+      <div class="side"><h2 data-i18n="fqH">Questions, <em>answered.</em></h2><p data-i18n="fqP">The things people ask before their first visit. Anything else, call or message us.</p><span class="tag" data-i18n="fqT">Sample answers</span></div>
+      <div>
+        <details><summary><span data-i18n="q1">Is the first consultation really free?</span><i aria-hidden="true"></i></summary><p data-i18n="a1">Yes. Your first visit includes an exam, a digital scan and a written treatment plan with prices. You decide afterwards, with no pressure.</p></details>
+        <details><summary><span data-i18n="q2">Do you accept insurance?</span><i aria-hidden="true"></i></summary><p data-i18n="a2">We work with most major insurance plans and handle the paperwork for you. Send us a photo of your card on WhatsApp and we'll confirm your cover before you visit.</p></details>
+        <details><summary><span data-i18n="q3">Can I pay in instalments?</span><i aria-hidden="true"></i></summary><p data-i18n="a3">Most treatments can be split into 4 interest-free payments. The price on each card is the full price, so there are no surprises in the chair.</p></details>
+        <details><summary><span data-i18n="q4">Will it hurt?</span><i aria-hidden="true"></i></summary><p data-i18n="a4">We use gentle techniques and local anaesthetic where needed, and explain every step before we start. Most patients say it was easier than they expected.</p></details>
+        <details><summary><span data-i18n="q5">Do you see children?</span><i aria-hidden="true"></i></summary><p data-i18n="a5">Yes, from age 3. Short, friendly visits help children feel at home in the chair.</p></details>
+        <details><summary><span data-i18n="q6">What if I have a dental emergency?</span><i aria-hidden="true"></i></summary><p data-i18n="a6">Call us. We keep same-day slots open every day for pain, swelling and broken teeth.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#book{background:linear-gradient(180deg,#f4f2ee,#e9e3d8)}
+.chatwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px;align-items:center}
+.chatwrap h2{font-size:clamp(42px,5.6vw,76px);line-height:.98;margin-bottom:16px}
+.chatwrap p{color:var(--mut);max-width:420px}
+.chat{border-radius:28px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 30px 70px rgba(40,30,10,.14)}
+.chat .hd{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat .av{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2aa58c,#0d5c4e);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.chat .hd b{display:block;font-size:15px}
+.chat .hd small{color:var(--acc);font-size:12px;display:flex;align-items:center;gap:6px}
+.chat .hd small i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.chat .body{height:420px;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:#faf8f4}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px;font-size:14.5px;animation:bub .45s cubic-bezier(.2,.8,.2,1) both}
+.bub.bot{background:#fff;border:1px solid var(--line);border-end-start-radius:6px;align-self:flex-start}
+.bub.me{background:var(--acc);color:#fff;border-end-end-radius:6px;align-self:flex-end}
+@keyframes bub{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;animation:bub .45s both}
+.chips button{padding:8px 12px;min-height:36px;border-radius:99px;border:1px solid rgba(19,128,108,.35);color:var(--acc);font-size:13px;background:#fff}
+.chips button:hover{background:var(--acc);color:#fff}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat input{flex:1;border:1px solid var(--line);border-radius:99px;padding:10px 14px;font:inherit;font-size:16px;outline:none;background:#fff;min-width:0}
+.chat input:focus{border-color:var(--acc)}
+.chat form button{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+html[dir=rtl] .chat form button svg{transform:scaleX(-1)}
+@media(max-width:860px){.chatwrap{grid-template-columns:1fr;gap:28px}.chat .body{height:380px}}
+</style>
+<section class="after" id="book">
+  <div class="wrap">
+    <div class="chatwrap">
+      <div>
+        <div class="kick" data-i18n="bkK">Book in 30 seconds</div>
+        <h2 data-i18n="bkH">Slide into <em>our</em> chat.</h2>
+        <p data-i18n="bkP">Pick a treatment and a time. On the live site, this conversation lands straight in the clinic's WhatsApp.</p>
+      </div>
+      <div class="chat">
+        <div class="hd"><div class="av" data-i18n="avS">S</div><div><b data-i18n="chN">Sara · Lumière Dental</b><small><i></i><span data-i18n="chA">Active now</span></small></div></div>
+        <div class="body" id="cb" aria-live="polite"></div>
+        <form id="cf"><input id="ci" placeholder="Type a message…" data-i18n-ph="chPh" autocomplete="off" aria-label="Message" data-i18n-aria="chMsg"><button type="submit" aria-label="Send" data-i18n-aria="chSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#visit{background:#e9e3d8}
+#visit .wrap{padding-top:30px}
+.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
+.vinfo{border-radius:28px;padding:34px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+.vinfo h2{font-size:clamp(36px,4.2vw,56px);line-height:1}
+.vinfo .vlead{color:var(--mut);margin-top:-6px}
+.vrow{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start}
+.vrow .ic{width:42px;height:42px;border-radius:13px;background:rgba(19,128,108,.1);color:var(--acc);display:grid;place-items:center}
+.vrow .ic svg{width:19px;height:19px}
+.vrow small{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mut);font-size:12.5px;margin-bottom:2px}
+.vrow b{font-weight:600}
+.hours div{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;max-width:330px;padding:2px 0}
+.hours bdi{white-space:nowrap}
+.vrow .near{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.hours div.today{color:var(--acc);font-weight:600}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(19,128,108,.1);color:var(--acc)}
+.status i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+.status.shut{background:rgba(180,67,44,.1);color:#b4432c}.status.shut i{background:#d0533a;animation:none}
+.vbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.vinfo .tag{align-self:flex-start}
+.map{position:relative;border-radius:28px;overflow:hidden;min-height:580px;border:1px solid var(--line);background:#efe8dc;box-shadow:0 30px 70px rgba(40,30,10,.12)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map text{font-family:var(--sans)}
+html[dir=rtl] .map .ta{font-style:normal}
+#mz{transform-box:view-box;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s cubic-bezier(.6,.1,.2,1) .3s}
+.map.in .route{stroke-dashoffset:0}
+.map .late{opacity:0;transition:opacity .6s 2.5s}
+.map.in .late{opacity:1}
+.pr{transform-box:fill-box;transform-origin:center;animation:pr 2.6s ease-out infinite}
+.pr.d2{animation-delay:1.3s}
+@keyframes pr{from{transform:scale(.3);opacity:.55}to{transform:scale(1.5);opacity:0}}
+.mopen,.mzoom button,.compass,.mnote{position:absolute;z-index:2;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(40,30,10,.12)}
+.mopen{top:16px;inset-inline-end:16px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;min-height:44px;border-radius:99px;font-size:13.5px;font-weight:600;transition:transform .25s}
+.mopen:hover{transform:translateY(-2px)}
+.mopen .g{color:var(--acc)}
+.mzoom{position:absolute;bottom:16px;inset-inline-end:16px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mzoom button{position:static;width:44px;height:44px;border-radius:14px;font-size:20px;font-weight:500;line-height:1}
+.compass{top:16px;inset-inline-start:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.compass::before{content:"";position:absolute;top:5px;left:50%;margin-left:-4px;border:4px solid transparent;border-bottom:7px solid #d0533a;border-top:0}
+.compass b{margin-top:8px}
+.mnote{bottom:16px;inset-inline-start:16px;font-size:12px;color:var(--mut);padding:6px 12px;border-radius:99px}
+@media(max-width:960px){.visit{grid-template-columns:1fr}.map{min-height:500px}.vinfo{padding:26px 22px}}
+</style>
+<section class="after" id="visit">
+  <div class="wrap">
+    <div class="visit">
+      <div class="vinfo">
+        <div><div class="kick" data-i18n="vK">Visit the clinic</div><h2 data-i18n="vH">Find us on <em>Al Wasl Road.</em></h2></div>
+        <p class="vlead" data-i18n="vP">Free parking at the door, step-free entrance, and same-day slots for emergencies.</p>
+        <div class="vrow"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><small data-i18n="vA">Address</small><b data-i18n="vAd">Villa 24, Al Wasl Road, Jumeirah 1, Dubai</b><span class="near" data-i18n="vNear">Opposite Safa Park · 8 min drive from Downtown</span></div></div>
+        <div class="vrow"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><small><span data-i18n="vHr">Opening hours</span><span class="status"><i></i><span></span></span></small><div class="hours"><div data-days="6,0,1,2,3,4"><span data-i18n="d1">Saturday – Thursday</span><bdi dir="ltr">9:00 – 21:00</bdi></div><div data-days="5"><span data-i18n="d2">Friday</span><bdi dir="ltr">14:00 – 21:00</bdi></div></div></div></div>
+        <div class="vrow"><span class="ic"><svg class="i"><use href="#i-call"/></svg></span><div><small data-i18n="vPh">Phone</small><b><bdi dir="ltr" data-phone>+971 4 000 0000</bdi></b></div></div>
+        <div class="vbtns"><a class="btn dark" data-dir href="https://www.google.com/maps/dir/?api=1&amp;destination=Al%20Wasl%20Road%2C%20Jumeirah%201%2C%20Dubai" target="_blank" rel="noopener"><svg class="i"><use href="#i-nav"/></svg><span data-i18n="vDir">Get directions</span></a><a class="btn ghost" data-tel href="tel:+97140000000"><svg class="i"><use href="#i-call"/></svg><span data-i18n="vCall">Call the clinic</span></a></div>
+        <span class="tag" data-i18n="vTag">Demo address and number</span>
+      </div>
+      <div class="map" id="map">
+        <svg id="msvg" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated map: Lumière Dental on Al Wasl Road, opposite Safa Park, an 8 minute drive from Downtown" data-i18n-aria="mAria"></svg>
+        <a class="mopen" data-maps href="https://www.google.com/maps/search/?api=1&amp;query=Al%20Wasl%20Road%2C%20Jumeirah%201%2C%20Dubai" target="_blank" rel="noopener"><svg class="i g"><use href="#i-pin"/></svg><span data-i18n="mOpen">Open in Google Maps</span><svg class="i"><use href="#i-out"/></svg></a>
+        <div class="compass" aria-hidden="true"><b data-i18n="mN">N</b></div>
+        <div class="mzoom"><button type="button" id="zin" aria-label="Zoom in" data-i18n-aria="zIn">+</button><button type="button" id="zout" aria-label="Zoom out" data-i18n-aria="zOut">−</button></div>
+        <div class="mnote" data-i18n="mNote">Illustrated map</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#call{position:relative;z-index:2;color:#fff;overflow:hidden;background:radial-gradient(120% 150% at 12% 0%,#1d9a82 0%,#0f6b5a 48%,#0a463c 100%)}
+#call::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 90% 110%,rgba(176,141,87,.35),transparent 60%);pointer-events:none}
+#call .wrap{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;padding:96px 24px}
+.ringer{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.ringer b{position:relative;z-index:1;width:104px;height:104px;border-radius:50%;background:#fff;color:#0f6b5a;display:grid;place-items:center;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:ring 3s ease-in-out infinite}
+.ringer b svg{width:42px;height:42px;stroke-width:1.6}
+.ringer i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);animation:wave 3s ease-out infinite}
+.ringer i:nth-child(2){animation-delay:1s}.ringer i:nth-child(3){animation-delay:2s}
+@keyframes wave{from{transform:scale(.55);opacity:1}to{transform:scale(1.45);opacity:0}}
+@keyframes ring{0%,36%,100%{transform:rotate(0)}4%,12%,20%,28%{transform:rotate(-13deg)}8%,16%,24%,32%{transform:rotate(13deg)}}
+#call .kick{color:#bff0e4}
+#call h2{font-size:clamp(38px,4.8vw,64px);line-height:1.02}
+html[dir=rtl] #call h2{line-height:1.3}
+#call h2 em{color:#bff0e4}
+#call .num{display:inline-block;font-family:var(--serif);font-size:clamp(46px,7.4vw,108px);line-height:1.05;letter-spacing:-.02em;margin:10px 0 12px;transition:color .3s}
+#call .num:hover{color:#bff0e4}
+#call p{color:#d4efe8;max-width:540px;margin-bottom:24px}
+.cbtns{display:flex;flex-wrap:wrap;gap:10px}
+.btn.white{background:#fff;color:#0f6b5a}
+.btn.line{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn.line:hover{background:rgba(255,255,255,.1)}
+@media(max-width:720px){#call .wrap{grid-template-columns:1fr;gap:20px;padding:72px 22px}.ringer{width:120px;height:120px}.ringer b{width:78px;height:78px}.ringer b svg{width:32px;height:32px}}
+</style>
+<section id="call">
+  <div class="wrap">
+    <div class="ringer" aria-hidden="true"><i></i><i></i><i></i><b><svg class="i"><use href="#i-call"/></svg></b></div>
+    <div>
+      <div class="kick" data-i18n="cK">Prefer to talk?</div>
+      <h2 data-i18n="cH">A real person <em>picks up.</em></h2>
+      <a class="num" data-tel href="tel:+97140000000"><bdi dir="ltr" data-phone>+971 4 000 0000</bdi></a>
+      <p data-i18n="cP">Our front desk answers whenever we're open, 7 days a week. Prices, insurance, or a tooth that hurts right now: just call.</p>
+      <div class="cbtns"><a class="btn white" data-tel href="tel:+97140000000"><svg class="i"><use href="#i-call"/></svg><span data-i18n="cCall">Call now</span></a><a class="btn line" data-wa href="https://wa.me/97140000000" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span data-i18n="cWa">WhatsApp us</span></a><button class="btn line" type="button" id="copy"><svg class="i"><use href="#i-copy"/></svg><span id="copyT" data-i18n="cCopy">Copy number</span></button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{position:relative;z-index:2;background:#141312;color:#cfcac1;font-size:13px}
+footer .wrap{padding:44px 24px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:24px;align-items:start}
+footer .logo{font-family:var(--serif);font-size:28px;color:#fff;margin-bottom:6px}
+footer .fc{display:flex;flex-direction:column;gap:4px}
+footer .fc a{color:#fff}
+footer .by a{color:#fff;text-decoration:underline}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr;padding-bottom:96px}}
+#pill{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:15;display:flex;align-items:center;gap:14px;padding:8px;padding-inline-start:18px;border-radius:99px;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .6s;font-size:14px;max-width:calc(100% - 24px)}
+#pill.on{transform:translate(-50%,0)}
+#pill b{font-weight:600;white-space:nowrap}
+#pill span{color:var(--mut);white-space:nowrap}
+#mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:16;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:8px;border-radius:24px;transform:translateY(150%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#mbar.on{transform:none}
+#mbar .btn.ghost{background:#fff}
+@media(max-width:820px){#pill{display:none}#mbar{display:grid}}
+</style>
+<footer>
+  <div class="wrap">
+    <div><div class="logo" data-i18n="fLogo">Lumière Dental</div><div data-i18n="fNote">Fictional clinic. Names, prices, figures, reviews and contact details are illustrative. 3D tooth modelled in Blender.</div></div>
+    <div class="fc"><a data-tel href="tel:+97140000000"><bdi dir="ltr" data-phone>+971 4 000 0000</bdi></a><span data-i18n="vAd">Villa 24, Al Wasl Road, Jumeirah 1, Dubai</span><span data-i18n="fHr">Sat–Thu 9:00–21:00 · Fri 14:00–21:00</span></div>
+    <div class="by" data-i18n="fBy">Concept &amp; build by <a href="https://ringwork.co" target="_blank" rel="noopener">Ringwork</a></div>
+  </div>
+</footer>
+<div id="pill" class="glass"><b id="pn">Whitening</b><span id="pp">from $240</span><a class="btn dark" id="pb" href="#book" data-svc="Whitening" data-i18n="pBook">Book</a></div>
+<div id="mbar" class="glass"><a class="btn ghost" data-tel href="tel:+97140000000"><svg class="i"><use href="#i-call"/></svg><span data-i18n="mCall">Call us</span></a><a class="btn dark" href="#book" data-svc="" data-i18n="book">Book a visit</a></div>
+
+<script>
+{
+/* ---- one place to change the clinic's details ---- */
+var CLINIC={phone:'+971 4 000 0000',tel:'+97140000000',wa:'97140000000',place:'Al Wasl Road, Jumeirah 1, Dubai',tz:'Asia/Dubai',
+  hours:[[9,21],[9,21],[9,21],[9,21],[9,21],[14,21],[9,21]]}; /* Sun..Sat, 24h clock */
+
+/* ---- Arabic copy (English lives in the HTML) ---- */
+var AR={logo:'لوميير <i>للأسنان</i>',nW:'التبييض',nR:'الترميم',nI:'الزراعة',nRv:'التقييمات',nV:'موقعنا',book:'احجز موعدك',see:'تعرّف على العلاجات',
+w0:'ابتسامة',w1:'بياض',w2:'نقاء',w3:'ترميم',w4:'تاج',w5:'زراعة',w6:'تقويم',w7:'لك',
+k0:'عيادة لوميير لطب الأسنان',h0:'ابتسامتك تتحدّث <em>قبلك.</em>',l0:'مرّر للأسفل وشاهد سنًّا واحدة تتحوّل من باهتة إلى ناصعة، واعرف تكلفة كل خطوة بدقة.',s0a:'تقييم Google',s0b:'مريض سعيد',s0c:'أيام في الأسبوع',cue:'مرّر لإصلاحها',
+k1:'01 · التبييض',h1:'من بقع القهوة إلى <em>ابتسامة تليق بالكاميرا.</em>',l1:'تبييض احترافي في العيادة يزيل بقع سنوات في جلسة واحدة.',sh1:'A4 · مصفرّة',sh2:'BL1 · ناصعة',s1a:'درجات أكثر بياضًا',s1b:'دقيقة، في زيارة واحدة',p1a:'لطيف على الأسنان الحسّاسة',pr1:'التبييض ابتداءً من',sp1:'أو 4 دفعات بدون فوائد بقيمة <bdi dir="ltr">$60</bdi>',b1:'احجز جلسة تبييض',
+k2:'02 · التنظيف العميق',h2:'يرحل الجير. <em>ويبقى</em> الانتعاش.',l2:'إزالة الجير بالموجات فوق الصوتية ثم التلميع، لتنظيف الترسّبات التي لا تصلها فرشاتك.',s2a:'دقيقة',s2b:'في السنة تكفي لإبعاده',p2a:'إزالة الجير + تلميع',p2b:'نَفَس أنقى ولثة أصحّ',pr2:'التنظيف العميق',sp2:'يشمل الفحص والتلميع',b2:'احجز جلسة تنظيف',pkL:'باقة الابتسامة',pkN:'تبييض + تنظيف عميق',
+k3:'03 · ترميم الأسنان',h3:'انكسرت اليوم؟ <em>تُصلَح</em> اليوم.',l3:'حشوة تجميلية بلون أسنانك تُشكَّل وتُثبَّت بالضوء في جلسة واحدة. لن يلاحظ أحد أبدًا.',p3a:'الكسور والتشقّقات',p3b:'تثبيت بالضوء خلال دقائق',p3c:'مطابقة للون أسنانك',s3a:'زيارة',s3b:'دقيقة لكل سن',pr3:'الترميم التجميلي ابتداءً من',sp3:'لكل سن · في نفس اليوم',b3:'احجز موعد ترميم',
+k4:'04 · علاج العصب + تاج',h4:'أنقذ السن، وتوّجها <em>بالبورسلين.</em>',l4:'نزيل الالتهاب من عمق الجذر، ثم نحميه بتاج خزفي مصمّم لك يبدو ويُحَسّ كالسن الطبيعية.',p4a:'تشخيص بالأشعة الرقمية',p4b:'علاج مع التحكّم بالألم',p4c:'تاج بورسلين مخصّص',s4a:'زيارات',s4b:'سنوات من القوة',pr4:'علاج العصب + التاج ابتداءً من',sp4:'أو 4 دفعات بدون فوائد بقيمة <bdi dir="ltr">$200</bdi>',b4:'احجز فحصًا',
+k5:'05 · زراعة الأسنان',h5:'سنّ مفقودة، <em>تُعوَّض</em> إلى الأبد.',l5:'غرسة من التيتانيوم تصبح جذرًا جديدًا، يعلوها تاج يطابق ابتسامتك.',p5a:'غرسة تيتانيوم',p5b:'تاج بمظهر طبيعي',s5a:'سنة ضمان',s5b:'نسبة النجاح',pr5:'الزراعة + التاج ابتداءً من',sp5:'أو 4 دفعات بدون فوائد بقيمة <bdi dir="ltr">$300</bdi>',b5:'احجز استشارة',
+k6:'06 · التقويم الشفاف',h6:'أسنان مستقيمة، <em>بلا</em> أسلاك معدنية.',l6:'مصفّفات شفافة مصمّمة لك تعيد ترتيب أسنانك بهدوء، بينما تكمل حياتك كالمعتاد.',p6a:'شبه غير مرئية',p6b:'تُنزَع عند الأكل',p6c:'متابعة دورية للتقدّم',s6a:'ساعة يوميًا',s6b:'شهرًا في المعتاد',pr6:'التقويم الشفاف ابتداءً من',mo:' / شهريًا',sp6:'مسح مجاني للابتسامة في زيارتك الأولى',b6:'احجز مسحًا',
+k7:'ابتسامتك الجديدة',h7:'ناصعة. صحية. <em>لك.</em>',l7:'عيادة واحدة لكل خطوة، وأسعار واضحة قبل أن تجلس على الكرسي.',p7a:'تقييم 4.9 على Google',p7b:'مفتوحون 7 أيام',p7c:'مواقف مجانية',pr7:'الزيارة الأولى',free:'استشارة مجانية',b7:'احجز الآن',
+rvH:'ابتسامات <em>نفخر</em> بها.',rvT:'تقييمات توضيحية',r1:'«تبييض في أقل من ساعة، وأخبروني بالسعر قبل أن يبدأ أي شيء.»',r1n:'مريم أ. · التبييض',r2:'«انكسرت سنّي الأمامية يوم الجمعة، وخرجت بها سليمة في العصر نفسه.»',r2n:'عمر ك. · ترميم الأسنان',r3:'«كنت أخاف من الزراعة. بلا ألم، وخطة واضحة، وتبدو طبيعية تمامًا.»',r3n:'رانيا س. · الزراعة',
+dN:'د. ليلى حداد',dR:'طبيبة أسنان تجميلية وترميمية · خبرة 12 عامًا',dQ:'«كثيرون يؤجّلون زيارة طبيب الأسنان خوفًا من الفاتورة ومن الكرسي. نحن نعالج الأمرين: كل سعر موجود في هذه الصفحة، وكل خطوة تُشرح قبل أن نبدأ.»',
+fqH:'أسئلتك، <em>وإجاباتها.</em>',fqP:'ما يسأل عنه الناس قبل زيارتهم الأولى. لأي سؤال آخر، اتصل بنا أو راسلنا.',fqT:'إجابات توضيحية',
+q1:'هل الاستشارة الأولى مجانية فعلًا؟',a1:'نعم. تشمل زيارتك الأولى فحصًا ومسحًا رقميًا وخطة علاج مكتوبة بالأسعار، ثم تقرّر بعدها دون أي ضغط.',
+q2:'هل تقبلون التأمين؟',a2:'نتعامل مع معظم شركات التأمين الكبرى ونتولّى الإجراءات عنك. أرسل لنا صورة بطاقتك عبر واتساب وسنؤكد تغطيتك قبل زيارتك.',
+q3:'هل يمكنني الدفع بالتقسيط؟',a3:'يمكن تقسيم معظم العلاجات على 4 دفعات بدون فوائد. السعر في كل بطاقة هو السعر الكامل، فلا مفاجآت على الكرسي.',
+q4:'هل سأشعر بألم؟',a4:'نستخدم تقنيات لطيفة وتخديرًا موضعيًا عند الحاجة، ونشرح كل خطوة قبل أن نبدأ. معظم المرضى يقولون إن الأمر كان أسهل مما توقّعوا.',
+q5:'هل تستقبلون الأطفال؟',a5:'نعم، من عمر 3 سنوات. زيارات قصيرة وودودة تجعل الأطفال يشعرون بالراحة على الكرسي.',
+q6:'ماذا لو كانت لديّ حالة طارئة؟',a6:'اتصل بنا. نحتفظ يوميًا بمواعيد في اليوم نفسه لحالات الألم والتورّم وكسر الأسنان.',
+bkK:'احجز خلال 30 ثانية',bkH:'تحدّث معنا <em>هنا.</em>',bkP:'اختر العلاج والموعد. في الموقع الفعلي، تصل هذه المحادثة مباشرة إلى واتساب العيادة.',avS:'س',chN:'سارة · لوميير للأسنان',chA:'متصلة الآن',chPh:'اكتب رسالة…',chMsg:'رسالة',chSend:'إرسال',
+vK:'زُر العيادة',vH:'تجدنا في <em>شارع الوصل.</em>',vP:'مواقف مجانية أمام الباب، ومدخل بلا درجات، ومواعيد في اليوم نفسه للحالات الطارئة.',vA:'العنوان',vAd:'فيلا 24، شارع الوصل، جميرا 1، دبي',vNear:'مقابل حديقة الصفا · 8 دقائق بالسيارة من وسط المدينة',vHr:'ساعات العمل',d1:'السبت – الخميس',d2:'الجمعة',vPh:'الهاتف',vDir:'احصل على الاتجاهات',vCall:'اتصل بالعيادة',vTag:'عنوان ورقم توضيحيان',
+mOpen:'افتح في خرائط Google',mAria:'خريطة توضيحية: لوميير للأسنان في شارع الوصل مقابل حديقة الصفا، على بُعد 8 دقائق بالسيارة من وسط المدينة',mN:'ش',zIn:'تكبير',zOut:'تصغير',mNote:'خريطة توضيحية',
+cK:'تفضّل المكالمة؟',cH:'سيردّ عليك <em>شخص حقيقي.</em>',cP:'يردّ فريق الاستقبال طوال ساعات العمل، 7 أيام في الأسبوع. عن الأسعار أو التأمين أو سنّ تؤلمك الآن: اتصل فقط.',cCall:'اتصل الآن',cWa:'راسلنا على واتساب',cCopy:'نسخ الرقم',
+fLogo:'لوميير للأسنان',fNote:'عيادة افتراضية. الأسماء والأسعار والأرقام والتقييمات وبيانات التواصل توضيحية. نموذج السن ثلاثي الأبعاد مصمّم في Blender.',fHr:'السبت–الخميس 9:00–21:00 · الجمعة 14:00–21:00',fBy:'الفكرة والتنفيذ: <a href="https://ringwork.co" target="_blank" rel="noopener">Ringwork</a>',
+pBook:'احجز',mCall:'اتصل بنا'};
+
+/* strings the script writes */
+var TX={
+ en:{title:'Lumière Dental — Sample by Ringwork',lang:'عربي',langAria:'Switch to Arabic',step:'Go to step ',copied:'Copied',open:'Open now',until:'until',closed:'Closed',opens:'opens',tomorrow:'tomorrow',
+  am:' AM',pm:' PM',noon:'12 PM',from:'from ',
+  sv:['Whitening','Deep clean','Tooth repair','Root canal + crown','Dental implant','Clear aligners','Not sure yet'],
+  when:['Today','Tomorrow','This week','Next week'],
+  price:['$240','$95','$125','$800','$1,200','$109'],per:['','','','','','/mo'],pfrom:[1,0,1,1,1,1],
+  hi:"Hi 👋 I'm Sara from Lumière. Which smile upgrade are you thinking about?",great:'Great choice. When would you like to come in?',
+  perfect:'Perfect: {s}, {w}. What name should I book it under?',got:'Got it, {s}. When would you like to come in?',
+  unsure:'No problem, the doctor will advise at your free consultation. Pick the closest one:',
+  done:'Thanks {n}! ✅ Your request is ready. On the live site this goes straight to the clinic\u2019s WhatsApp and they confirm your slot within minutes.',
+  again:'Tap "Start over" to book another visit.',restart:'Start over',wa:'Hi Lumière, I would like to book a visit.',
+  mGulf:'Arabian Gulf',mBeach:'Jumeirah Beach',mPark:'Safa Park',mDown:'Downtown',mJbr:'JUMEIRAH BEACH RD',mWasl:'AL WASL RD',mSzr:'SHEIKH ZAYED RD',mName:'Lumière Dental',mDrive:'8 min drive from Downtown',mParking:'Free parking'},
+ ar:{title:'لوميير للأسنان — نموذج من Ringwork',lang:'English',langAria:'التبديل إلى الإنجليزية',step:'انتقل إلى الخطوة ',copied:'تم النسخ',open:'مفتوح الآن',until:'حتى',closed:'مغلق',opens:'يفتح',tomorrow:'غدًا',
+  am:' صباحًا',pm:' مساءً',noon:'12 ظهرًا',from:'ابتداءً من ',
+  sv:['التبييض','التنظيف العميق','ترميم الأسنان','علاج العصب + تاج','زراعة الأسنان','التقويم الشفاف','لست متأكدًا بعد'],
+  when:['اليوم','غدًا','هذا الأسبوع','الأسبوع القادم'],
+  price:['$240','$95','$125','$800','$1,200','$109'],per:['','','','','',' شهريًا'],pfrom:[1,0,1,1,1,1],
+  hi:'أهلًا 👋 أنا سارة من لوميير. أيّ تحسين لابتسامتك تفكّر فيه؟',great:'اختيار رائع. متى تودّ زيارتنا؟',
+  perfect:'ممتاز: {s}، {w}. باسم من أسجّل الحجز؟',got:'تمام، {s}. متى تودّ زيارتنا؟',
+  unsure:'لا مشكلة، سينصحك الطبيب في استشارتك المجانية. اختر الأقرب:',
+  done:'شكرًا {n}! ✅ طلبك جاهز. في الموقع الفعلي يصل مباشرة إلى واتساب العيادة، ويؤكدون موعدك خلال دقائق.',
+  again:'اضغط «ابدأ من جديد» لحجز زيارة أخرى.',restart:'ابدأ من جديد',wa:'مرحبًا لوميير، أودّ حجز موعد.',
+  mGulf:'الخليج العربي',mBeach:'شاطئ جميرا',mPark:'حديقة الصفا',mDown:'وسط المدينة',mJbr:'شارع جميرا',mWasl:'شارع الوصل',mSzr:'شارع الشيخ زايد',mName:'لوميير للأسنان',mDrive:'8 دقائق بالسيارة من وسط المدينة',mParking:'مواقف مجانية'}};
+var SVK=TX.en.sv,KEYS=[/whit|بيض/i,/clean|scal|polish|تنظيف|جير/i,/repair|chip|bond|crack|ترميم|كسر|حشو/i,/root|canal|crown|عصب|تاج/i,/implant|missing|زراع|غرس/i,/align|brace|straight|invisal|تقويم|مصفف/i];
+var LANG=window.__lang==='ar'?'ar':'en';
+function t(k){return TX[LANG][k]}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var root=document.documentElement,story=document.getElementById('story'),chaps=[].slice.call(document.querySelectorAll('.chap'));
+var I18=[].slice.call(document.querySelectorAll('[data-i18n]')),PH=[].slice.call(document.querySelectorAll('[data-i18n-ph]')),AL=[].slice.call(document.querySelectorAll('[data-i18n-aria]'));
+I18.forEach(function(el){el._en=el.innerHTML});PH.forEach(function(el){el._en=el.placeholder});AL.forEach(function(el){el._en=el.getAttribute('aria-label')});
+
+/* contact links all come from CLINIC */
+function fillContact(){
+  [].forEach.call(document.querySelectorAll('[data-phone]'),function(e){e.textContent=CLINIC.phone});
+  [].forEach.call(document.querySelectorAll('[data-tel]'),function(e){e.href='tel:'+CLINIC.tel});
+  [].forEach.call(document.querySelectorAll('[data-wa]'),function(e){e.href='https://wa.me/'+CLINIC.wa+'?text='+encodeURIComponent(t('wa'))});
+  [].forEach.call(document.querySelectorAll('[data-dir]'),function(e){e.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(CLINIC.place)});
+  [].forEach.call(document.querySelectorAll('[data-maps]'),function(e){e.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CLINIC.place)});
+}
+
+var items=[];chaps.forEach(function(s){var c=+s.dataset.c;s.querySelectorAll('[data-at]').forEach(function(el){items.push({el:el,at:c+parseFloat(el.dataset.at)})})});
+var dots=document.getElementById('dots');
+function goChap(i){scrollTo({top:story.offsetTop+chaps[0].offsetHeight*(i+(i?.08:0)),behavior:reduce?'auto':'smooth'})}
+chaps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.onclick=function(){goChap(i)};dots.appendChild(b)});
+var dbs=[].slice.call(dots.children),pill=document.getElementById('pill'),pn=document.getElementById('pn'),pp=document.getElementById('pp'),pb=document.getElementById('pb'),mbar=document.getElementById('mbar');
+var words=[].slice.call(document.querySelectorAll('#words span')),spot=document.getElementById('spot');
+var S=window.toothState={P:0,visible:true,reduce:reduce};
+var MOOD=[['#eee3cc','rgba(255,248,230,.8)'],['#f6f4ef','rgba(255,255,255,.9)'],['#ecf4f0','rgba(255,255,255,.85)'],['#e6eef5','rgba(255,255,255,.85)'],['#1b1916','rgba(90,170,210,.22)'],['#e3e7ec','rgba(255,255,255,.85)'],['#eeebf4','rgba(255,255,255,.85)'],['#f7f1e5','rgba(255,240,200,.9)']];
+function hex(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+var MC=MOOD.map(function(m){return hex(m[0])});
+var Pt=0,lastC=-1,lastT=performance.now(),copies=chaps.map(function(s){return s.querySelector('.copy')}),lastBg='',dark=false,wasOff=false;
+function sm(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)}
+
+/* shade guide */
+var SH=['#cfa65a','#d6b46f','#dcc085','#e3cd9c','#e9d9b4','#efe5cb','#f5efe0','#fbf9f3'],bar=document.getElementById('shadebar');
+SH.forEach(function(c){var i=document.createElement('i');i.style.background=c;bar.appendChild(i)});
+var knob=document.createElement('span');knob.className='knob';bar.appendChild(knob);
+
+/* count-up numbers; the number sits in its own left-to-right island so Arabic text around it reads right */
+function fmt(v,dec){return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US')}
+function setNum(x,v){var ar=LANG==='ar',d=x.dataset,pre=(ar&&d.preAr!=null?d.preAr:d.pre)||'',suf=(ar&&d.sufAr!=null?d.sufAr:d.suf)||'';x.innerHTML=esc(pre)+'<bdi dir="ltr">'+v+esc(suf)+'</bdi>'}
+function count(el,on){[].forEach.call(el.querySelectorAll('b[data-to]'),function(x){
+    var to=+x.dataset.to,dec=+(x.dataset.dec||0);
+    if(!on){setNum(x,fmt(0,dec));return}
+    if(reduce){setNum(x,fmt(to,dec));return}
+    var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-p,3);setNum(x,fmt(to*e,dec));if(p<1&&x.isConnected)requestAnimationFrame(f)})(t0)})}
+[].forEach.call(document.querySelectorAll('.stats'),function(s){count(s,false)});
+
+function setPill(c){if(c<1||c>6)return;var i=c-1;pn.textContent=t('sv')[i];var ar=LANG==='ar',per=t('per')[i];pp.innerHTML=esc(t('pfrom')[i]?t('from'):'')+'<bdi dir="ltr">'+esc(t('price')[i])+(ar?'':esc(per))+'</bdi>'+(ar?esc(per):'');pb.dataset.svc=SVK[i]}
+
+function frame(now){
+  now=now||performance.now();
+  var r=story.getBoundingClientRect(),H=chaps[0].offsetHeight,dt=Math.min(.5,(now-lastT)/1000);lastT=now;
+  var off=r.bottom<=0;S.visible=!off;if(off!==dots._off){dots._off=off;dots.classList.toggle('gone',off)}
+  barState(r);
+  if(off&&wasOff){requestAnimationFrame(frame);return}
+  wasOff=off;
+  Pt=Math.min(7.999,Math.max(0,-r.top/H));
+  S.P=reduce?Pt:S.P+(Pt-S.P)*(1-Math.exp(-dt*7));
+  copies.forEach(function(el,i){var tl=Pt-i;var o=(i===0?1:sm(-.06,.06,tl))*(i===7?1:1-sm(.86,.97,tl));el.style.opacity=o.toFixed(3);el.style.visibility=o<.01?'hidden':'visible';el.style.transform='translateY('+((tl<.5?1:-1)*(1-o)*24).toFixed(1)+'px)'});
+  for(var i=0;i<items.length;i++){var on=Pt>=items[i].at;if(on!==items[i].on){items[i].on=on;items[i].el.classList.toggle('in',on);if(items[i].el.classList.contains('stats'))count(items[i].el,on)}}
+  var c=Math.floor(Pt),t2=Pt-c;
+  var k=c<7?sm(.86,1,t2):0,a=MC[c],b=MC[Math.min(7,c+1)];
+  var col='rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')';
+  if(off)col='#f4f2ee';
+  if(col!==lastBg){lastBg=col;root.style.background=col}
+  var dk=!off&&((c===4&&t2<.93)||(c===3&&t2>.93));
+  if(dk!==dark){dark=dk;document.body.classList.toggle('dark',dk)}
+  var cw=Math.round(c+k);
+  if(c!==lastC){lastC=c;dbs.forEach(function(x,i){x.classList.toggle('on',i===c)});setPill(c)}
+  words.forEach(function(w,i){var on=i===cw;if(w._on!==on){w._on=on;w.classList.toggle('on',on)}});
+  spot.style.setProperty('--spot',MOOD[cw][1]);
+  var white=c<1?0:c===1?sm(.05,.7,t2):1;knob.style.insetInlineStart=(white*100).toFixed(1)+'%';
+  /* the sticky pill steps aside whenever it would sit on the chapter's own price card or button */
+  var pOn=c>=1&&c<=6&&r.bottom>innerHeight*.6;
+  if(pOn){var pr=pill.getBoundingClientRect(),pt=innerHeight-20-pr.height-16;
+    [].forEach.call(copies[c].querySelectorAll('.price.in,.pack.in'),function(el){var q=el.getBoundingClientRect();if(q.bottom>pt&&q.top<innerHeight)pOn=false})}
+  pill.classList.toggle('on',pOn);
+  requestAnimationFrame(frame);
+}
+
+/* phone bar: after the scroll story, hidden while the chat, map or call band is on screen */
+var hideFor=['book','visit','call'].map(function(id){return document.getElementById(id)}),seen={};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting})},{threshold:.15});hideFor.forEach(function(el){io.observe(el)});
+function barState(r){var on=r.bottom<innerHeight*.35&&!seen.book&&!seen.visit&&!seen.call;if(on!==mbar._on){mbar._on=on;mbar.classList.toggle('on',on)}}
+
+/* the 3D tooth gives up gracefully */
+function fallback(){if(!window.__glOK){document.getElementById('gl').style.display='none';document.getElementById('fallback').style.display='grid'}}
+setTimeout(fallback,8000);addEventListener('unhandledrejection',fallback);
+
+/* ---- chat booking ---- */
+var cb=document.getElementById('cb'),cf=document.getElementById('cf'),ci=document.getElementById('ci');
+var st={step:0,svc:-1,when:'',started:false},pendingSvc=-1,gen=0;
+function scrollB(){cb.scrollTop=cb.scrollHeight}
+function bub(side,text){var d=document.createElement('div');d.className='bub '+side;d.textContent=text;cb.appendChild(d);scrollB();return d}
+function bot(text,after){var g=gen,tp=document.createElement('div');tp.className='bub bot';tp.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';cb.appendChild(tp);scrollB();
+  setTimeout(function(){if(g!==gen)return;tp.textContent=text;scrollB();if(after)after()},reduce?50:900)}
+function chips(list,fn){var w=document.createElement('div');w.className='chips';list.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=function(){w.remove();fn(i)};w.appendChild(b)});cb.appendChild(w);scrollB()}
+function dropChips(){var w=cb.querySelector('.chips');if(w)w.remove()}
+function askWhen(){chips(t('when'),function(i){pickWhen(t('when')[i])})}
+function askSvc(){st.step=1;bot(t('hi'),function(){if(pendingSvc>-1){var s=pendingSvc;pendingSvc=-1;pickSvc(s)}else chips(t('sv'),pickSvc)})}
+function pickSvc(i){st.svc=i;bub('me',t('sv')[i]);st.step=2;bot(t('great'),askWhen)}
+function pickWhen(w){st.when=w;bub('me',w);st.step=3;bot(t('perfect').replace('{s}',t('sv')[st.svc]).replace('{w}',LANG==='ar'?w:w.toLowerCase()))}
+function done(name){st.step=4;bot(t('done').replace('{n}',name),function(){chips([t('restart')],resetChat)})}
+function resetChat(){gen++;cb.innerHTML='';st={step:0,svc:-1,when:'',started:true};askSvc()}
+cf.addEventListener('submit',function(e){e.preventDefault();var v=ci.value.trim();if(!v)return;ci.value='';
+  if(!st.started){st.started=true;st.step=1}
+  bub('me',v);
+  if(st.step===3)done(v.slice(0,40));
+  else if(st.step===1){dropChips();var m=-1;KEYS.forEach(function(re,i){if(m<0&&re.test(v))m=i});
+    if(m>-1){st.svc=m;st.step=2;bot(t('got').replace('{s}',t('sv')[m]),askWhen)}else bot(t('unsure'),function(){chips(t('sv'),pickSvc)})}
+  else if(st.step===2){dropChips();pickWhen(v)}
+  else bot(t('again'))});
+function start(){if(st.started)return;st.started=true;askSvc()}
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start()})},{threshold:.35}).observe(document.getElementById('book'));
+
+/* in-page links: land a little inside each chapter so its text is fully shown; book buttons carry their treatment */
+document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
+  var s=a.dataset.svc,si=s?SVK.indexOf(s):-1;
+  if(si>-1){if(!st.started)pendingSvc=si;else if(st.step===1){dropChips();pickSvc(si)}}
+  var id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;e.preventDefault();
+  if(el.classList.contains('chap'))goChap(+el.dataset.c);
+  else scrollTo({top:el.getBoundingClientRect().top+scrollY-70,behavior:reduce?'auto':'smooth'})});
+
+/* ---- opening hours, in the clinic's own time zone ---- */
+function clinicNow(){var o={};new Intl.DateTimeFormat('en-US',{timeZone:CLINIC.tz,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+  return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(o.weekday),h:(+o.hour%24)+(+o.minute)/60}}
+function hr(h){return h===12?t('noon'):h>12?(h-12)+t('pm'):h+t('am')}
+function hours(){var n=clinicNow(),H=CLINIC.hours[n.d],open=n.h>=H[0]&&n.h<H[1],txt;
+  if(open)txt=t('open')+' · '+t('until')+' '+hr(H[1]);
+  else{var nd=n.h<H[0]?n.d:(n.d+1)%7;txt=t('closed')+' · '+t('opens')+' '+(nd===n.d?'':t('tomorrow')+' ')+hr(CLINIC.hours[nd][0])}
+  [].forEach.call(document.querySelectorAll('.status'),function(s){s.classList.toggle('shut',!open);s.lastElementChild.textContent=txt});
+  [].forEach.call(document.querySelectorAll('.hours [data-days]'),function(r){r.classList.toggle('today',r.dataset.days.split(',').indexOf(String(n.d))>-1)});
+  return {open:open,txt:txt}}
+setInterval(hours,60000);
+
+/* ---- illustrated map: drawn flat, then turned so the coast runs like Dubai's ---- */
+var map=document.getElementById('map'),msvg=document.getElementById('msvg'),zoom=1,K=1;
+function fitMap(){var W=map.clientWidth,H=map.clientHeight;if(!W||!H)return;var a=W/H,vw=620,vh=vw/a;if(vh<480){vh=480;vw=vh*a}
+  msvg.setAttribute('viewBox',(460-vw/2).toFixed(1)+' '+(320-vh/2).toFixed(1)+' '+vw.toFixed(1)+' '+vh.toFixed(1));K=Math.min(1.6,Math.max(1,.9*vw/W))}
+function P(x,y){var dx=x-450,dy=y-310;return [450+dx*.927+dy*.375,310-dx*.375+dy*.927]}
+function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+function drawMap(){
+  var XS=[-520,-300,-120,60,240,636,820,1000,1180,1400],ROWS=[[183,276],[304,449],[491,629],[651,980]],o=[];
+  o.push('<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d0c8"/><stop offset="1" stop-color="#c9e3dd"/></linearGradient>',
+    '<pattern id="wv" width="46" height="18" patternUnits="userSpaceOnUse"><path d="M0 9q11.5-7 23 0t23 0" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.3"/></pattern>',
+    '<filter id="ds" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3c2d14" flood-opacity=".22"/></filter></defs>');
+  o.push('<rect x="-700" y="-700" width="2300" height="2000" fill="#efe8dc"/><g id="mz"><g transform="rotate(-22 450 310)">');
+  o.push('<rect x="-700" y="96" width="2400" height="70" fill="#f1e3c3"/>');
+  /* city blocks */
+  for(var r=0;r<ROWS.length;r++)for(var i=0;i<XS.length-1;i++){
+    var x0=XS[i]+11,x1=XS[i+1]-11,y0=ROWS[r][0],y1=ROWS[r][1],dt=r>=2&&x0>540;
+    if(r===1&&XS[i]===240)continue;
+    o.push('<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+(y1-y0)+'" rx="10" fill="'+(dt?'#e2d7c6':'#e7dfd1')+'"/>');
+    if(dt||r<2){var n=dt?5:3;for(var b=0;b<n;b++){var s=r*97+i*13+b*7,bw=dt?22+rnd(s)*30:14+rnd(s)*18,bh=dt?22+rnd(s+1)*34:12+rnd(s+1)*16,bx=x0+8+rnd(s+2)*Math.max(4,(x1-x0)-bw-16),by=y0+8+rnd(s+3)*Math.max(4,(y1-y0)-bh-16);
+      o.push('<rect x="'+(bx+(dt?5:3))+'" y="'+(by+(dt?5:3))+'" width="'+bw+'" height="'+bh+'" rx="3" fill="#cdbfa9" opacity=".7"/><rect x="'+bx+'" y="'+by+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+(dt?'#f4eee4':'#f1ebe1')+'"/>')}}
+  }
+  /* the clinic's own building */
+  o.push('<rect x="400" y="236" width="52" height="34" rx="5" fill="#13806c" opacity=".22"/><rect x="404" y="240" width="44" height="26" rx="4" fill="#d8ece6" stroke="#13806c" stroke-opacity=".5"/>');
+  /* Safa Park */
+  o.push('<rect x="251" y="304" width="374" height="145" rx="22" fill="#d3e4c6"/><ellipse cx="520" cy="392" rx="58" ry="26" fill="#bfdcd4"/><path d="M270 330 C330 420 420 300 600 420" fill="none" stroke="#f3eee2" stroke-width="5" stroke-linecap="round"/>');
+  for(var k=0;k<34;k++){var tx=264+rnd(k+40)*350,ty=316+rnd(k+80)*122;if(Math.abs(tx-520)<64&&Math.abs(ty-392)<30)continue;o.push('<circle cx="'+tx.toFixed(1)+'" cy="'+ty.toFixed(1)+'" r="'+(5+rnd(k+9)*6).toFixed(1)+'" fill="'+(k%3?'#b6cfa2':'#a6c38f')+'"/>')}
+  /* streets */
+  XS.forEach(function(x){o.push('<path d="M'+x+' 166V1000" stroke="#ddd3c3" stroke-width="13"/><path d="M'+x+' 166V1000" stroke="#fbf8f2" stroke-width="9"/>')});
+  [[170,15,11],[290,18,13]].forEach(function(r){o.push('<path d="M-700 '+r[0]+'H1700" stroke="#ddd3c3" stroke-width="'+r[1]+'"/><path d="M-700 '+r[0]+'H1700" stroke="#fffdf8" stroke-width="'+r[2]+'"/>')});
+  o.push('<path d="M-700 640H1700" stroke="#ddd3c3" stroke-width="12"/><path d="M-700 640H1700" stroke="#fbf8f2" stroke-width="8"/>');
+  o.push('<path d="M-700 470H1700" stroke="#dcbd7f" stroke-width="34"/><path d="M-700 470H1700" stroke="#f4e2b4" stroke-width="28"/><path d="M-700 470H1700" stroke="#fff" stroke-width="1.6" stroke-dasharray="16 14" opacity=".9"/>');
+  /* sea over the top, with a soft coastline */
+  var sea='M-700 116 Q-450 96 -200 120 T300 114 T800 124 T1300 112 T1700 118 V-700 H-700Z';
+  o.push('<path d="'+sea+'" fill="url(#sea)"/><path d="'+sea+'" fill="url(#wv)"/><path d="M-700 116 Q-450 96 -200 120 T300 114 T800 124 T1300 112 T1700 118" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>');
+  /* road names run along the roads */
+  var lab=function(x,y,s,sz,fill){return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="600" fill="'+fill+'" text-anchor="middle" dominant-baseline="central" letter-spacing=".12em" paint-order="stroke" stroke="#fffdf8" stroke-width="4">'+esc(s)+'</text>'};
+  o.push(lab(340,170,t('mJbr'),10.5*K,'#9b9183'),lab(260,290,t('mWasl'),11*K,'#8d8376'),lab(250,470,t('mSzr'),11*K,'#a1803f'));
+  /* the drive from Downtown */
+  var route='M636 580V290H425';
+  o.push('<path class="route" d="'+route+'" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<path class="route" d="'+route+'" fill="none" stroke="#13806c" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>');
+  if(!reduce)o.push('<circle class="late" r="5.5" fill="#fff" stroke="#13806c" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="'+route+'"/></circle>');
+  o.push('</g>');
+  /* labels and markers stay upright */
+  var area=function(p,s,cls,dx,anchor){return '<text x="'+(p[0]+(dx||0)*K).toFixed(1)+'" y="'+p[1].toFixed(1)+'" class="'+cls+'" text-anchor="'+(anchor||'middle')+'" dominant-baseline="central" paint-order="stroke">'+esc(s)+'</text>'};
+  o.push('<style>.ta{font-size:'+22*K+'px;font-style:italic;fill:#3f7d72;font-family:var(--serif)}.tb{font-size:'+12.5*K+'px;font-weight:600;fill:#a4874f;stroke:#f1e3c3;stroke-width:4}.tp{font-size:'+13*K+'px;font-weight:600;fill:#56804a;stroke:#d3e4c6;stroke-width:4}.td{font-size:'+13*K+'px;font-weight:600;fill:#141312;stroke:#f4eee4;stroke-width:4}</style>');
+  o.push(area(P(300,70),t('mGulf'),'ta'),area(P(560,140),t('mBeach'),'tb'),area(P(470,402),t('mPark'),'tp'));
+  var sp=P(636,580),cp=P(425,290),cn=P(636,290);
+  o.push('<g transform="translate('+sp[0].toFixed(1)+' '+sp[1].toFixed(1)+') scale('+K+')"><circle class="pr" r="22" fill="#141312" opacity=".2"/><circle r="8" fill="#141312" stroke="#fff" stroke-width="3"/></g>');
+  o.push(area(sp,t('mDown'),'td',-18,LANG==='ar'?'start':'end'));
+  if(K<1.25)o.push('<g class="late" id="mchip" transform="translate('+cn[0].toFixed(1)+' '+(cn[1]-30).toFixed(1)+')"><rect y="-15" height="30" rx="15" fill="#13806c" filter="url(#ds)"/><text text-anchor="middle" dominant-baseline="central" font-size="12.5" font-weight="600" fill="#fff">'+esc(t('mDrive'))+'</text></g>');
+  o.push('<g transform="translate('+cp[0].toFixed(1)+' '+cp[1].toFixed(1)+') scale('+K+')"><circle class="pr" r="38" fill="#13806c" opacity=".25"/><circle class="pr d2" r="38" fill="#13806c" opacity=".25"/><ellipse cy="2" rx="10" ry="3.5" fill="#000" opacity=".2"/>',
+    '<path d="M0 0C-4-10-19-18-19-33A19 19 0 1 1 19-33C19-18 4-10 0 0Z" fill="#13806c" stroke="#fff" stroke-width="3" filter="url(#ds)"/>',
+    '<use href="#i-tooth" x="-10" y="-43" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
+    '<g id="mcard" transform="translate(0 -84)"><rect y="-22" height="44" rx="12" fill="#fff" filter="url(#ds)"/><path d="M-7 21L0 29 7 21Z" fill="#fff"/><text id="mct" y="-6" text-anchor="middle" font-size="14" font-weight="600" fill="#141312">'+esc(t('mName'))+'</text><text id="mcs" y="11" text-anchor="middle" font-size="11.5" font-weight="500" fill="#13806c"></text></g></g>');
+  o.push('</g>');
+  msvg.innerHTML=o.join('');
+  var len=msvg.querySelector('.route').getTotalLength();[].forEach.call(msvg.querySelectorAll('.route'),function(p){p.style.setProperty('--len',len)});
+  var h=hours();document.getElementById('mcs').textContent=h.txt;
+  [['mcard','#mct'],['mchip','text']].forEach(function(a){var g=document.getElementById(a[0]);if(!g)return;var w=0,rc=g.querySelector('rect');
+    [].forEach.call(g.querySelectorAll('text'),function(x){w=Math.max(w,x.getBBox().width)});w+=30;rc.setAttribute('width',w);rc.setAttribute('x',-w/2)});
+  setZoom(zoom);
+}
+function setZoom(z){zoom=Math.min(2.2,Math.max(1,z));var g=document.getElementById('mz'),cp=P(425,290);if(!g)return;g.style.transformOrigin=cp[0].toFixed(0)+'px '+(cp[1]-30).toFixed(0)+'px';g.style.transform='scale('+zoom+')'}
+document.getElementById('zin').onclick=function(){setZoom(zoom+.4)};
+document.getElementById('zout').onclick=function(){setZoom(zoom-.4)};
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)map.classList.add('in')})},{threshold:.35}).observe(map);
+var mw=0;new ResizeObserver(function(){if(Math.abs(map.clientWidth-mw)<2&&mw)return;mw=map.clientWidth;fitMap();drawMap()}).observe(map);
+
+/* copy number */
+var copyT=document.getElementById('copyT');
+document.getElementById('copy').addEventListener('click',function(){
+  function ok(){copyT.textContent=t('copied');clearTimeout(copyT._t);copyT._t=setTimeout(function(){copyT.innerHTML=LANG==='ar'?AR.cCopy:copyT._en},1600)}
+  function old(){var ta=document.createElement('textarea');ta.value=CLINIC.phone;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();ok()}
+  try{navigator.clipboard.writeText(CLINIC.phone).then(ok,old)}catch(e){old()}});
+
+/* ---- switch language ---- */
+var langBtn=document.getElementById('lang');
+function setLang(l,save){
+  LANG=l==='ar'?'ar':'en';var ar=LANG==='ar';
+  root.lang=LANG;root.dir=ar?'rtl':'ltr';if(ar)window.__addArFonts();
+  I18.forEach(function(el){var v=ar?AR[el.dataset.i18n]:el._en;if(v!=null)el.innerHTML=v});
+  PH.forEach(function(el){el.placeholder=ar?AR[el.dataset.i18nPh]:el._en});
+  AL.forEach(function(el){el.setAttribute('aria-label',ar?AR[el.dataset.i18nAria]:el._en)});
+  langBtn.textContent=t('lang');langBtn.setAttribute('aria-label',t('langAria'));langBtn.lang=ar?'en':'ar';
+  document.title=t('title');
+  dbs.forEach(function(b,i){b.setAttribute('aria-label',t('step')+(i+1))});
+  [].forEach.call(document.querySelectorAll('.stats'),function(s){var on=s.classList.contains('in');[].forEach.call(s.querySelectorAll('b[data-to]'),function(x){setNum(x,fmt(on?+x.dataset.to:0,+(x.dataset.dec||0)))})});
+  setPill(Math.min(6,Math.max(1,lastC)));fillContact();drawMap();
+  if(st.started)resetChat();
+  if(window.fitCopies||typeof fitCopies==='function')try{fitCopies()}catch(e){}
+  if(save)try{localStorage.setItem('lumiere-lang',LANG)}catch(e){}
+  root.classList.remove('i18n-wait');
+}
+langBtn.addEventListener('click',function(){setLang(LANG==='ar'?'en':'ar',true)});
+/* last guard: shrink a chapter's text block a little if it still would not fit the screen */
+function fitCopies(){copies.forEach(function(el){el.style.zoom='';if(innerWidth<=820)return;var top=el.getBoundingClientRect().top,hgt=el.scrollHeight,room=innerHeight-top-18;
+  if(hgt>room)el.style.zoom=Math.max(.72,room/hgt).toFixed(3)})}
+addEventListener('resize',fitCopies);
+setLang(LANG,false);fitCopies();
+if(document.fonts)document.fonts.addEventListener('loadingdone',fitCopies);
+if(document.fonts)document.fonts.addEventListener('loadingdone',function(){drawMap()});
+requestAnimationFrame(frame);
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const S=window.toothState, canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+const camera=new THREE.PerspectiveCamera(32,1,.1,60);
+const key=new THREE.DirectionalLight(0xffffff,1.4);key.position.set(3,5,4);scene.add(key);
+const fill=new THREE.DirectionalLight(0xfff1dd,.5);fill.position.set(-4,1,2);scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff,0xeadfcb,1.1));
+const under=new THREE.DirectionalLight(0xfff6ea,.9);under.position.set(0,-3,5);scene.add(under);
+const rim=new THREE.DirectionalLight(0x9fd8ff,0);rim.position.set(-2,3,-5);scene.add(rim);
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const bump=(a,b,c,d,x)=>ss(a,b,x)*(1-ss(c,d,x));
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+
+/* ---- the Blender tooth ---- */
+/* mesh packed as quantised arrays (no data: URLs, which the artifact sandbox blocks) */
+const d=await (await fetch('tooth.json')).json();
+const b64=s=>{const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u.buffer};
+const qp=new Int16Array(b64(d.p)),qn=new Int8Array(b64(d.q)),qi=new Uint16Array(b64(d.x));
+const pos=new Float32Array(qp.length),nrm=new Float32Array(qn.length);
+for(let k=0;k<qp.length;k++){const a=k%3;pos[k]=d.min[a]+(qp[k]+32767)/65534*(d.max[a]-d.min[a])}
+for(let k=0;k<qn.length;k++)nrm[k]=qn[k]/127;
+const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nrm,3));G.setIndex(new THREE.BufferAttribute(qi,1));G.normalizeNormals();
+const SC=.79,OFF=.28;G.scale(SC,SC,SC);G.translate(0,OFF,0);G.computeBoundingBox();
+const NECK=.42,CC=V(0,.88,0);
+
+const YELLOW=new THREE.Color('#d9b46b'),WHITE=new THREE.Color('#f8f6f0'),DARK=new THREE.Color('#6b4f3a');
+const N=V(1,1,.6).normalize();
+const crownPlane=new THREE.Plane(),chunkPlane=new THREE.Plane();
+const enamel=new THREE.MeshPhysicalMaterial({color:YELLOW.clone(),roughness:.42,clearcoat:1,clearcoatRoughness:.15,sheen:.4,sheenColor:new THREE.Color('#ffffff'),side:THREE.DoubleSide,clippingPlanes:[crownPlane],envMapIntensity:1.4});
+const chunkMat=enamel.clone();chunkMat.clippingPlanes=[chunkPlane];
+const porcelainBase=new THREE.MeshPhysicalMaterial({color:'#fdfcf8',roughness:.08,clearcoat:1,clearcoatRoughness:.04,transparent:true,opacity:0,side:THREE.DoubleSide,envMapIntensity:1.5});
+const alignerBase=new THREE.MeshPhysicalMaterial({color:'#eaf6ff',roughness:.05,transmission:1,thickness:.2,ior:1.4,transparent:true,opacity:0,clearcoat:1,side:THREE.DoubleSide});
+const neighborMat=new THREE.MeshPhysicalMaterial({color:WHITE.clone(),roughness:.18,clearcoat:1,clearcoatRoughness:.15,sheen:.4,sheenColor:new THREE.Color('#ffffff'),envMapIntensity:1.4});
+const metal=new THREE.MeshStandardMaterial({color:'#dfe3e8',metalness:.85,roughness:.32,envMapIntensity:1.6});
+
+const clipped=[];
+function crownShell(baseMat,scale){const m=baseMat.clone();const pl=new THREE.Plane();m.clippingPlanes=[pl];
+  const mesh=new THREE.Mesh(G,m);mesh.scale.setScalar(scale);mesh.userData.base=CC.clone().multiplyScalar(1-scale);mesh.position.copy(mesh.userData.base);
+  mesh.userData.clip={world:pl,local:new THREE.Plane(V(0,1,0),-NECK)};clipped.push(mesh);return mesh}
+
+const tooth=new THREE.Group();scene.add(tooth);
+const main=new THREE.Mesh(G,enamel);tooth.add(main);
+const chunk=new THREE.Mesh(G,chunkMat);chunk.visible=false;tooth.add(chunk);
+const cap=crownShell(porcelainBase,1.05);tooth.add(cap);
+const aligner=crownShell(alignerBase,1.08);tooth.add(aligner);
+
+/* surface points from the real mesh */
+const ray=new THREE.Raycaster();main.updateMatrixWorld(true);
+function hit(from,to){ray.set(from,to.clone().sub(from).normalize());const h=ray.intersectObject(main,false)[0];return h?h.point:null}
+const plaqueMat=new THREE.MeshStandardMaterial({color:'#a8833f',roughness:.95});
+const plaque=[];
+for(let i=0;i<20;i++){const a=i/20*Math.PI*2+Math.sin(i*7.3)*.2,y=.5+((i*37)%10)/10*.16;
+  const p=hit(V(Math.cos(a)*3,y,Math.sin(a)*3),V(0,y,0));if(!p)continue;
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.045+((i*13)%5)/110,16,12),plaqueMat);m.position.copy(p);tooth.add(m);plaque.push(m)}
+const decayMat=new THREE.MeshStandardMaterial({color:'#24170f',roughness:.85,transparent:true});
+const decay=[[.18,.2],[-.22,.12],[.05,-.22],[-.12,-.05],[.26,-.16],[0,.05]].map(([x,z],i)=>{
+  const p=hit(V(x,4,z),V(x,0,z));const m=new THREE.Mesh(new THREE.SphereGeometry(.11+i*.012,20,14),decayMat);
+  m.scale.set(1,.3,1);if(p)m.position.copy(p).add(V(0,-.015,0));tooth.add(m);return m});
+const CORNER=hit(CC.clone().addScaledVector(N,4),CC)||V(.5,1.2,.3);
+const CUT=N.dot(CORNER)-.2;
+
+/* root canal (x-ray) */
+const canalMat=new THREE.MeshBasicMaterial({color:'#ff3b30',transparent:true,opacity:0,depthTest:false});
+const canal=new THREE.Group();tooth.add(canal);
+for(const sx of [-1,1]){const pts=[V(sx*.06,.8,0)];
+  for(const t of [0,.18,.38,.58,.78,.92]){const bx=sx*(.28+.16*t),bz=-.12-1.95*t,by=.05*t*t;pts.push(V(bx*SC,bz*SC+OFF,-by*SC))}
+  const tm=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),80,.04,10),canalMat);tm.renderOrder=10;canal.add(tm)}
+{const ch=new THREE.Mesh(new THREE.SphereGeometry(.14,24,16),canalMat);ch.scale.set(1.6,.7,1.1);ch.position.set(0,.8,0);ch.renderOrder=10;canal.add(ch)}
+
+/* neighbours for the aligner row */
+const row=[-1,1].map(s=>{const g=new THREE.Group();const m=new THREE.Mesh(G,neighborMat);g.add(m);const al=crownShell(alignerBase,1.08);g.add(al);g.userData={s,al};g.scale.setScalar(.92);scene.add(g);return g});
+
+/* implant */
+const implant=new THREE.Group();scene.add(implant);
+const screw=[];
+{const core=new THREE.Mesh(new THREE.CylinderGeometry(.25,.22,1.4,40),metal);core.position.y=-.6;screw.push(core);
+ const pts=[];for(let i=0;i<=240;i++){const a=i/240*Math.PI*2*7;pts.push(V(Math.cos(a)*.27,-1.25+i/240*1.25,Math.sin(a)*.27))}
+ screw.push(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),480,.035,8),metal));
+ const tip=new THREE.Mesh(new THREE.ConeGeometry(.22,.3,40),metal);tip.rotation.x=Math.PI;tip.position.y=-1.45;screw.push(tip);
+ const ab=new THREE.Mesh(new THREE.CylinderGeometry(.15,.2,.45,32),metal);ab.position.y=.25;screw.push(ab);
+ screw.forEach(m=>{m.userData.y=m.position.y;implant.add(m)})}
+const iCrown=crownShell(porcelainBase,1.0);implant.add(iCrown);
+
+/* curing-light tool */
+const tool=new THREE.Group();scene.add(tool);
+{const h=new THREE.CylinderGeometry(.07,.08,1.8,24);h.rotateX(Math.PI/2);h.translate(0,0,-1.05);tool.add(new THREE.Mesh(h,metal));
+ const hd=new THREE.CylinderGeometry(.1,.12,.25,24);hd.rotateX(Math.PI/2);hd.translate(0,0,-.05);tool.add(new THREE.Mesh(hd,metal));}
+const toolTip=new THREE.Mesh(new THREE.SphereGeometry(.07,16,12),new THREE.MeshBasicMaterial({color:'#4fd8ff'}));toolTip.position.z=.1;tool.add(toolTip);
+const toolLight=new THREE.PointLight('#5fd0ff',0,3);toolLight.position.z=.2;tool.add(toolLight);
+
+/* sparkles */
+function starTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+  const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.2,'rgba(176,141,87,.9)');g.addColorStop(1,'rgba(176,141,87,0)');
+  x.fillStyle=g;x.beginPath();for(let i=0;i<8;i++){const r=i%2?6:32,a=i/8*Math.PI*2;x.lineTo(32+Math.cos(a)*r,32+Math.sin(a)*r)}x.closePath();x.fill();return new THREE.CanvasTexture(c)}
+const sp=new THREE.BufferGeometry(),spA=[];
+for(let i=0;i<70;i++){const u=Math.random()*Math.PI*2,v=Math.acos(2*Math.random()-1),r=1.5+Math.random()*.9;spA.push(Math.sin(v)*Math.cos(u)*r,Math.cos(v)*r*.9,Math.sin(v)*Math.sin(u)*r)}
+sp.setAttribute('position',new THREE.Float32BufferAttribute(spA,3));
+const spMat=new THREE.PointsMaterial({size:.16,map:starTex(),transparent:true,opacity:0,depthWrite:false});
+const sparkles=new THREE.Points(sp,spMat);scene.add(sparkles);
+
+/* soft contact shadow */
+const shadow=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(60,45,20,.45)');g.addColorStop(1,'rgba(60,45,20,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=-1.75;scene.add(m);return m})();
+
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+
+const tmpPlane=new THREE.Plane(),outDir=V(.55,.75,.45).normalize(),look=V(),camT=V();
+const t0=performance.now();
+const wrapTo=(target,base)=>target+Math.PI*2*Math.round((base-target)/(Math.PI*2));
+
+function update(){
+  const P=S.P,c=Math.min(7,Math.floor(P)),t=P-c,time=(performance.now()-t0)/1000,idle=S.reduce?0:1;
+
+  /* colour + x-ray */
+  const white=c<1?0:c===1?ss(.05,.7,t):1;
+  const decayAmt=c===4?ss(.02,.12,t):c===5?1:0;
+  const xr=c===4?bump(.12,.2,.42,.5,t):0;
+  enamel.color.copy(YELLOW).lerp(WHITE,white).lerp(DARK,decayAmt*.3);
+  enamel.roughness=lerp(.42,.16,white);
+  const wantT=xr>.001;if(enamel.transparent!==wantT){enamel.transparent=wantT;enamel.needsUpdate=true}
+  enamel.opacity=1-.8*xr;enamel.depthWrite=xr<.05;
+  chunkMat.color.copy(enamel.color);chunkMat.roughness=enamel.roughness;
+  canal.visible=xr>.01;canalMat.opacity=xr;canalMat.color.set('#ff3b30').lerp(new THREE.Color('#2de0c2'),c===4?ss(.28,.38,t):0);
+  rim.intensity=xr*2.5;
+
+  /* plaque */
+  plaque.forEach((m,i)=>{const k=c<2?1:c===2?1-ss(.1+i*.022,.25+i*.022,t):0;m.scale.setScalar(Math.max(k,.0001));m.visible=k>.01});
+
+  /* chip + repair */
+  let cutD=9,chunkOn=false,fall=0,glow=0,toolIn=0;
+  if(c===3){cutD=t>=.1&&t<.85?lerp(CUT,CUT+1.5,ss(.5,.85,t)):9;chunkOn=t>=.1&&t<.5;fall=ss(.1,.45,t);
+    toolIn=ss(.32,.5,t)*(1-ss(.86,.98,t));glow=bump(.48,.56,.8,.88,t)}
+  enamel.emissive.setRGB(.04*glow+.04*xr,.2*glow+.12*xr,.28*glow+.2*xr);chunkMat.emissive.copy(enamel.emissive);
+
+  /* porcelain crown */
+  const capOn=c===4?ss(.52,.86,t):c===5?1:0;
+  cap.visible=capOn>.001;cap.material.opacity=Math.min(1,capOn*1.6);cap.position.copy(cap.userData.base).add(V(0,(1-capOn)*2.6,0));
+  decayMat.opacity=1-.6*xr;
+  decay.forEach((m,i)=>{const k=decayAmt*ss(i*.015,.06+i*.015,c===4?t:1);m.visible=k>.01&&c>=4&&c<=5;m.scale.set(k,.3*k,k)});
+
+  /* placement */
+  let ty=0,rz=0;
+  if(c===5)ty=ss(0,.28,t)*4.4;
+  if(c===6){ty=(1-ss(.12,.42,t))*4.4;rz=.5*(1-ss(.55,.95,t))}
+  const rowIn=c===6?ss(.08,.38,t):c===7?1-ss(0,.3,t):0;
+  const intro=S.reduce?1:ss(0,1.4,time);
+  tooth.position.set(0,ty+(idle?Math.sin(time*1.1)*.05:0)-(1-intro)*.3,0);
+  tooth.scale.setScalar(.85+.15*intro);
+
+  /* rotation + focus */
+  const base=P*.9+(idle?Math.sin(time*.5)*.15:0)+mx*.35;
+  const f3=c===3?ss(0,.1,t)*(1-ss(.9,1,t)):0;
+  const fx=c===4?bump(.1,.18,.44,.52,t):0;
+  const ftop=c===4?(bump(0,.06,.08,.14,t)+bump(.5,.58,.9,1,t)):0;
+  let ry=lerp(base,wrapTo(Math.atan2(-N.x,N.z),base),f3);
+  ry=lerp(ry,wrapTo(0,base),fx);
+  ry=lerp(ry,wrapTo(.35,base),rowIn);
+  tooth.rotation.set(.12+f3*.35+ftop*.5+my*.15-fx*.05,ry,rz);
+
+  /* aligners */
+  const al=c===6?ss(.4,.75,t):c===7?1-ss(0,.25,t):0;
+  aligner.visible=al>.001;aligner.material.opacity=al;aligner.position.copy(aligner.userData.base).add(V(0,(1-al)*3.2,0));
+  row.forEach((g,i)=>{const s=g.userData.s;g.visible=rowIn>.001;
+    g.position.set(s*(2.05+(1-rowIn)*5),(idle?Math.sin(time*1.1+i*1.7)*.05:0),-.2);
+    const straight=c===6?ss(.55,.95,t):1;g.rotation.set(.12,s*-.55,s*.4*(1-straight));
+    const a2=g.userData.al;a2.visible=al>.001;a2.material.opacity=al;a2.position.copy(a2.userData.base).add(V(0,(1-al)*3.4,0))});
+
+  /* implant */
+  implant.visible=c===5||(c===6&&t<.3);
+  if(implant.visible){const sIn=c===5?ss(.25,.65,t):1,icr=c===5?ss(.68,.92,t):1,leave=c===6?ss(0,.25,t):0;
+    screw.forEach(m=>{m.position.y=m.userData.y+(1-sIn)*4.5});implant.rotation.y=sIn*12;
+    iCrown.position.copy(iCrown.userData.base).add(V(0,(1-icr)*3,0));iCrown.visible=icr>.001;iCrown.material.opacity=Math.min(1,icr*1.6);
+    implant.position.y=-leave*4.5+(idle?Math.sin(time*1.1)*.05:0)}
+
+  scene.updateMatrixWorld(true);
+
+  /* clipping planes follow their meshes */
+  tmpPlane.set(N.clone().negate(),cutD);crownPlane.copy(tmpPlane).applyMatrix4(main.matrixWorld);
+  chunk.visible=chunkOn;
+  if(chunkOn){chunk.position.set(N.x*fall*1.4,N.y*fall*.8-fall*fall*3.2,N.z*fall*1.4);chunk.rotation.set(fall*2.2,fall*1.3,-fall*1.8);chunk.updateMatrixWorld(true);
+    tmpPlane.set(N.clone(),-CUT);chunkPlane.copy(tmpPlane).applyMatrix4(chunk.matrixWorld)}
+  clipped.forEach(m=>{const u=m.userData.clip;u.world.copy(u.local).applyMatrix4(m.matrixWorld)});
+
+  /* curing tool */
+  tool.visible=toolIn>.001;
+  const cornerW=tooth.localToWorld(CORNER.clone());
+  if(tool.visible){tool.position.copy(cornerW).addScaledVector(outDir,.38+(1-toolIn)*4.5);tool.lookAt(cornerW);toolLight.intensity=glow*4;toolTip.material.color.setHSL(.53,1,.55+glow*.2)}
+
+  /* sparkles + shadow */
+  const spk=(c===1?bump(.65,.85,.92,1,t):0)+(c===7?ss(.05,.3,t):0);
+  spMat.opacity=spk;sparkles.rotation.y=time*.08;sparkles.visible=spk>.01;
+  const present=Math.max(1-clamp(ty/2.5),implant.visible?1-clamp(implant.position.y/-2.5):0);
+  shadow.material.opacity=present*(document.body.classList.contains('dark')?.25:.9);
+  shadow.scale.set(1+rowIn*2.6,1,1);
+
+  /* camera: macro on the chip, pull back for the row */
+  const lap=innerWidth>820?(innerHeight<=800?1.15:innerHeight<=950?1.08:1):1; /* laptops: pull the camera back a little */
+  const zBase=(camera.aspect<1?8.6:7.4)*lap,zRow=(camera.aspect<1?17:12.5)*lap;
+  const macro=c===3?bump(.06,.2,.8,.94,t):0;
+  const zoom=c===7?ss(.3,.6,t)*.6:0;
+  const z=lerp(lerp(zBase,zRow,rowIn)-zoom,zBase*.8,macro);
+  look.set(0,-.15,0).lerp(cornerW,macro*.45);
+  camT.set(mx*.3,.25+macro*.4,z);camera.position.copy(camT);camera.lookAt(look);
+}
+
+function loop(){requestAnimationFrame(loop);if(!S.visible)return;if(canvas.clientWidth!==Math.round(canvas.width/renderer.getPixelRatio()))size();update();renderer.render(scene,camera)}
+window.__glOK=true;
+loop();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -62,3 +62,4 @@ Ibrahim Shanan founded Ringwork after seeing service businesses with excellent r
 - [Sample: Northline Heating and Air](https://ringwork.co/samples/northline/index.html): concept website for a fictional HVAC company
 - [Sample: Shieldline Pest Control](https://ringwork.co/samples/shieldline/index.html): concept website for a fictional pest control company
 - [Sample: Clearflow Plumbing](https://ringwork.co/samples/clearflow/index.html): concept website for a fictional plumbing company, English and Arabic
+- [Sample: Lumière Dental](https://ringwork.co/samples/lumiere/index.html): concept website for a fictional dental clinic, 3D scroll story, English and Arabic
