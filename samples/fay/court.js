@@ -183,13 +183,17 @@ void main(){
 const names=['villa','blue','sea','sofa','patina'];
 function preload(imgs,mobile,cb,late=false){
  names.forEach((key,i)=>{
- if(!late&&(i===1||i===2||i===3))return;let url=i===4?asset('bronze-lite'):asset(key+(mobile&&i<4?'-m':''));
- if(i===4&&imgs.large&&!mobile&&imgs[key]?.url===asset('bronze-4k')){cb(4);return}
+ if(!late&&(i===1||i===2||i===3))return;let url=i===4?asset(imgs.intro&&imgs.large&&!mobile?'bronze-4k':'bronze-lite'):asset(key+(mobile&&i<4?'-m':''));
+ if(i===4&&imgs.large&&!mobile&&imgs[key]?.ready&&imgs[key]?.url===asset('bronze-4k')){cb(4);return}
  if(imgs[key]?.url===url){
-  if(imgs[key].ready){cb(i);if(i===4&&imgs.large&&!mobile&&!imgs[key].upgrading)imgs.upgrade(imgs[key])}
+  if(imgs[key].ready){cb(i);if(i===4&&!imgs.intro&&imgs.large&&!mobile&&!imgs[key].upgrading)imgs.upgrade(imgs[key])}
   return
  }
- const img=new Image();imgs[key]=img;img.url=url;img.onload=()=>{if(imgs[key]===img){img.ready=true;cb(i);if(i===4&&imgs.large)imgs.upgrade(img)}};img.onerror=()=>{if(imgs[key]===img&&url!==asset(key)){url=asset(key);img.src=url}};img.src=url;
+ const img=new Image();imgs[key]=img;img.url=url;img.onload=()=>{if(imgs[key]===img){img.ready=true;cb(i);if(i===4&&imgs.large&&!imgs.intro)imgs.upgrade(img)}};img.onerror=()=>{if(imgs[key]!==img)return
+  if(url===asset('bronze-4k'))url=asset('bronze-lite')
+  else if(url!==asset(key))url=asset(key)
+  else{imgs.intro?.error();return}
+  img.src=url};img.src=url;
  })
 }
 function openGL(c,imgs){
@@ -251,7 +255,7 @@ function flat(c,imgs){
  }}
 }
 function mount(el,notify){
- const imgs={large:!el.closest('#views,.brief')&&!navigator.connection?.saveData&&(navigator.deviceMemory||8)>2};
+ const imgs={intro:notify,large:!el.closest('#views,.brief')&&!navigator.connection?.saveData&&(navigator.deviceMemory||8)>2};
  const capture=el.id==='source';
  let settle=0,slow=false;
  let c=el.querySelector('canvas'),engine,gl=false,obs,frame=0,alive=true,mobile,request=true,last=0,streak=0;
@@ -266,8 +270,8 @@ function mount(el,notify){
   detail.onload=()=>{preview.upgrading=false;if(alive&&!mobile&&imgs.patina===preview){detail.ready=true;imgs.patina=detail;loadTexture(4)}}
   detail.onerror=()=>{preview.upgrading=false};detail.src=detail.url
  }
- let hydrated=false
- function loadTexture(i){if(!alive)return;try{engine.load(i)}catch{fallback();fit()}ready.add(i);request=true;start()}
+ let hydrated=!!notify
+ function loadTexture(i){if(!alive)return;try{engine.load(i)}catch{fallback();fit()}ready.add(i);notify?.progress(ready.size*18);request=true;start()}
  function hydrate(){if(!hydrated){hydrated=true;preload(imgs,mobile,loadTexture,true)}}
  function fit(){
   let w=el.clientWidth,h=el.clientHeight;
@@ -284,7 +288,7 @@ function mount(el,notify){
   }request=true;start()
  }
  function render(now){
-  if(!alive||!ready.has(0)||s.sleep)return;
+  if(!alive||!ready.has(0)||s.sleep||(notify&&ready.size<5))return;
   if((s.t<0||s.t>.05)&&!ready.has(4))return;
   if(s.t<0&&!ready.has(s.view===2?3:2))return;
   if(s.t>=.05&&(!ready.has(2)||!ready.has(1)))return;
@@ -295,6 +299,11 @@ function mount(el,notify){
    b[i*2]=Math.cos(a);b[i*2+1]=Math.sin(a)
   }
   engine.draw(s,b,mobile);c.style.opacity=1;
+  if(notify){
+   // Synchronize the first GPU frame only, before dismissing the cover.
+   if(gl){const ctx=c.getContext('webgl2');ctx.readPixels(0,0,1,1,ctx.RGBA,ctx.UNSIGNED_BYTE,new Uint8Array(4));if(ctx.isContextLost())return}
+   notify.finish();notify=null;imgs.intro=null
+  }
   if(request&&last&&now-last>37&&now-last<340)streak++;else streak=Math.max(0,streak-1)
   const moving=request;
   last=now;request=false
