@@ -296,7 +296,8 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 [dir=rtl] .hero #h1 .l>span{white-space:nowrap}
 [dir=rtl] .hero #h1 em:after{bottom:-.26em;height:.065em}
 }
-</style></head>
+</style><link rel="stylesheet" href="showcase.css?v=1">
+</head>
 <body>
 <div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg>ringwork</div><div class="lbar"><i id="lbi"></i></div><div class="lpc" id="lpc">0%</div></div></div>
 <script>
@@ -313,7 +314,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
  function finish(){if(window.rwReady)return;window.rwReady=true;setTimeout(()=>{document.getElementById('ldr').classList.add('out');h.classList.remove('lding');dispatchEvent(new Event('rw:ready'))},220)}
  requestAnimationFrame(upd);
  let loaded=false,listed=false;const chk=()=>{if(loaded&&fonts&&listed&&imgsDone>=imgs)done=true};
- document.addEventListener('DOMContentLoaded',()=>{const L=[...document.images];imgs=L.length;L.forEach(i=>{if(i.loading==='lazy')i.loading='eager';if(i.complete)imgsDone++;else{const d=()=>{imgsDone++;chk()};i.addEventListener('load',d);i.addEventListener('error',d)}});listed=true;chk()});
+ document.addEventListener('DOMContentLoaded',()=>{const L=[...document.images].filter(i=>i.loading!=='lazy');imgs=L.length;L.forEach(i=>{if(i.complete)imgsDone++;else{const d=()=>{imgsDone++;chk()};i.addEventListener('load',d);i.addEventListener('error',d)}});listed=true;chk()});
  if(document.fonts)document.fonts.ready.then(()=>{fonts=1;chk()});else fonts=1;
  addEventListener('load',()=>{loaded=true;chk()});
  setTimeout(()=>done=true,12000);}
@@ -364,65 +365,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
     <div class="hacts"><a class="btn co" href="#preview">احصل على معاينة مجانية</a><a class="btn ln" href="#work">شاهد أعمالنا</a></div>
   </div>
 
-<style>
-.film{position:relative;margin-top:clamp(48px,6vw,80px);border-radius:clamp(20px,2.6vw,36px);overflow:hidden;background:var(--teal);aspect-ratio:16/8.4;isolation:isolate}
-#rings{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.stage{position:absolute;left:50%;top:47%;width:min(72%,960px);transform:translate(-50%,-50%);z-index:1}
-.win{position:relative;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.6);aspect-ratio:16/9.6}
-.bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#f1f4f3;border-bottom:1px solid #e3e9e7}
-.bar i{width:10px;height:10px;border-radius:50%;background:#d6dedb}
-.url{margin:0 auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e9e7;border-radius:8px;font:500 12px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;color:#5d6f6a;padding:4px 12px;max-width:60%;white-space:nowrap;overflow:hidden}
-.url b{color:#c4321a;font-weight:600}.url.sec b{color:#1d8a5c}
-.spd{position:absolute;top:6px;right:12px;z-index:5;background:#fff;border:1px solid #e3e9e7;border-radius:8px;padding:3px 10px;font:600 11px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;display:flex;align-items:center;gap:7px}
-.spd i{width:8px;height:8px;border-radius:50%;background:#e0442b}.spd.sec i{background:#1d8a5c}
-.view{position:absolute;inset:36px 0 0 0;overflow:hidden}
-.tiles{position:absolute;inset:0;pointer-events:none}.tile{position:absolute;overflow:hidden}
-.cap{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(14px,2vw,26px);z-index:2;display:flex;gap:10px;align-items:center;color:#cfe6df;font:500 14px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif}
-.cap b{color:#fff;font-weight:600}
-.dots{position:absolute;right:clamp(16px,2.4vw,32px);bottom:clamp(18px,2.2vw,30px);z-index:2;display:flex;gap:6px}
-.dots i{width:22px;height:3px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
-.dots i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
-@media(max-width:700px){.film{aspect-ratio:4/5.4}.stage{width:84%;top:46%}.win{aspect-ratio:9/12.4}.url{max-width:80%}.spd,.dots{display:none}.cap{font-size:13px}}
-</style>
-  <div class="film rv" id="film">
-    <canvas id="rings" aria-hidden="true"></canvas>
-    <div class="stage">
-      <div class="win">
-        <div class="bar"><i></i><i></i><i></i><div class="url" id="url"><b id="lock">غير آمن</b><span id="dom">northlinehvac.com</span></div></div>
-        <div class="spd" id="spd"><i></i><span id="spt">9.4 ث للتحميل</span></div>
-        <div class="view" id="view">
-
-<style>
-.old{position:absolute;inset:0;background:#eee!important;color:#474747;font:clamp(10px,1vw,15px)/1.55 Arial,sans-serif;overflow:hidden}
-.old .ob{background:white!important;padding:2.6% 5%;display:flex;align-items:center;justify-content:space-between;color:#333}
-.ob strong{font:bold italic 1.85em Georgia;color:var(--brand)}
-.old .menu{background:var(--brand);color:white;padding:1.3% 5%;word-spacing:1.8em;white-space:nowrap}
-.old .oc{margin:3% auto;width:91%;background:white;display:grid;grid-template-columns:2fr 1fr;border:1px solid #ddd}
-.old article,.old aside{padding:2em}
-.old aside{background:#f7f7f7;border-left:1px solid #ddd}
-.old h3{font:normal 1.65em Georgia;color:var(--brand);margin-bottom:.6em}
-.old .serv{white-space:pre-line;color:#34608b;line-height:2.2;text-decoration:underline}
-.old .more{display:inline-block;background:#666;color:white;padding:.4em 1.4em;margin-top:1em}
-.old .copyright{text-align:center;color:#777}
-@media(max-width:700px){.old .ob{display:block;padding:5%}.old .ob strong{display:block;font-size:1.55em}.old .menu{word-spacing:.6em;padding:3%}.old article,.old aside{padding:1.25em}}
-.new{position:absolute;inset:0;background:#fff;overflow:hidden;visibility:hidden}
-.new img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;will-change:transform}
-@media(max-width:700px){.old .oc{grid-template-columns:1fr}.old ul,.old .oz{display:none}}
-</style>
-          <div class="old" id="old" aria-hidden="true">
-<div class="ob"><strong class="on">نورثلاين للتدفئة والتكييف</strong><span>ساعات العمل<br>الاثنين إلى الجمعة، ٨ ص – ٥ م</span></div>
-<div class="menu">الرئيسية　 من نحن　 الخدمات　 العروض　 اتصل بنا</div>
-<div class="oc"><article><h3>مرحبًا بكم في <span class="on"></span></h3>نحن شركة عائلية تأسست عام ١٩٩٨. نقدّم خدمات <span id="trade"></span> للمنازل والشركات في المنطقة. للحصول على عرض سعر، يرجى التواصل مع مكتبنا خلال ساعات العمل.<br><span class="more">اقرأ المزيد «</span></article>
-<aside><h3>خدماتنا</h3><div class="serv" id="serv"></div></aside></div>
-<div class="copyright">© ٢٠١٩ <span class="on"></span>　 |　 سياسة الخصوصية　 |　 خريطة الموقع</div></div>
-          <div class="new" id="new" aria-hidden="true"><img id="shot" alt="" decoding="async"></div>
-          <div class="tiles" id="tiles"></div>
-        </div>
-      </div>
-    </div>
-    <div class="cap"><span>نعيد الآن تصميم</span><b id="capn">نورثلاين للتدفئة والتكييف</b></div>
-    <div class="dots" id="dots"></div>
-  </div>
+<div id="studio"></div>
 </div></section>
 
 <style>
@@ -438,87 +381,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   <p id="stmt">نبني مواقع تنمو معك. نحوّل المواقع القديمة والبطيئة إلى مواقع سريعة وجميلة تجعل الزوار عملاء وتكسب ثقتهم، ثم نحافظ عليها كذلك شهرًا بعد شهر.</p>
 </div></section>
 
-<style>
-/* FAY’ • featured sample */
-#work{scroll-margin-top:100px}
-.fayFeature{--pad:clamp(26px,4vw,62px);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:110px;padding:var(--pad);border-radius:clamp(20px,2vw,28px);min-height:clamp(460px,44vw,610px);background:#24180e;color:#fffaf1;text-decoration:none;margin:clamp(34px,4vw,54px) 0 0}
-.fayFeature picture,.fayFeature:before{position:absolute;inset:0;z-index:-2}
-.fayFeature img{width:100%;height:100%;object-fit:cover;object-position:58% 56%;transition:transform 1.5s cubic-bezier(.2,.75,.26,1)}
-.fayFeature:before{content:"";z-index:-1;background:linear-gradient(0deg,#0f0905e8,transparent 58%),linear-gradient(110deg,#140e09b0,transparent 58%),linear-gradient(180deg,#23180e50,transparent 32%)}
-.fayFlag,.fayAction,.fayDetails,.fayTop{display:flex;align-items:center}
-.fayTop,.fayDetails{justify-content:space-between;gap:24px}
-.fayFlag{gap:12px;font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
-.fayFlag svg{width:29px;height:28px;fill:#ffdbab}
-.fayFlag path{transform-box:fill-box;transform-origin:center;transition:transform .6s calc(var(--i)*65ms)}
-.fayTop>span:last-child{font-size:14px;font-weight:500;text-shadow:0 1px 6px #1b0d01}
-.fayDetails{align-items:flex-end}
-.fayFeature h3{color:inherit;font:400 clamp(60px,7.6vw,114px)/1 'Times New Roman',serif;letter-spacing:-.05em}
-.fayFeature p{margin:14px 0 0;max-width:42ch;text-wrap:pretty;color:#fffaf1;line-height:1.55;font-size:clamp(16px,1.3vw,19px)}
-.fayAction{flex:none;gap:22px;font-weight:650;font-size:15px;background:#fff9ee;color:#291d12;padding:16px 23px;border-radius:99px;transition:background .35s}
-.fayAction svg{width:19px;height:19px;transition:transform .45s}
-.fayFeature:focus-visible{outline:4px solid var(--co);outline-offset:5px}
-.fayFeature:is(:hover,:focus-visible) .fayAction{background:#f7cd93}
-[dir=rtl] .fayFeature:before{transform:scaleX(-1)}
-[dir=rtl] .fayFeature h3{line-height:1.25}
-[dir=rtl] .fayFlag,[dir=rtl] .fayAction{font-size:17px}
-[dir=rtl] .fayAction svg{scale:-1 1}
-@media(prefers-reduced-motion:no-preference){
- .fayFeature:is(:hover,:focus-visible) img{transform:scale(1.045)}
- .fayFeature:is(:hover,:focus-visible) path[style]{transform:rotateY(60deg)}
- .fayFeature:is(:hover,:focus-visible) .fayAction svg{transform:translate(3px,-3px)}
-}
-.fayFeature+.cases{margin-top:24px}
-@media(min-width:761px){
- .fayFeature+.cases .case{grid-column:span 6}
- .fayFeature+.cases:has(>.case:nth-child(5):last-child) .case:nth-child(-n+3){grid-column:span 4}
- .fayFeature+.cases .thumb{aspect-ratio:16/11}
- .fayFeature+.cases .mock{width:82%}
- .fayFeature+.cases .meta{display:grid;gap:5px}
- .fayFeature+.cases .peek{font-size:12px;top:11px;inset-inline-end:11px}
-}
-@media(max-width:760px){
- .fayFeature{--pad:clamp(21px,5.3vw,32px);min-height:clamp(460px,116vw,550px);gap:104px}
- .fayFeature:before{background:linear-gradient(0deg,#110b06ed,rgba(24,12,6,.68) 33%,transparent 72%),linear-gradient(180deg,#1009059e,transparent 26%)}
- .fayDetails{flex-direction:column;align-items:flex-start;gap:22px}
- .fayTop{gap:10px}.fayFlag{font-size:10.5px;gap:8px;letter-spacing:.1em}.fayFlag svg{width:23px}
- .fayTop>span:last-child{font-size:12px}
- .fayFeature h3{font-size:64px}.fayFeature p{margin-top:9px;font-size:16px}
- .fayAction{padding:14px 20px;gap:18px}
- [dir=rtl] .fayFlag{font-size:15px}
-}
-@media(max-width:375px){.fayTop>span:last-child{display:none}.fayFeature{gap:86px}}
-.work-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.cases{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
-.peek{position:absolute;top:14px;inset-inline-end:14px;z-index:3;background:rgba(255,255,255,.94);color:#0f2a25;font-size:13px;font-weight:600;padding:7px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none;transition:transform .25s,background .25s}.peek b{font-weight:700;margin-inline-start:2px}.case:hover .peek{transform:translateY(-2px);background:#fff}
-.case{grid-column:span 6;display:block;text-decoration:none;color:inherit}
-.case.big{grid-column:span 12}
-.thumb{border-radius:clamp(18px,2vw,28px);overflow:hidden;position:relative;aspect-ratio:16/10;display:grid;place-items:center}
-.case.big .thumb{aspect-ratio:16/7.5}
-.mock{width:74%;aspect-ratio:16/10;background:#fff;border-radius:12px;box-shadow:0 40px 70px -36px rgba(0,0,0,.55);overflow:hidden;transition:transform .8s cubic-bezier(.2,.8,.2,1);display:grid;grid-template-rows:auto 1fr}
-.case.big .mock{width:66%}
-.case:hover .mock{transform:translateY(-8px) scale(1.02)}
-.mb{height:16px;background:#f1f4f3;display:flex;gap:4px;align-items:center;padding:0 8px}.mb i{width:5px;height:5px;border-radius:50%;background:#d6dedb}
-.mc{padding:7% 8%;display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:center}
-.mock img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.mc h4{margin:0;font:800 clamp(13px,1.7vw,24px)/1.05 "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;letter-spacing:-.03em;color:#10231f}
-.mc p{margin:8% 0;height:6px;border-radius:9px;background:#e8eeec;width:80%}
-.mc .bt{display:inline-block;height:14px;width:44%;border-radius:99px}
-.mc .im{aspect-ratio:1;border-radius:10px}
-.meta{display:flex;justify-content:space-between;gap:16px;padding:18px 4px 0;align-items:baseline;flex-wrap:wrap}
-.meta span{color:var(--mute);font-size:15px}
-.tag{font:600 12px "Plus Jakarta Sans","IBM Plex Sans Arabic",sans-serif;padding:5px 11px;border-radius:99px;background:var(--mint);color:var(--teal)}
-@media(max-width:760px){.case,.case.big{grid-column:span 12}.mock,.case.big .mock{width:86%}.case.big .thumb{aspect-ratio:16/10}}
-</style>
-<section class="band" id="work" style="padding-top:0"><div class="w">
-  <div class="work-h rv"><h2>نماذج<br>من أعمالنا.</h2><p class="lead" style="margin:0;max-width:26em">مواقع نموذجية لشركات افتراضية، لتحكم على المستوى قبل أن تدفع أي شيء. لكل مهنة تصميمها الخاص، لا قوالب جاهزة.</p></div>
-  <a class="fayFeature" href="samples/fay/ar.html" target="_blank" rel="noopener" aria-label="استكشف فيء، موقع معماري تفاعلي مميّز يفتح في علامة تبويب جديدة.">
-    <picture><source media="(max-width: 620px)" srcset="samples/fay/assets/villa-m.webp"><img src="samples/fay/assets/closing.webp" loading="lazy" decoding="async" alt=""></picture>
-    <div class="fayTop"><span class="fayFlag"><svg viewBox="0 0 44 39" aria-hidden="true"><path style="--i:0" d="M1 10L10 8V36L1 38Z"/><path style="--i:1" d="M15 7L22 5.5V33.5L15 35Z"/><path style="--i:2" d="M27 4L32 3V31L27 32Z"/><path style="--i:3" d="M38 1.5L41 1V29L38 30Z"/></svg>مشروع مميّز</span><span>عمارة · دبي</span></div>
-    <div class="fayDetails"><div><h3>فيء</h3><p>تجوّل في فيلا على البحر، وحرّك الشرائح البرونزية بتقنية ثلاثية الأبعاد، وشاهد كيف يتغيّر ضوء الفناء من الغروب إلى الغسق.</p></div>
-    <span class="fayAction">استكشف الفيلا<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17 17 3M4 3h13v13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></div>
-  </a>
-  <div class="cases" id="cases"><a class="case rv big" href="samples/northline/ar.html" target="_blank" rel="noopener" aria-label="نورثلاين للتدفئة والتكييف، يفتح الموقع النموذجي كاملًا في نافذة جديدة"><div class="thumb" style="background:#1d3fd6"><span class="peek">انقر للمعاينة <b>↖</b></span><div class="mock"><div class="mb"><i></i><i></i><i></i></div><img src="img/northline-ar.jpg" alt="الصفحة الرئيسية لموقع نورثلاين للتدفئة والتكييف النموذجي" loading="eager"></div></div><div class="meta"><h3>نورثلاين للتدفئة والتكييف</h3><span>نموذج تكييف وتدفئة</span></div></a><a class="case rv" href="samples/shieldline/ar.html" target="_blank" rel="noopener" aria-label="شيلدلاين لمكافحة الحشرات، يفتح الموقع النموذجي كاملًا في نافذة جديدة"><div class="thumb" style="background:#0d2619"><span class="peek">انقر للمعاينة <b>↖</b></span><div class="mock"><div class="mb"><i></i><i></i><i></i></div><img src="img/shieldline-ar.jpg" alt="الصفحة الرئيسية لموقع شيلدلاين لمكافحة الحشرات النموذجي" loading="eager"></div></div><div class="meta"><h3>شيلدلاين لمكافحة الحشرات</h3><span>نموذج مكافحة الحشرات</span></div></a><a class="case rv" href="samples/clearflow/index.html?lang=ar" target="_blank" rel="noopener" aria-label="كلير فلو للسباكة، يفتح الموقع النموذجي كاملًا في نافذة جديدة"><div class="thumb" style="background:#062b3f"><span class="peek">انقر للمعاينة <b>↖</b></span><div class="mock"><div class="mb"><i></i><i></i><i></i></div><img src="img/clearflow-ar.jpg" alt="الصفحة الرئيسية لموقع كلير فلو للسباكة النموذجي" loading="eager"></div></div><div class="meta"><h3>كلير فلو للسباكة</h3><span>نموذج سباكة</span></div></a><a class="case rv big" href="samples/lumiere/index.html#ar" target="_blank" rel="noopener" aria-label="لوميير لطب الأسنان، يفتح الموقع النموذجي كاملًا في نافذة جديدة"><div class="thumb" style="background:#e9dcc2"><span class="peek">انقر للمعاينة <b>↖</b></span><div class="mock"><div class="mb"><i></i><i></i><i></i></div><img src="img/lumiere-ar.jpg" alt="الصفحة الرئيسية لموقع لوميير لطب الأسنان النموذجي" loading="eager"></div></div><div class="meta"><h3>لوميير لطب الأسنان</h3><span>نموذج عيادة أسنان</span></div></a></div>
-</div></section>
+<section id="work" aria-label="نماذج من أعمالنا"><div class="w"><a href="samples/fay/ar.html" target="_blank" rel="noopener">فيء</a> · <a href="samples/northline/ar.html" target="_blank" rel="noopener">نورثلاين للتدفئة والتكييف</a> · <a href="samples/shieldline/ar.html" target="_blank" rel="noopener">شيلدلاين لمكافحة الحشرات</a> · <a href="samples/clearflow/index.html?lang=ar" target="_blank" rel="noopener">كلير فلو للسباكة</a> · <a href="samples/maison/index.html" target="_blank" rel="noopener">ميزون لطب الأسنان</a> · <a href="samples/lumiere/index.html#ar" target="_blank" rel="noopener">لوميير لطب الأسنان</a></div></section>
 
 <style>
 .nums{background:var(--teal2);color:#eaf6f2}
@@ -938,54 +801,6 @@ if(G&&!window.rwReady){G.globalTimeline.pause();addEventListener('rw:ready',()=>
 // ---------- contact settings live in config.js (shared by the English and Arabic pages) ----------
 const CONTACT=Object.assign({whatsapp:'',email:'',formEndpoint:'',booking:''},window.RINGWORK_CONTACT||{});
 
-// ---------- trades shown in the film ----------
-const TR=[
- {name:'نورثلاين للتدفئة والتكييف',dom:'northlinehvac.com',img:'img/northline-page-ar.jpg',mimg:'img/northline-m-ar.jpg',ob:['#5c7da6','#2f4e78'],bg:'#cfcabd'},
- {name:'شيلدلاين لمكافحة الحشرات',dom:'shieldlinepest.com',img:'img/shieldline-page-ar.jpg',mimg:'img/shieldline-m-ar.jpg',ob:['#4f7d3a','#264a1c'],bg:'#d9d3b8'},
- {name:'كلير فلو للسباكة',dom:'clearflowplumbing.ae',img:'img/clearflow-page-ar.jpg',mimg:'img/clearflow-m-ar.jpg',ob:['#8a3d8f','#4d1d52'],bg:'#c9d2d6'}];
-const MOB=matchMedia('(max-width:700px)');const pic=d=>MOB.matches?d.mimg:d.img;
-TR.forEach(d=>{const im=new Image();im.src=pic(d)});
-
-// ---------- rings ----------
-const cv=$('rings'),cx=cv.getContext('2d');let W=0,H=0;const LITE=matchMedia('(max-width:900px),(pointer:coarse)').matches;const DPR=LITE?1:Math.min(2,devicePixelRatio||1);const waves=[];
-function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
-const ringRO=new ResizeObserver(size);ringRO.observe(cv);size();
-function ring(x,y,s){waves.push({x,y,r:8,a:s?.6:.18,v:s?2.6:1.2})}
-let last=0,vis=true;
-let fr=0;function frame(t){fr++;if(vis&&(!LITE||fr%2===0)){cx.clearRect(0,0,W,H);const ox=W/2,oy=H*.52;
- for(let i=1;i<=8;i++){const r=i*120+((t/55)%120);cx.beginPath();cx.arc(ox,oy,r,0,7);cx.strokeStyle=`rgba(191,238,224,${.07*(1-i/9)})`;cx.lineWidth=1;cx.stroke()}
- for(let i=waves.length-1;i>=0;i--){const w=waves[i];w.r+=w.v;w.a*=.985;cx.beginPath();cx.arc(w.x,w.y,w.r,0,7);cx.strokeStyle=`rgba(255,107,74,${w.a})`;cx.lineWidth=1.6;cx.stroke();if(w.a<.015)waves.splice(i,1)}
- if(t-last>3400){last=t;ring(ox,oy,false)}}
- if(!reduce)requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-const filmIO=new IntersectionObserver(e=>{vis=e[0].isIntersecting});filmIO.observe($('film'));
-
-// ---------- the film: old site fades, new site builds, next trade ----------
-const view=$('view'),old=$('old'),neu=$('new'),tiles=$('tiles');
-$('dots').innerHTML=TR.map(()=>'<i><b></b></i>').join('');const dots=[...document.querySelectorAll('#dots b')];
-function setTrade(d,behind=false){document.querySelectorAll('.old .on').forEach(e=>e.textContent=d.name);if(!behind)$('capn').textContent=d.name;if(!behind)$('dom').textContent=d.dom;
- old.style.setProperty('--brand',d.ob[1]);
- const list=[['التدفئة والتكييف','إصلاح المكيّفات','تركيب أنظمة التدفئة','تنظيف مجاري الهواء'],['مكافحة الحشرات','فحص النمل الأبيض','مكافحة القوارض','مكافحة النمل'],['السباكة','تسليك المصارف','كشف التسرّبات','تركيب سخانات المياه']][TR.indexOf(d)];
- $('trade').textContent=list[0];$('serv').textContent=list.slice(1).join('\n');
- if(behind)return;const im=$('shot');if(im.getAttribute('src')!==pic(d))im.src=pic(d);im.alt='إعادة تصميم '+d.name;}
-let idx=0,tl;
-function play(){
- const d=TR[idx];setTrade(d);
- G.set(old,{autoAlpha:1});G.set(neu,{autoAlpha:1,clipPath:'inset(0% 0% 0% 100%)'});
- G.set('#shot',{y:0});
- $('lock').textContent='غير آمن';$('url').classList.remove('sec');$('spd').classList.remove('sec');$('spt').textContent='9.4 ث للتحميل';
- dots.forEach((b,i)=>G.set(b,{scaleX:i<idx?1:0}));
- tl=G.timeline({onComplete:()=>{idx=(idx+1)%TR.length;play()}});
- tl.to(dots[idx],{scaleX:1,duration:9.4,ease:'none'},0)
- .to(neu,{clipPath:'inset(0% 0% 0% 0%)',duration:1.25,ease:'power2.inOut'},2)
- .to('#shot',{scale:1.001,duration:1.25,ease:'power2.out'},2)
- .to('#shot',{y:()=>-Math.max(0,($('shot').offsetHeight-view.clientHeight)*.62),duration:4,ease:'power2.inOut'},4.3)
- .add(()=>{$('lock').textContent='آمن';$('url').classList.add('sec');$('spd').classList.add('sec');const o={v:9.4};G.to(o,{v:1.2,duration:1,ease:'power2.out',onUpdate:()=>$('spt').textContent=o.v.toFixed(1)+' ث للتحميل'});
-   const b=view.getBoundingClientRect(),c=cv.getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>ring(b.left-c.left+b.width/2,b.top-c.top+b.height/2,true),i*260)},3.2)
- .add(()=>{const next=TR[(idx+1)%TR.length];setTrade(next,true);},8.55)
- .to(neu,{autoAlpha:0,duration:.78,ease:'sine.inOut'},8.62);
-}
-
 // ---------- rotating words ----------
 const words=['تصميم<b>.</b> بناء<b>.</b> إطلاق<b>.</b>','تصميم<b>.</b> تطوير<b>.</b> عناية<b>.</b>','أسرع<b>.</b> أوضح<b>.</b> أوثق<b>.</b>'];let wi=0;
 function rotate(){if(!G||reduce)return;const el=$('rot');G.to(el,{yPercent:-110,opacity:0,duration:.45,ease:'power2.in',onComplete:()=>{wi=(wi+1)%words.length;el.innerHTML=words[wi];G.fromTo(el,{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:.55,ease:'power3.out'})}})}
@@ -994,15 +809,6 @@ setInterval(rotate,3200);
 // ---------- statement words ----------
 const st=$('stmt');const keys=['Building','websites','that','scale.'];
 {const ws=st.textContent.trim().split(' ');const sp=ws.map((w,i)=>`<span class="wd${i<4?' k':''}">${w}</span>`);st.innerHTML=sp.slice(0,-3).join(' ')+' <span class="mm">'+sp.slice(-3).join(' ')+'</span>'}
-
-// ---------- work ----------
-const C=[{n:'نورثلاين للتدفئة والتكييف',t:'تكييف وتدفئة',big:1,bg:'#1d3fd6',acc:'#ff5b2e',h:'Too hot, too cold? We fix it today.',href:'samples/northline/ar.html',img:'img/northline-ar.jpg',d:'Thermostat problem picker, online booking, missed-call text-back.'},
- {n:'شيلدلاين لمكافحة الحشرات',t:'مكافحة الحشرات',bg:'#0d2619',acc:'#ffd23f',h:'Bugs out. For good.',href:'samples/shieldline/ar.html',img:'img/shieldline-ar.jpg',d:'Shield hero, tap-a-room pest finder, seasonal plan.'},
- {n:'كلير فلو للسباكة',t:'سباكة',bg:'#062b3f',acc:'#13b5d6',h:'A plumber at your door in 60 minutes.',href:'samples/clearflow/index.html?lang=ar',img:'img/clearflow-ar.jpg',d:'Live arrival map, emergency guide, English and Arabic.'},
- {n:'ميزون لطب الأسنان',t:'عيادة أسنان',bg:'#10201b',acc:'#d6aa6d',h:'Your best smile starts at 8:00.',href:'samples/maison/index.html',img:'img/maison.jpg',d:'يوم كامل في العيادة أثناء التمرير، قبل وبعد، تقييم الابتسامة، خريطة دبي، حجز المواعيد. بالعربية والإنجليزية.'},
- {n:'لوميير لطب الأسنان',t:'عيادة أسنان',bg:'#e9dcc2',acc:'#13806c',h:'Your smile speaks before you do.',href:'samples/lumiere/index.html#ar',img:'img/lumiere-ar.jpg',d:'3D tooth scroll story, prices per treatment, map and click-to-call, English and Arabic.'}];
-$('cases').innerHTML=C.map(c=>{const inner=`<div class="thumb" style="background:${c.bg}">${c.soon?'':`<span class="peek">${(matchMedia('(pointer:coarse)').matches?'اضغط للمعاينة':'انقر للمعاينة')} <b>↖</b></span>`}<div class="mock"><div class="mb"><i></i><i></i><i></i></div>${c.img?`<img src="${c.img}" alt="الصفحة الرئيسية لموقع ${c.n} النموذجي" loading="lazy">`:`<div class="mc"><div><h4>${c.h}</h4><p></p><span class="bt" style="background:${c.acc}"></span></div><div class="im" style="background:linear-gradient(140deg,${c.bg},${c.acc})"></div></div>`}</div></div><div class="meta"><h3>${c.n}</h3><span>${c.soon?'<span class="tag">قريبًا</span>':'نموذج '+c.t}</span></div>`;
- return c.href?`<a class="case rv${c.big?' big':''}" href="${c.href}" target="_blank" rel="noopener" aria-label="${c.n}، يفتح الموقع النموذجي كاملًا في نافذة جديدة">${inner}</a>`:`<div class="case rv">${inner}</div>`}).join('');
 
 // ---------- numbers + clocks ----------
 $('ngrid').innerHTML=[['24','ساعة','لترى معاينة صفحتك الرئيسية الجديدة مجانًا'],['7','أيام','من موافقتك إلى إطلاق موقعك الجديد'],['2','ث','أو أقل لفتح الموقع على الهاتف'],['1','اشتراك','شهري يغطي الاستضافة والعناية والتعديلات']].map(n=>`<div class="n rv"><b data-n="${n[0]}">0<small>${n[1]}</small></b><span>${n[2]}</span></div>`).join('');
@@ -1047,9 +853,10 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$(id).
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('eml'))){err.textContent='أدخل بريدًا إلكترونيًا نرسل إليه المعاينة.';return}
  err.textContent='';const first=v('nm').split(' ')[0];
  const lines=[`طلب معاينة مجانية`,`الاسم: ${v('nm')}`,`النشاط: ${v('biz')}`,`الموقع: ${v('site')}`,`البريد: ${v('eml')}`,`الدولة: ${v('reg2')||'-'}`];
+ if($('f').dataset.project)lines.push('النموذج: '+$('f').dataset.project);
  const esc=t=>t.replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
  if(CONTACT.formEndpoint){const btn=$('f').querySelector('button[type=submit]');btn.disabled=true;btn.classList.add('busy');btn.textContent='جارٍ الإرسال…';
-  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2'),page:'ar',_replyto:v('eml'),_subject:'Free preview (AR): '+v('biz')})});
+  try{const r=await fetch(CONTACT.formEndpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:v('nm'),business:v('biz'),website:v('site'),email:v('eml'),country:v('reg2'),inspiration:$('f').dataset.project||undefined,page:'ar',_replyto:v('eml'),_subject:'Free preview (AR): '+v('biz')})});
    if(!r.ok)throw 0;rwFormOK(esc(first),esc(v('biz')),esc(v('eml')));$('f').reset()}
   catch(_){rwFormFail()}
   btn.disabled=false;btn.classList.remove('busy');btn.textContent='اطلب معاينتي المجانية';return}
@@ -1151,9 +958,7 @@ if(G&&ST&&!reduce){
   document.querySelectorAll('.n b').forEach(b=>{const o={v:0},n=+b.dataset.n;ST.create({trigger:b,start:'top 88%',once:true,onEnter:()=>G.to(o,{v:n,duration:1.6,ease:'power2.out',onUpdate:()=>{b.firstChild.nodeValue=Math.round(o.v)}})})});
  document.querySelectorAll('.row').forEach(r=>{const t=G.timeline({scrollTrigger:{trigger:r,start:'top 80%',once:true}});t.from(r.querySelector('.now'),{opacity:0,x:-16,duration:.6}).to(r.querySelector('.arw i'),{scaleX:1,duration:.5,ease:'power2.inOut'},'-=.1').from(r.querySelector('.fut'),{opacity:0,x:16,duration:.6},'-=.1')});
  G.from('.wm',{yPercent:30,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.wm',start:'top 95%',once:true}});
- setTrade(TR[0]);G.set(old,{autoAlpha:1});
- const observe=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){if(!tl)play();else tl.resume()}else if(tl)tl.pause()});observe.observe(view);
-}else{show();setTrade(TR[0]);$('lock').textContent='آمن';$('url').classList.add('sec');$('spd').classList.add('sec');$('spt').textContent='1.2 ث للتحميل';$('capn').parentElement.querySelector('span').textContent='بعد إعادة التصميم';old.style.visibility='hidden';neu.style.visibility='visible'}
+}else{show()}
 }
 </script>
 <script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
@@ -1196,15 +1001,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:124p
 [dir=rtl] .wm{font-size:min(16.5vw,130px)}
 }
 @media(max-width:700px){
-.win .bar{gap:4px;padding:0 7px}
-.win .bar i{width:6px;height:6px;flex:none}
-.win .url{font-size:clamp(10px,2.85vw,12px);gap:5px;padding:4px 6px;max-width:none;line-height:1.55}
-#dom{direction:ltr;unicode-bidi:isolate}
-.film .cap{justify-content:center;inset-inline:6px;bottom:2.5%;font-size:clamp(11px,3vw,14px);gap:5px;line-height:1.5}
-.old .ob strong{font-size:1.3em}
-.old .menu{font-size:clamp(8px,2.2vw,11px)}
-.old article{padding:1em}
-.old h3{font-size:1.35em}
 .hacts{display:grid;grid-template-columns:1.52fr 1fr;gap:9px}
 .hacts .btn{padding:0 6px;font-size:clamp(14px,4vw,16px)}
 .n b small{font-size:.37em}
@@ -1219,7 +1015,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:124p
 .hacts,.ft .sendb{display:flex;flex-direction:column;align-items:stretch}
 .hacts .btn{font-size:16px}
 .mmenu .mfoot .btn{font-size:14px}
-.win .bar i{display:none}
+
 .n b{font-size:45px}
 }
 @media(max-height:490px) and (max-width:900px){
@@ -1230,5 +1026,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:124p
 .mmenu .mfoot{margin-top:6px}
 .mmenu .mfoot .btn{min-height:44px}
 }
-</style></body>
+</style><script src="showcase.js?v=1"></script>
+</body>
 </html>
