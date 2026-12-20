@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FAY’ · A Ringwork Studio concept</title><style>*{box-sizing:border-box}html{color:#f6f1e9;background:#171513;font:16px/1.4 'Segoe UI',Arial,sans-serif}body{margin:0}button,select{font:inherit;color:inherit;cursor:pointer;padding:9px 0;border:0;background:transparent;min-height:44px}button:hover,button:focus-visible,select:focus-visible{color:#e8b777}button:focus-visible,select:focus-visible{outline:2px solid currentColor;outline-offset:4px}select option{color:black}button:disabled{opacity:.42;cursor:auto}header,footer,.controls,.tools{display:flex;align-items:center;justify-content:space-between;gap:24px}header,footer{position:fixed;inset-inline:0;padding:18px 5vw;z-index:3;pointer-events:none}header{top:0;background:linear-gradient(#100d0a80,transparent)}footer{bottom:0;background:linear-gradient(transparent,#100d0a70)}header>*,footer>*{pointer-events:auto}.brand,.type,small{font:500 .8rem/1.45 Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}.brand{font-weight:600}.brand em{font-weight:400;text-transform:none;letter-spacing:.06em;font-style:normal;color:#e2b88a}main{min-height:100svh;position:relative;isolation:isolate;display:flex;align-items:center;padding:110px 5vw}main:before{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#080603b9,transparent 89%),linear-gradient(transparent 46%,#0d090652);z-index:-1}#lead{max-width:64vw}#visual{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:60% 50%}h1{font:normal clamp(3.5rem,7.1vw,9rem)/.98 'Times New Roman',serif;letter-spacing:-.052em;margin:25px 0}p{font-size:clamp(1rem,1.5vw,1.5rem);line-height:1.47;max-width:39ch;margin:0}#mainButton{margin-top:30px;border-bottom:1px solid currentColor}#pages{display:flex;gap:6px;align-items:center}#pages button{width:3.7vw;min-width:22px;position:relative}#pages button:before{position:absolute;content:'';top:50%;inset-inline:0;height:1px;background:currentColor;opacity:.45}#pages button.active:before{opacity:1;height:3px}.tools button{font-size:.95rem}#lead,#visual{animation:focusIn .6s ease-out}
+@keyframes focusIn{0%{opacity:.22}100%{opacity:1}}
+[lang=ar] main:before{background:linear-gradient(-90deg,#0e0906d1,transparent 90%),linear-gradient(transparent 46%,#0d090652)}
+[lang=ar] h1{letter-spacing:0;font-family:'Arabic Typesetting','Times New Roman',serif;line-height:1.2}[lang=ar] p{line-height:1.75}[lang=ar] .type,[lang=ar] small{letter-spacing:0;font-size:.95rem}
+[hidden]{display:none!important}#theater{background:#0c0b0a;position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:auto;padding:20px;gap:12px}.controls{justify-content:center;flex-wrap:wrap;gap:12px 23px}#movie{display:block;max-width:95vw;max-height:calc(100dvh - 160px);width:auto;height:auto}#source{position:fixed;top:0;left:0;width:1280px;height:720px;pointer-events:none;opacity:0;z-index:-50}#source canvas{display:block;width:100%;height:100%}#status{font:14px/1.35 Arial;color:#d4c9b9;text-align:center}
+@media(max-width:680px){header,footer{gap:12px}header{padding-top:12px}.tools{gap:16px}.brand{font-size:.7rem}footer small{display:none}#lead{max-width:none}main{align-items:flex-end;padding-top:125px;padding-bottom:20svh}h1{font-size:12.6vw}#visual{background-position:65% 50%}main:before,[lang=ar] main:before{background:linear-gradient(#0003,transparent 25%,#0a0602bf 82%)}.tools button,button{font-size:.92rem}#pages{gap:3px}#pages button{width:6.3vw}#movie{max-height:calc(100svh - 215px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}body:has(#theater:not([hidden])){overflow:hidden}
+@media(max-width:600px){footer .controls{width:100%;justify-content:space-between;gap:7px}#theater{padding:12px}#theater .controls{gap:6px 14px}#movie{max-height:calc(100dvh - 194px)}main{padding-block:105px 115px}h1{font-size:clamp(2.55rem,11vw,5.6rem)}}
+@media(max-height:520px){main{padding-block:80px 95px}h1{font-size:2.6rem;margin:13px 0}header,footer{background:#120f0cde;padding-block:5px}#mainButton{margin-top:10px}#lead{max-width:86vw}#movie{max-height:calc(100dvh - 135px)}#theater{gap:5px;padding:10px}}
+</style></head><body><header><a id="returnSite" style="color:inherit;text-decoration:none" class="brand" dir="ltr" href="index.html">FAY’</a><div class="tools"><button id="watch" disabled>Play film</button><button id="lang" disabled>العربية</button></div></header><main aria-live="polite">FAY’ &nbsp; / &nbsp; Preparing the view…</main><footer><small id="disclosure">Fictional project</small><div class="controls"><button id="prev" disabled>Back</button><div id="pages"></div><button id="next" disabled>Next</button></div></footer><div id="theater" hidden role="dialog" aria-label="FAY’"><div id="source"><canvas></canvas></div><canvas id="movie"></canvas><div class="controls"><select id="shape" aria-label="Aspect ratio"><option value="1280x720">16:9</option><option value="720x1280">9:16</option><option value="864x1080">4:5</option></select><button id="again"></button><button id="record"></button><button id="back"></button></div><div id="status" role="status"></div></div><script src="court.js?v=4"></script><script>const pictures={},asset=k=>pictures[k]||'assets/'+k+'.webp';document.documentElement.style.setProperty('--bronze','url("'+asset('patina')+'")');</script><script>const $=s=>document.querySelector(s);let ar=location.search.includes("lang=ar"),i=0,loaded=false;
+const l=(a,b)=>ar?b:a
+const stories=[
+ ['villa','Kinetic architecture','A wall that turns<br><i>towards the sea.</i>','A private coastal villa, seen through twelve moving bronze fins. An interactive concept by Ringwork Studio.','عمارة متحرّكة','خصوصية<br>لا تحجب البحر.','فيلا على الساحل تُطلّ على الأفق من بين اثنتي عشرة شريحة برونزية متحرّكة. تصوّر تفاعلي من رينغ وورك ستوديو.'],
+ ['sofa','The question','Can they see us<br><i>from the path?</i>','A quiet seat and an open horizon. The design starts with a question an owner could ask on a site visit.','السؤال','هل تنكشف جلستنا<br>على الممرّ؟','جلسة هادئة وإطلالة مفتوحة. بدأ التصميم بسؤال قد يطرحه صاحب المنزل أثناء معاينة الموقع.'],
+ ['seam','The mechanism','A sliver<br><i>of light.</i>','Scroll to turn the screen. Each blade pivots on its own axis. The camera travels between the fins as the view opens.','آليّة الحركة','خيط من الضوء.','تدور كلّ شريحة حول محورها مع التمرير. وحين ينفتح المشهد تعبر الكاميرا بين الشرائح.'],
+ ['sea','The comparison','One angle.<br><i>Two views.</i>','At 35°, one blade interrupts the line from a marked point on the path. From the sofa, the diagonal view is open. A step sideways changes the result.','المقارنة','زاوية واحدة،<br>وإطلالتان.','عند ٣٥ درجة، تحجب إحدى الشرائح الرؤية من نقطة محدّدة في الممرّ. يبقى الأفق ظاهرًا من الجلسة بزاوية مائلة، وتتغيّر الرؤية بتغيّر الموقع.'],
+ ['bearing','The decision','Take the view<br><i>with you.</i>','Choose a metal and a time of day. Save the angle, view, width and preferred budget in an English or Arabic brief. The draft stays on your device.','الاختيار','احتفظ بإطلالتك.','اختر المعدن ووقت النهار، ثم دوّن الزاوية والإطلالة والعرض والميزانية في ملخّص بالعربيّة أو الإنجليزيّة يبقى على جهازك.'],
+ ['blue','Ringwork Studio','What would your<br><i>buyers compare?</i>','FAY’ is a fictional architectural study. Bring us the question your customers ask before they commit.','رينغ وورك ستوديو','ماذا يودّ عملاؤك<br>أن يقارنوا؟','فيء تصوّر معماري افتراضي. أخبرنا بالسؤال الذي يطرحه عملاؤك قبل اتخاذ قرارهم.']
+]
+function show(k){
+ window.scrollTo(0,0);
+ i=(k+stories.length)%stories.length;let s=stories[i],a=ar?4:1;document.documentElement.lang=l('en','ar');document.documentElement.dir=l('ltr','rtl')
+ $('#lang').textContent=l('العربية','English');$('#watch').textContent=l('Play film','شاهد الفيلم');$('#next').textContent=i===5?l('Restart','البداية'):l('Next','التالي');$('#prev').textContent=l('Back','السابق')
+ document.title=l('FAY’ · A Ringwork Studio concept','فيء · تصوّر من رينغ وورك ستوديو');$('#shape').setAttribute('aria-label',l('Aspect ratio','نسبة الأبعاد'));$('#returnSite').setAttribute('aria-label',l('FAY’ home','فيء، الصفحة الرئيسية'));$('#disclosure').textContent=l('Fictional project','مشروع افتراضي');if($('#returnSite'))$('#returnSite').href=l('index.html','ar.html')
+ $('#pages').innerHTML=stories.map((x,j)=>'<button data-go="'+j+'" aria-label="'+x[a]+'" aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'"></button>').join('')
+ $('main').innerHTML='<div id="visual"></div><article id="lead"><div class="type">'+s[a]+'</div><h1>'+s[a+1]+'</h1><p>'+s[a+2]+'</p>'+(i===0||i===5?'<button id="mainButton">'+(i===0?l('Explore the project','استكشف المشروع'):l('Replay the film','شاهد الفيلم'))+'</button>':'')+'</article>'
+ $('#visual').style.backgroundImage='url("'+asset(s[0])+'")';if($('#mainButton'))$('#mainButton').onclick=()=>i===0?show(1):openFilm()
+}
+$('#pages').onclick=e=>{if(e.target.dataset.go!==undefined)show(+e.target.dataset.go)}
+$('#next').onclick=()=>show(i+1);$('#prev').onclick=()=>show(i-1);$('#watch').onclick=()=>openFilm();$('#lang').onclick=()=>{ar=!ar;let u=new URL(location.href);u.searchParams.set('lang',ar?'ar':'en');history.replaceState(null,'',u);show(i)}
+document.onkeydown=e=>{if(!$('#theater').hidden){if(e.key==='Escape')closeFilm();return}
+ if(!loaded)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')show(i+(((e.key==='ArrowRight')!==ar)?1:-1))}
+let scene=null,raf=0,start=0,rec=null,movie=$('#movie'),ctx=movie.getContext('2d',{alpha:false}),source=$('#source'),timer=0
+function closeFilm(){
+ if(rec?.state==='recording'){rec.ondataavailable=null;const closing=rec;rec.onstop=()=>{closing.stream.getTracks().forEach(tr=>tr.stop());$('#record').disabled=$('#again').disabled=$('#shape').disabled=false};rec.stop()}cancelAnimationFrame(raf);clearTimeout(timer);scene?.free();scene=null;$('#theater').hidden=true;document.querySelectorAll('header,main,footer').forEach(x=>x.inert=false);$('#watch').focus()
+}
+function openFilm(){
+ document.querySelectorAll('header,main,footer').forEach(x=>x.inert=true);
+ $('#theater').hidden=false;$('#back').textContent=l('Close','إغلاق');$('#again').textContent=l('Replay','إعادة');$('#record').textContent=l('Save film','حفظ الفيلم');$('#back').focus();$('#status').textContent=l('15 seconds  /  Silent  /  Local recording','١٥ ثانية  /  صامت  /  تسجيل محلي')
+ resize();play(false)
+}
+function resize(){
+ let [w,h]=$('#shape').value.split('x').map(Number);movie.width=w;movie.height=h;source.style.width=w+'px';source.style.height=h+'px'
+}
+function caption(t){
+ let w=movie.width,h=movie.height,short=Math.min(w,h),x=ar?w*.932:w*.068;
+ let dark=ctx.createLinearGradient(0,0,0,h);dark.addColorStop(0,'#0d090463');dark.addColorStop(.26,'#10090000');dark.addColorStop(.51,'#10090000');dark.addColorStop(1,'#0b0603b0');ctx.fillStyle=dark;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='#fff9ed';ctx.textAlign='left';ctx.font='500 '+short*.032+'px Arial';ctx.fillText('F A Y ’',w*.068,h*.089);
+ ctx.textAlign='right';ctx.font=short*.019+'px Arial';ctx.fillText('RINGWORK   /   STUDIO',w*.932,h*.086);
+ ctx.direction=ar?'rtl':'ltr';ctx.textAlign=ar?'right':'left';let n=t<.16?0:t<.47?1:t<.73?2:t<.90?3:4;
+ let lines=l([['A wall that turns','towards the sea.'],['Twelve blades.','One movement.'],['The sea','from your seat.'],['After sunset.',''],['FAY’','A concept by Ringwork Studio']],[['خصوصية','لا تحجب البحر.'],['اثنتا عشرة شريحة،','وحركة واحدة.'],['البحر','من جلستك.'],['بعد الغروب.',''],['فيء','تصوّر من رينغ وورك ستوديو']])[n]
+ ctx.font=short*(ar?.088:.081)+'px Georgia,serif';ctx.fillText(lines[0],x,h*.79,w*.85);ctx.font=(ar?'':'italic ')+short*(n===4?.039:.081)+'px Georgia,serif';ctx.fillText(lines[1],x,h*.79+short*.092,w*.85)
+ ctx.direction='ltr'
+}
+function play(record){
+ if(rec?.state==='recording')return
+ clearTimeout(timer);cancelAnimationFrame(raf)
+ if(!scene)scene=FayScene.mount(source)
+ scene.set({t:.001,view:0,night:0,capture:true});
+ const step=now=>{
+  let t=Math.max(0,Math.min(1,(now-start)/15000));scene.set({t,night:FayScene.pulse(.77,.94,t)})
+  ctx.drawImage(source.querySelector('canvas'),0,0,movie.width,movie.height);caption(t)
+  if(t<1)raf=requestAnimationFrame(step);else if(rec?.state==='recording')rec.stop()
+ }
+ let tries=0;timer=setTimeout(function begin(){if(!scene)return;if(!scene.ready()){if(++tries<150){timer=setTimeout(begin,80);return}$("#status").textContent=l("Loading timed out. Try Replay.","تعذّر التحميل. أعد التشغيل.");return}
+  if(record){
+   try{
+    let type=['video/mp4;codecs=avc1.42001f','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)throw Error()
+    let stream=movie.captureStream(24);rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:4800000});let chunks=[];
+    rec.onerror=()=>{stream.getTracks().forEach(tr=>tr.stop());$('#record').disabled=$('#again').disabled=$('#shape').disabled=false;$('#status').textContent=l('The browser could not record the film.','تعذّر تسجيل الفيلم في هذا المتصفّح.')};rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
+    rec.onstop=()=>{stream.getTracks().forEach(tr=>tr.stop());let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(chunks,{type}));link.download='FAY-'+movie.width+'x'+movie.height+(type.startsWith('video/mp4')?'.mp4':'.webm');if(chunks.length)link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);$('#record').disabled=$('#again').disabled=$('#shape').disabled=false;$('#status').textContent=chunks.length?link.download+' · '+(chunks.reduce((n,x)=>n+x.size,0)/1e6).toFixed(2)+' MB':l('Empty recording. Try another browser.','لم يُحفظ التسجيل. جرّب متصفحاً آخر.')}
+    rec.start();$('#record').disabled=$('#again').disabled=$('#shape').disabled=true;$('#status').textContent=l('Recording the film. Keep this window visible.','جارٍ تسجيل الفيلم. أبقِ النافذة ظاهرة.')
+   }catch{$('#status').textContent=l('Recording unavailable in this browser.','التسجيل غير متاح في هذا المتصفّح.')}
+  }
+  start=performance.now();raf=requestAnimationFrame(step)
+ },450)
+}
+$('#back').onclick=closeFilm;$('#again').onclick=()=>play(false);$('#record').onclick=()=>play(true);$('#shape').onchange=()=>{resize();play(false)};loaded=true;show(0);document.querySelectorAll("button").forEach(b=>b.disabled=false);</script></body></html>
