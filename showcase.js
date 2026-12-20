@@ -129,6 +129,80 @@ function draw(s){
 }
 const tracks=[{el:studio,count:4,render:draw},{el:work,count:6,render:s=>display(Math.min(5,Math.floor(s)))}];
 let raf=0,ready=false;
+
+// The edge marker measures the whole document. The two scene controls advance
+// one chapter at a time, including when the user's screen is too short to pin.
+const path=document.createElement('div');
+path.className='rw-path';
+path.setAttribute('aria-hidden','true');
+path.innerHTML='<i></i><b><span></span></b>';
+document.body.append(path);
+const label=path.querySelector('span'), sections=[
+ ['#top','Home','الرئيسية'],['#studio','Behind the build','خلف التصميم'],
+ ['#work','Our work','أعمالنا'],['#founder','Founder','المؤسس'],
+ ['.nums','In numbers','بالأرقام'],['#why','Why Ringwork','لماذا رينغ وورك'],
+ ['#services','Services','خدماتنا'],['#how','Process','طريقة العمل'],
+ ['#pricing','Pricing','الأسعار'],['#ai','Smart tools','الأدوات الذكية'],
+ ['#faq','FAQ','الأسئلة'],['#preview','Free preview','معاينة مجانية'],['.foot','Contact','تواصل معنا']
+].map(([selector,en,arabic])=>({el:$(selector),title:t(en,arabic)})).filter(a=>a.el);
+const touch=matchMedia('(pointer:coarse)');
+const prompts=tracks.map((track,i)=>{
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='rw-continue';
+ btn.innerHTML='<span></span><svg aria-hidden="true" viewBox="0 0 20 24" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v17M4 14l6 6 6-6"/></svg>';
+ $(i?'.rw-shell':'.rw-build').append(btn);
+ btn.onclick=()=>{
+  const index=i?current:step;
+  const behavior=motion.matches?'instant':'smooth';
+  if(index===track.count-1||!track.pin){
+   const target=i?$('#founder'):work;
+   target.tabIndex=-1;
+   target.focus({preventScroll:true});
+   target.scrollIntoView({behavior,block:'start'});
+  }else select(track,index+1,behavior);
+ };
+ return btn;
+});
+let chapter='',hideLabel,guideState='';
+function guide(){
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const fraction=clamp(scrollY/max);
+ const line=innerHeight*.45;
+ let title=sections[0].title;
+ for(const a of sections){
+  if(a.el.getBoundingClientRect().top>line)break;
+  title=a.title;
+ }
+ if(fraction>.998)title=sections[sections.length-1].title;
+ path.style.setProperty('--read',fraction);
+ if(title!==chapter){
+  label.textContent=title;
+  if(chapter&&innerWidth>900){
+   path.classList.add('rw-named');
+   clearTimeout(hideLabel);
+   hideLabel=setTimeout(()=>path.classList.remove('rw-named'),1350);
+  }
+  chapter=title;
+ }
+ const state=[step,current,tracks[0].pin,tracks[1].pin,touch.matches].join('/');
+ if(guideState===state)return;
+ guideState=state;
+ const swipe=touch.matches;
+ prompts.forEach((btn,i)=>{
+  const a=tracks[i],index=i?current:step;
+  const exit=!a.pin||index===a.count-1;
+  const next=i?t('Meet the founder','تعرّف على المؤسس'):t('Explore our projects','تصفّح مشاريعنا');
+  const hint=i?(swipe?t('Swipe up for more projects','اسحب لأعلى لمشاهدة المزيد'):t('Scroll for more projects','مرّر لمشاهدة المزيد من المشاريع')):
+   (swipe?t('Swipe up to see the build','اسحب لأعلى لمتابعة التصميم'):t('Scroll to see the build','مرّر لمتابعة التصميم'));
+  btn.classList.toggle('rw-leave',exit);
+  btn.classList.toggle('rw-swipe',swipe&&!exit);
+  btn.firstElementChild.textContent=exit?next:hint;
+  btn.setAttribute('aria-label',exit?next:hint+t(' or select to see ',' أو اضغط لعرض ')+(i?projects[index+1].name:stages[index+1]));
+ });
+}
+new ResizeObserver(request).observe(document.body);
+touch.addEventListener('change',request);
+
 function refresh(){
  raf=0;
  for(const a of tracks){
@@ -137,9 +211,14 @@ function refresh(){
   const s=clamp((a.top-rect.top)/a.distance)*a.count;
   if(a.last!==s){a.last=s;a.render(s)}
  }
+ guide();
 }
 function request(){if(!raf)raf=requestAnimationFrame(refresh)}
 function measure(){
+ const header=$('#nav').offsetHeight,bar=$('.secbar')?.offsetHeight||0;
+ path.style.setProperty('--head-height',header+'px');
+ path.style.setProperty('--bar-height',bar+'px');
+ work.style.setProperty('--navH',(header+bar)+'px');
  for(const a of tracks){
   const panel=a.el.firstElementChild;
   a.top=parseFloat(getComputedStyle(panel).top)||0;
@@ -152,12 +231,12 @@ function measure(){
  refresh();
  window.ScrollTrigger?.refresh();
 }
-function select(a,i){
+function select(a,i,behavior='instant'){
  if(a.pin){
   const y=scrollY+a.el.getBoundingClientRect().top-a.top+(i+(a.el===studio?.68:.5))/a.count*a.distance;
-  window.scrollTo({top:y,behavior:'instant'});
+  window.scrollTo({top:y,behavior});
   refresh();
- }else a.render(i+.68);
+ }else {a.render(i+.68);guide()}
 }
 steps.forEach((b,i)=>b.onclick=()=>select(tracks[0],i));
 tabs.forEach((b,i)=>b.onclick=()=>select(tracks[1],i));

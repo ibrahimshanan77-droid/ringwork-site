@@ -133,7 +133,7 @@ dialog.rw-modal{position:fixed;width:100%;height:100dvh;max-height:none;max-widt
 }
 @media(max-width:900px){#work{--navH:114px;scroll-margin-top:0}}
 @media(max-width:740px){
- .rw-room{min-height:578px}
+ .rw-room{min-height:568px}
  .rw-shell{padding:15px 5vw 20px;max-height:900px}
  .rw-main{display:flex;flex-direction:column-reverse;justify-content:space-evenly;gap:0}
  #work .rw-devices{flex:1;min-height:0}
@@ -206,10 +206,60 @@ dialog.rw-modal{position:fixed;width:100%;height:100dvh;max-height:none;max-widt
  .rw-art .rw-phone{height:60cqw;bottom:calc(50% - 34cqw)}
 }
 @media(max-width:740px) and (max-height:695px){
- .rw-room{min-height:455px}
+ .rw-room{min-height:440px}
  .rw-shell{padding-block:10px}
  .rw-detail{padding-bottom:8px}
  .rw-detail h3{font-size:32px}
  .rw-detail p{font-size:13px}
  .rw-actions{margin-top:10px}
 }
+
+/* Page position, independent of each project's animation */
+.rw-path{--read:0;position:fixed;z-index:27;inset-inline-end:clamp(15px,1.5vw,30px);top:29vh;width:2px;height:42vh;border-radius:4px;background:rgba(125,141,134,.48);box-shadow:0 0 0 1px #fff2;pointer-events:none}
+.rw-path i,.rw-path b{position:absolute;display:block;background:var(--co);border-radius:inherit}
+.rw-path i{inset:0;transform-origin:top;transform:scaleY(var(--read))}
+.rw-path b{top:calc(100% * var(--read));left:50%;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 4px #ff6b4a29,0 0 13px #ff6b4a75}
+.rw-path span{position:absolute;inset-inline-end:17px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ink);color:#fff;border:1px solid #ffffff30;border-radius:18px;padding:5px 12px;font-weight:600;line-height:1.5;font-size:12px;opacity:0;transition:opacity .28s}
+.rw-path.rw-named span{opacity:1}
+html.lding .rw-path,.mopen .rw-path{visibility:hidden}
+@media(max-width:900px){
+ .rw-path{left:0;right:0;top:var(--head-height,76px);width:auto;height:3px;z-index:31;background:#0d29251a;box-shadow:none;transition:transform .32s}
+ .rw-path i{transform:scaleX(var(--read));transform-origin:left}
+ [dir=rtl] .rw-path i{transform-origin:right}
+ .rw-path b,.nav .secbar i{display:none}
+ body:has(.secbar.vis) .rw-path{transform:translateY(var(--bar-height,38px))}
+}
+/* Directional cues remain actionable even on screens without sticky scenes. */
+#studio .rw-continue,#work .rw-continue{display:flex;align-items:center;justify-content:center;align-self:center;gap:9px;min-height:40px;padding:0 14px;margin-top:6px;color:#fff;font-size:13px;line-height:1.4;font-weight:600;border-radius:24px;transition:background .25s,color .25s}
+.rw-continue svg{color:var(--accent);flex:none}
+#work .rw-continue.rw-leave{background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;min-width:min(100%,245px);margin-top:6px}
+#work .rw-continue.rw-leave svg{color:var(--teal)}
+#work .rw-shell{padding-bottom:0;height:100%}
+#studio .rw-build{padding-bottom:6px}
+#work .rw-continue:not(.rw-leave){margin-bottom:0}
+@media(hover:hover){
+ #work .rw-continue:hover,#studio .rw-continue:hover{background:#ffffff1c}
+ #work .rw-continue.rw-leave:hover{background:#fff}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rw-continue svg{animation:rw-nudge 4.6s ease-in-out infinite}
+ .rw-continue.rw-swipe svg{animation-name:rw-lift;rotate:180deg}
+ .rw-room:not(.rw-playing) .rw-continue svg{animation-play-state:paused}
+ @keyframes rw-nudge{0%,16%,28%,100%{transform:translateY(0)}8%,22%{transform:translateY(4px)}}
+ @keyframes rw-lift{0%,25%,100%{opacity:1;transform:translateY(0)}13%{opacity:.55;transform:translateY(5px)}}
+}
+@media(max-width:740px){
+ #studio .rw-continue,#work .rw-continue{min-height:38px;font-size:12px;margin-top:0}
+ #work .rw-continue.rw-leave{margin-top:0}
+ #studio .rw-steps{margin-top:6px}
+ .rw-detail{padding-bottom:10px}
+}
+@media(max-width:740px) and (max-height:695px){
+ #studio .rw-continue,#work .rw-continue{min-height:34px}
+ .rw-detail{padding-bottom:4px}
+}
+
+@media(max-width:900px){#work{scroll-margin-top:-8px}[dir=rtl] #work{scroll-margin-top:-4px}}
+@media(min-width:901px){#work{scroll-margin-top:-8px}}
+
+@media(max-width:900px){#nav.nav.s{background:var(--bg)}}
