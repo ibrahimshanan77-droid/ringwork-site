@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>html:not(.rw-open),html:not(.rw-open) body{background:#041511!important}</style>
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Website Redesign & Monthly Care for Service Businesses | Ringwork</title>
 <meta name="description" content="Ringwork redesigns outdated websites for local service businesses, then hosts, secures, updates and improves them for one monthly fee from $129. See your new homepage free within 24 hours.">
@@ -246,7 +248,37 @@ fe.classList.remove('on');void fe.offsetWidth;fe.classList.add('on');btn.classLi
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 </style>
 <link rel="stylesheet" href="showcase.css">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="enhance.css"><link rel="preload" href="lens.css" as="style"><link rel="preload" as="image" href="art/sculpture.webp"></head>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="enhance.css"><link rel="preload" href="lens.css" as="style"><link rel="preload" as="image" href="art/sculpture.webp"><style>#ldr{background:#041511;color:#fff9ed;z-index:10000;overflow:hidden;touch-action:none}
+#ldr .lb{position:relative;gap:20px;width:min(276px,72vw)}
+#ldr .lg{line-height:1.2;color:#fff9ed;font-size:clamp(34px,5vw,48px);letter-spacing:-.055em}
+#ldr .lg svg{width:1.08em;height:1.08em;overflow:visible}
+#ldr .lg svg path{stroke:#a2edc8}
+#ldr .lg svg circle{transform-origin:15px 15px}
+#ldr .lbar{background:#ffffff24;height:2px}
+#ldr .lbar i{background:linear-gradient(90deg,#86e8c2,#ff805d);transition:transform .32s ease}
+#ldr .lpc{color:#aff1d0;direction:ltr;font-size:12px;margin:0}
+#ldr .status{display:flex;justify-content:space-between;align-items:center;width:100%;color:#e3eee7;margin-top:-8px;font:500 14px/1.65 "IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}
+#ldr:before{content:"";position:absolute;pointer-events:none;inset:-24%;background:radial-gradient(ellipse 44% 63% at 85% 0%,#98ffdf77,transparent),radial-gradient(ellipse 46% 70% at 5% 100%,#00b78488,transparent),#041511}
+@keyframes emeraldShift{to{transform:scale(1.32) rotate(12deg)}}
+@media(prefers-reduced-motion:no-preference){
+ #ldr .lb{animation:rwEnter .8s cubic-bezier(.18,.8,.22,1) both}
+ #ldr .lg svg path{animation:rwArc 2s ease-in-out infinite}
+ #ldr .lg svg circle{animation:rwSpin 2s cubic-bezier(.65,0,.35,1) infinite}
+ #ldr .lg span{animation:rwType 1s cubic-bezier(.25,.8,.2,1) both}
+ #ldr:before{animation:emeraldShift 7s ease-in-out infinite alternate}
+ #ldr .status span{animation:rwBreath 1.6s ease-in-out infinite alternate}
+}
+@keyframes rwEnter{from{opacity:0}}
+@keyframes rwType{from{clip-path:inset(-15% 100% -15% 0);}to{clip-path:inset(-15%)}}
+@keyframes rwArc{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:48}}
+@keyframes rwSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes rwBreath{to{opacity:.62}}
+@media(prefers-reduced-motion:reduce){#ldr,#ldr *{animation:none!important;transition:none!important}}
+#ldr.out:before{animation-play-state:paused}
+#ldr .lg svg{flex:none}
+#ldr .lg span{display:block;width:4.48em}
+#ldr .status{min-height:1.65em}
+</style></head>
 <body>
 <div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg><span>ringwork</span></div><div class="lbar"><i id="lbi"></i></div><div class="status"><span>Every detail has a purpose.</span><div class="lpc" id="lpc">0%</div></div></div></div>
 <script>
@@ -270,7 +302,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
   if(window.rwReady)return
   window.rwReady=true
   progress(100)
-  h.classList.remove('lding')
+  h.classList.add('rw-open');h.classList.remove('lding')
   overlay.classList.add('out')
   dispatchEvent(new Event('rw:ready'))
  }
@@ -362,7 +394,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 <rw-lens id="top" dir="ltr"><template shadowrootmode="open"><link rel="stylesheet" href="lens.css"><div dir="ltr"><section id="journey">
 <div class="scene">
 <div class="wrap opening">
-<div class="copy"><h1><span>Your business</span><span style="letter-spacing:-.012em;font-kerning:none;line-height:1.12">evolved.</span><span><em>Has your website?</em></span></h1>
+<div class="copy"><h1><span>Your business</span><span style="font-family:&quot;Plus Jakarta Sans&quot;,sans-serif;font-weight:700;letter-spacing:.012em;font-kerning:none;font-variant-ligatures:none;line-height:1.18;overflow:visible">evolved.</span><span><em>Has your website?</em></span></h1>
 <p>We redesign websites for service businesses so customers can see your best work and book with ease.</p>
 <div class="actions"><a href="#preview" class="pill ">Get a free preview</a><a href="#work" class="lineLink">See our work</a></div></div>
 <div class="position" dir="ltr"><div class="orbits" aria-hidden="true"><i></i><i></i><i></i></div><div class="pool"></div><div class="guide"></div><button type="button" class="play" aria-label="Pause animation" hidden>Ⅱ</button></div>
@@ -1126,33 +1158,7 @@ if(G&&ST&&!reduce){
 }
 </script>
 <script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
-<style>#ldr{background:#041511;color:#fff9ed;z-index:10000;overflow:hidden;touch-action:none}
-#ldr .lb{position:relative;gap:20px;width:min(276px,72vw)}
-#ldr .lg{color:#fff9ed;font-size:clamp(34px,5vw,48px);letter-spacing:-.055em}
-#ldr .lg svg{width:1.08em;height:1.08em;overflow:visible}
-#ldr .lg svg path{stroke:#a2edc8}
-#ldr .lg svg circle{transform-origin:15px 15px}
-#ldr .lbar{background:#ffffff24;height:2px}
-#ldr .lbar i{background:linear-gradient(90deg,#86e8c2,#ff805d);transition:transform .32s ease}
-#ldr .lpc{color:#aff1d0;direction:ltr;font-size:12px;margin:0}
-#ldr .status{display:flex;justify-content:space-between;align-items:center;width:100%;color:#e3eee7;margin-top:-8px;font:500 14px/1.65 "IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}
-#ldr:before{content:"";position:absolute;pointer-events:none;inset:-24%;background:radial-gradient(ellipse 44% 63% at 85% 0%,#98ffdf77,transparent),radial-gradient(ellipse 46% 70% at 5% 100%,#00b78488,transparent),#041511}
-@keyframes emeraldShift{to{transform:scale(1.32) rotate(12deg)}}
-@media(prefers-reduced-motion:no-preference){
- #ldr .lb{animation:rwEnter .8s cubic-bezier(.18,.8,.22,1) both}
- #ldr .lg svg path{animation:rwArc 2s ease-in-out infinite}
- #ldr .lg svg circle{animation:rwSpin 2s cubic-bezier(.65,0,.35,1) infinite}
- #ldr .lg span{animation:rwType 1s cubic-bezier(.25,.8,.2,1) both}
- #ldr:not(.out):before{animation:emeraldShift 7s ease-in-out infinite alternate}
- #ldr .status span{animation:rwBreath 1.6s ease-in-out infinite alternate}
-}
-@keyframes rwEnter{from{opacity:0;transform:translateY(16px)}}
-@keyframes rwType{from{clip-path:inset(-15% 100% -15% 0);transform:translateX(-12px)}to{clip-path:inset(-15%)}}
-@keyframes rwArc{0%,100%{stroke-dashoffset:0}50%{stroke-dashoffset:48}}
-@keyframes rwSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-@keyframes rwBreath{to{opacity:.62}}
-@media(prefers-reduced-motion:reduce){#ldr,#ldr *{animation:none!important;transition:none!important}}
-[dir=rtl] #stmt .mm{display:inline-block;line-height:1.65}
+<style>[dir=rtl] #stmt .mm{display:inline-block;line-height:1.65}
 [dir=rtl] #stmt .mm::after{bottom:-.06em;height:.055em;inset-inline:0}
 [dir=rtl] rw-lens .hero #h1 .l{overflow:clip;overflow-clip-margin:.08em;letter-spacing:0}
 [dir=rtl] rw-lens .hero #h1 em{display:inline-block;line-height:1.5;font-style:normal}
