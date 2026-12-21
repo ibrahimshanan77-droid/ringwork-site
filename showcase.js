@@ -246,7 +246,7 @@ steps.forEach((b,i)=>b.onclick=()=>select(tracks[0],i));
 tabs.forEach((b,i)=>b.onclick=()=>select(tracks[1],i));
 $('.rw-prev').onclick=()=>select(tracks[1],(current+5)%6);
 $('.rw-next').onclick=()=>select(tracks[1],(current+1)%6);
-draw(0);
+draw(0);display(0);
 new IntersectionObserver(([entry])=>{
  if(entry.isIntersecting&&!ready){ready=true;if(current<0)display(0);refresh()}
 },{rootMargin:'480px'}).observe(work);
