@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ringwork, your phone ringing</title>
+<meta name="claude:search" content="A cinematic agency website built as one phone call: the visitor answers an incoming call, then scrolls through live captions, a website phone test, a missed-calls calculator, sample sites in phone mockups, pricing and a free preview form. Dark teal night look with a coral accent and a sticky call-controls bar. Similar to an interactive landing page or a scrollytelling site.">
+<meta name="description" content="Ringwork rebuilds websites for service businesses, then hosts and improves them every month, so new customers call you. Free homepage preview in 24 hours.">
+<meta name="theme-color" content="#041416">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2925'/%3E%3Cpath d='M44.5 19.5A18 18 0 1 0 50 32' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%23ff6b4a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#041416;--bg2:#0a2427;--ink:#f3eee5;--mute:#a7b6b1;--line:rgba(243,238,229,.14);--co:#ff6b4a;--mint:#8fd9c4;--ok:#30c46e;--no:#e5484d;--d:'Unbounded',system-ui,sans-serif;--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Inter Tight',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.ringing{overflow:hidden}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.05;margin:0;letter-spacing:-.03em}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:transform .35s var(--out),background .3s}
+.btn:hover{transform:translateY(-2px)}.btn.co{background:var(--co);border-color:var(--co);color:#1a0a05}.btn.ghost{background:rgba(243,238,229,.04)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.tag{display:inline-block;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>#boot,#incoming{display:none!important}body.ringing{overflow:auto}#bar,#dock{transform:none!important}.cap p span{opacity:1!important}</style></noscript>
+</head>
+<body class="ringing">
+
+<style>
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#boot.done{opacity:0;visibility:hidden}
+#boot div{display:grid;justify-items:center;gap:14px;color:var(--mute);font-size:14px}
+#boot svg{width:44px;animation:buzz .12s linear infinite alternate}
+#boot-n{font:500 64px/1 var(--d);color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+@keyframes buzz{from{transform:translateX(-1.5px) rotate(-2deg)}to{transform:translateX(1.5px) rotate(2deg)}}
+</style>
+<div id="boot" aria-hidden="true"><div>
+<svg viewBox="0 0 64 64"><path d="M44.5 19.5A18 18 0 1 0 50 32" fill="none" stroke="#f3eee5" stroke-width="7" stroke-linecap="round"/><circle cx="47" cy="17" r="6" fill="#ff6b4a"/></svg>
+<span id="boot-n">000</span><span>Connecting</span></div></div>
+
+<style>
+#incoming{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:max(28px,env(safe-area-inset-top)) 20px max(36px,env(safe-area-inset-bottom));background:radial-gradient(120% 70% at 50% 38%,#0f4c45 0%,#082a2c 45%,#03100f 100%);clip-path:circle(150% at var(--x,50%) var(--y,82%));transition:clip-path 1s var(--ease)}
+#incoming.gone{clip-path:circle(0 at var(--x,50%) var(--y,82%))}
+.in-top{text-align:center;color:var(--mute);font-size:15px}.in-top b{display:block;color:var(--ink);font-weight:500;font-size:16px}
+.in-mid{display:grid;justify-items:center;align-content:center;gap:18px;text-align:center}
+.halo{position:relative;width:min(58vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.halo i{position:absolute;inset:14%;border-radius:50%;border:1.5px solid rgba(143,217,196,.55);animation:ripple 2.4s var(--out) infinite}
+.halo i:nth-child(2){animation-delay:.8s}.halo i:nth-child(3){animation-delay:1.6s}
+.halo svg{width:58%;filter:drop-shadow(0 0 40px rgba(255,107,74,.35));animation:shake 2.4s infinite}
+@keyframes ripple{from{transform:scale(.8);opacity:.9}to{transform:scale(1.45);opacity:0}}
+@keyframes shake{0%,40%,100%{transform:none}5%,15%,25%,35%{transform:rotate(-6deg)}10%,20%,30%{transform:rotate(6deg)}}
+#incoming h1{font-size:clamp(34px,7vw,64px)}
+#in-sub{margin:0;color:var(--mute);font-size:18px}
+#in-msg{min-height:1.5em;margin:0;font:500 clamp(18px,2.6vw,24px)/1.3 var(--d);color:var(--co);max-width:22ch;opacity:0;transition:opacity .4s}
+#incoming.declined #in-msg{opacity:1}
+.in-btns{display:flex;gap:min(22vw,150px)}
+.in-btns button{display:grid;justify-items:center;gap:10px;font-size:15px;color:var(--mute);border-radius:24px;padding:6px 10px}
+.in-btns span{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;transition:transform .3s var(--out)}
+.in-btns button:hover span{transform:scale(1.08)}
+#ans span{background:var(--ok);animation:wig 1.2s infinite}#dec span{background:var(--no)}#dec svg{transform:rotate(135deg)}
+.in-btns svg{width:32px;fill:#fff}
+@keyframes wig{0%,60%,100%{transform:none}70%{transform:rotate(-12deg) scale(1.06)}80%{transform:rotate(12deg) scale(1.06)}90%{transform:rotate(-8deg)}}
+#incoming.declined .in-btns{opacity:.35;pointer-events:none}
+</style>
+<section id="incoming" role="dialog" aria-modal="true" aria-labelledby="in-name">
+  <p class="in-top">Incoming call<b>ringwork.co</b></p>
+  <div class="in-mid">
+    <div class="halo" aria-hidden="true"><i></i><i></i><i></i>
+      <svg viewBox="0 0 64 64"><path d="M44.5 19.5A18 18 0 1 0 50 32" fill="none" stroke="#f3eee5" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="17" r="6" fill="#ff6b4a"/></svg>
+    </div>
+    <h1 id="in-name">New customer</h1>
+    <p id="in-sub">Calling about your website</p>
+    <p id="in-msg" aria-live="polite"></p>
+  </div>
+  <div class="in-btns">
+    <button id="dec" type="button"><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Decline</button>
+    <button id="ans" type="button" autofocus><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>Answer</button>
+  </div>
+</section>
+
+<style>
+#bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:16px;height:64px;padding:0 max(16px,calc((100vw - 1240px)/2 + 20px));background:rgba(4,20,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-100%);transition:transform .8s var(--out) .5s}
+body.oncall #bar{transform:none}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 18px var(--d);letter-spacing:-.04em}.brand svg{width:26px}
+.live{display:flex;align-items:center;gap:8px;margin:0 auto 0 12px;font-size:14px;color:var(--mute)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(48,196,110,.6);animation:pulse 1.6s infinite}
+.live time{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(48,196,110,0)}}
+#clock{font-size:14px;color:var(--mute)}
+#bar .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:760px){#clock{display:none}#who{display:none}#bar .btn{display:none}.live{margin-left:auto;margin-right:0}}
+</style>
+<header id="bar">
+  <a class="brand" href="#top" aria-label="Ringwork, back to top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M44.5 19.5A18 18 0 1 0 50 32" fill="none" stroke="#f3eee5" stroke-width="7" stroke-linecap="round"/><circle cx="47" cy="17" r="6" fill="#ff6b4a"/></svg>ringwork</a>
+  <p class="live"><i></i><span id="who">On call with a new customer</span><time id="timer">00:00</time></p>
+  <span id="clock"></span>
+  <a class="btn co" href="#c-book">Free preview</a>
+</header>
+
+<main>
+<style>
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:32px;padding-top:110px;padding-bottom:40px}
+.kick{color:var(--mint);font-size:16px;margin:0 0 22px}
+.hero h1{font-size:clamp(44px,7vw,104px);letter-spacing:-.05em}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:36ch;margin:28px 0 34px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.h-pic{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center;display:grid;place-items:center}
+.h-pic::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(15,76,69,.95),rgba(4,20,22,0) 70%)}
+.h-pic i{position:absolute;inset:22%;border-radius:50%;border:1px solid rgba(143,217,196,.35);animation:ripple 3.6s var(--out) infinite}
+.h-pic i:nth-child(2){animation-delay:1.2s}.h-pic i:nth-child(3){animation-delay:2.4s}
+.h-pic svg{position:relative;width:52%;animation:float 6s ease-in-out infinite}
+.note-card{position:absolute;right:2%;bottom:16%;display:flex;gap:12px;align-items:center;background:rgba(10,36,39,.86);border:1px solid var(--line);border-radius:18px;padding:12px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:float 6s ease-in-out -3s infinite}
+.note-card b{display:block;font-weight:600;font-size:15px}.note-card small{color:var(--mute);font-size:13px}
+.note-card span{width:38px;height:38px;border-radius:50%;background:var(--ok);display:grid;place-items:center}.note-card svg{width:18px;fill:#fff;animation:none}
+@keyframes float{50%{transform:translateY(-14px)}}
+.stats{grid-column:1/-1;list-style:none;margin:40px 0 0;padding:28px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.stats b{display:block;font:700 clamp(34px,4.4vw,60px)/1 var(--d);letter-spacing:-.04em}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:88px;gap:8px}.h-pic{order:-1;max-width:340px}.note-card{right:-4%;bottom:6%}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="top" class="hero wrap">
+  <div>
+    <p class="kick" id="kick">Your website answers when you can't.</p>
+    <h1>Your phone,<br>ringing.</h1>
+    <p class="lede">Ringwork rebuilds websites for service businesses, then looks after them every month, so the right customers pick up the phone and call you.</p>
+    <div class="acts"><a class="btn co" href="#c-book">Get a free preview</a><a class="btn ghost" href="#c-work">See the work</a></div>
+  </div>
+  <div class="h-pic" aria-hidden="true"><i></i><i></i><i></i>
+    <svg viewBox="0 0 64 64"><path d="M44.5 19.5A18 18 0 1 0 50 32" fill="none" stroke="#f3eee5" stroke-width="5" stroke-linecap="round"/><circle cx="47" cy="17" r="5.5" fill="#ff6b4a"/></svg>
+    <div class="note-card"><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Incoming call</b><small>from your website</small></div></div>
+  </div>
+  <ul class="stats">
+    <li><b>24h</b><span>to see your free homepage preview</span></li>
+    <li><b>7 days</b><span>from yes to a live new website</span></li>
+    <li><b>2s</b><span>or less to open on a phone</span></li>
+    <li><b>1 fee</b><span>a month for hosting, care and edits</span></li>
+  </ul>
+</section>
+
+<style>
+.ch{padding:16vh 0 6vh}
+.tw{perspective:1000px;text-align:center;overflow:hidden;padding:0 12px}
+.tilt{display:inline-block;max-width:100%;font-size:clamp(34px,8.2vw,128px);letter-spacing:-.05em;transform-origin:50% 100%;transform:rotateX(calc(var(--p,0)*72deg)) translateY(calc(var(--p,0)*60px));opacity:calc(1 - var(--p,0)*.85);will-change:transform}
+.talk{max-width:900px;margin:9vh auto 0;padding:0 20px;display:grid;gap:34px}
+.cap{display:grid;gap:10px;max-width:760px}
+.cap.them{justify-self:end;text-align:right;justify-items:end}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mint)}.us .who{color:var(--co)}
+.wave{display:flex;gap:3px;align-items:center;height:16px}.wave b{width:3px;height:4px;border-radius:2px;background:currentColor;transition:height .2s}
+.speaking .wave b{animation:wv .5s ease-in-out infinite alternate}.speaking .wave b:nth-child(2){animation-delay:.12s}.speaking .wave b:nth-child(3){animation-delay:.24s}.speaking .wave b:nth-child(4){animation-delay:.36s}
+@keyframes wv{to{height:16px}}
+.cap p{margin:0;font-size:clamp(22px,2.7vw,36px);line-height:1.25;font-weight:500;letter-spacing:-.01em}
+.cap p span{opacity:.14;transition:opacity .25s}.cap p span.on{opacity:1}
+.proof{margin-top:8vh;opacity:0;transform:translateY(40px);transition:opacity .9s var(--out),transform .9s var(--out)}
+.proof.in{opacity:1;transform:none}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.label{font-size:13px;color:var(--mute);margin:0 0 14px}
+</style>
+
+<section class="ch" id="c-look">
+  <div class="tw"><h2 class="tilt">Look like the<br>best in town.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>Do I need a new website? Most of my work comes from word of mouth.</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>Word of mouth sends people to your website before they call. If it looks dated, they quietly call someone else.</p></div>
+  </div>
+  <style>
+  .cmp{max-width:980px;margin-left:auto;margin-right:auto}
+  .seg{display:inline-flex;padding:5px;border-radius:999px;background:rgba(243,238,229,.06);border:1px solid var(--line);margin-bottom:26px}
+  .seg button{min-height:44px;white-space:nowrap;padding:0 clamp(14px,2.4vw,22px);border-radius:999px;font-weight:600;color:var(--mute);transition:background .3s,color .3s}
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+  .cmp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cmp li{perspective:800px}
+  .flip{position:relative;display:grid;border-radius:20px;border:1px solid var(--line);padding:18px 20px;min-height:128px;transition:transform .7s var(--ease),background .5s;transform-style:preserve-3d}
+  .cmp[data-mode=rw] .flip{transform:rotateX(180deg);background:rgba(143,217,196,.07)}
+  .flip>div{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .flip>div+div{transform:rotateX(180deg)}
+  .flip em{font-style:normal;font-size:13px;color:var(--mute)}
+  .flip b{display:block;font-size:19px;margin:4px 0 2px}
+  .flip small{color:var(--mute);font-size:15px}
+  .flip .x b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:9px;vertical-align:middle}
+  .flip .v b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);margin-right:9px;vertical-align:middle}
+  @media(max-width:700px){.cmp ul{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="proof wrap"><div class="cmp card" data-mode="today">
+    <div class="seg"><button type="button" data-m="today" aria-pressed="true">Your site today</button><button type="button" data-m="rw" aria-pressed="false">With Ringwork</button></div>
+    <ul>
+      <li><div class="flip"><div class="x"><em>First impression</em><b>Looks dated and untrusted</b><small>Visitors judge you in seconds and move on</small></div><div class="v"><em>First impression</em><b>Looks like the best company in town</b><small>Clean, modern design made for your trade</small></div></div></li>
+      <li><div class="flip"><div class="x"><em>Speed</em><b>Slow to open</b><small>Many visitors leave before it loads</small></div><div class="v"><em>Speed</em><b>Opens in under 2 seconds</b><small>Built light and fast, on modern hosting</small></div></div></li>
+      <li><div class="flip"><div class="x"><em>On phones</em><b>Tiny text, hard to tap</b><small>The phone is where most customers find you</small></div><div class="v"><em>On phones</em><b>Made for thumbs</b><small>Tap to call, tap to book, easy to read anywhere</small></div></div></li>
+      <li><div class="flip"><div class="x"><em>On Google</em><b>Hard to find</b><small>Outdated pages, missing details, no structure</small></div><div class="v"><em>On Google</em><b>Easier to find</b><small>Clean structure, service pages and a tidy Google profile</small></div></div></li>
+      <li><div class="flip"><div class="x"><em>Trust</em><b>No reviews, no proof</b><small>Nothing tells a stranger you are good</small></div><div class="v"><em>Trust</em><b>Proof up front</b><small>Reviews, guarantees and real photos where people look</small></div></div></li>
+      <li><div class="flip"><div class="x"><em>Care</em><b>Nobody looks after it</b><small>Broken links, old prices, security warnings</small></div><div class="v"><em>Care</em><b>Looked after every month</b><small>Hosting, security, edits and a monthly report</small></div></div></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="ch" id="c-xray">
+  <div class="tw"><h2 class="tilt">See what<br>they see.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>My website works fine on my laptop.</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>Your customers are on their phones. Type your website and run Google's own phone test on it.</p></div>
+  </div>
+  <style>
+  .xray{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1040px;margin:0 auto}
+  .scan{justify-self:center;width:min(100%,250px);aspect-ratio:9/18;border-radius:36px;border:8px solid #18383b;background:#0d2e31;position:relative;overflow:hidden;padding:44px 16px 16px;display:grid;gap:10px;align-content:start}
+  .scan b{display:block;height:12px;border-radius:6px;background:rgba(243,238,229,.12)}.scan b:nth-child(1){height:90px;border-radius:14px}.scan b:nth-child(3){width:70%}.scan b:nth-child(5){width:55%}.scan b:nth-child(6){height:60px;border-radius:14px}
+  .scan::after{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:var(--mint);box-shadow:0 0 24px 6px rgba(143,217,196,.55);animation:scan 2.8s var(--ease) infinite alternate}
+  @keyframes scan{to{top:100%}}
+  .xf label{display:block;font-weight:600;margin-bottom:10px}
+  .xf .row{display:flex;flex-wrap:wrap;gap:10px}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:rgba(243,238,229,.05);border:1px solid var(--line);border-radius:16px;min-height:52px;padding:0 18px;width:100%}
+  .xf input{flex:1 1 220px;width:auto}
+  .xf p{color:var(--mute);font-size:15px;margin:14px 0 0}
+  @media(max-width:760px){.xray{grid-template-columns:minmax(0,1fr)}.scan{width:180px}}
+  </style>
+  <div class="proof wrap"><div class="xray card">
+    <div class="scan" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="xf">
+      <h3 style="font-size:clamp(26px,3vw,40px);margin-bottom:20px">X-ray your website</h3>
+      <label for="xray-url">Your website address</label>
+      <div class="row"><input id="xray-url" type="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"><a id="xray-go" class="btn co" href="https://pagespeed.web.dev/" target="_blank" rel="noopener">Run the phone test</a></div>
+      <p>Opens Google PageSpeed Insights for your site, tested as a phone. Free, no sign-up. Send us the result and we will tell you what it is costing you.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch" id="c-missed">
+  <div class="tw"><h2 class="tilt">Stop missing<br>calls.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>I miss calls when I'm on a job. Is that a website problem?</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>It's a money problem. Our smart tools text back every missed call in seconds and book the job, even at night.</p></div>
+  </div>
+  <style>
+  .miss{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;max-width:1080px;margin:0 auto}
+  .recents{list-style:none;margin:0;padding:0}
+  .recents li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .recents li>span{width:40px;height:40px;border-radius:50%;background:rgba(229,72,77,.14);display:grid;place-items:center;flex:none}
+  .recents svg{width:18px;fill:var(--no);transform:rotate(135deg)}
+  .recents b{display:block;color:#ff8a8d;font-weight:600}.recents small{color:var(--mute)}
+  .recents time{margin-left:auto;color:var(--mute);font-size:15px}
+  .calc .f{margin-bottom:22px}.calc label{display:flex;justify-content:space-between;gap:10px;font-weight:500;margin-bottom:8px}.calc output{font-weight:700;color:var(--ink)}
+  input[type=range]{min-height:auto;padding:0;border:0;background:none;accent-color:var(--co);height:28px}
+  .win{border-top:1px solid var(--line);padding-top:20px;margin-top:6px}
+  .win b{display:block;font:700 clamp(40px,5vw,64px)/1 var(--d);letter-spacing:-.04em;color:var(--co)}
+  .win p{margin:10px 0 0;color:var(--mute)}
+  @media(max-width:820px){.miss{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="proof wrap"><div class="miss">
+    <div class="card">
+      <p class="label">Recents, an example of one evening</p>
+      <ul class="recents">
+        <li><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Missed call</b><small>AC not cooling, villa</small></div><time>6:12 PM</time></li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Missed call</b><small>Leak under the kitchen sink</small></div><time>7:40 PM</time></li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Missed call</b><small>Price for teeth whitening</small></div><time>9:47 PM</time></li>
+        <li><span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><div><b>Missed call</b><small>Need someone today</small></div><time>11:05 PM</time></li>
+      </ul>
+    </div>
+    <div class="card calc">
+      <p class="label">What are missed calls costing you?</p>
+      <div class="f"><label for="c-calls">Calls you miss a week <output id="o-calls">5</output></label><input id="c-calls" type="range" min="1" max="30" value="5"></div>
+      <div class="f"><label for="c-job">Your average job <output id="o-job">$350</output></label><input id="c-job" type="range" min="50" max="2000" step="50" value="350"></div>
+      <div class="f"><label for="c-rate">Would book with a fast reply <output id="o-rate">40%</output></label><input id="c-rate" type="range" min="10" max="80" step="5" value="40"></div>
+      <div class="win"><span>You could win back about</span><b id="o-month">$3,030</b><p>a month, or <strong id="o-year">$36,400</strong> a year. One booked job usually covers the smart tools, from $49 a month.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch" id="c-work">
+  <div class="tw"><h2 class="tilt">Built for<br>your trade.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>Show me something you've built.</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>Here are three of our sample sites, on the screen your customers use. Tap one to open it.</p></div>
+  </div>
+  <style>
+  .phones{display:flex;gap:clamp(16px,3vw,40px);justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 20px}
+  .phone{flex:none;scroll-snap-align:center;text-decoration:none;display:grid;gap:14px;justify-items:center;--h:500px}
+  .scr{width:250px;height:var(--h);border-radius:38px;border:9px solid #1b3b3e;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45);transition:transform .5s var(--out)}
+  .phone:hover .scr{transform:translateY(-8px) rotate(-1.5deg)}
+  .scr img{display:block;width:100%;height:auto;animation:roll 16s ease-in-out infinite alternate;animation-play-state:paused}
+  .proof.in .scr img{animation-play-state:running}
+  .phone:nth-child(2) img{animation-delay:-5s}.phone:nth-child(3) img{animation-delay:-10s}
+  @keyframes roll{0%,8%{transform:none}92%,100%{transform:translateY(calc(-100% + var(--h) - 18px))}}
+  .phone b{font-weight:600}.phone small{color:var(--mute);font-size:14px;margin-top:-10px}
+  .sample-note{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 0}
+  @media(max-width:700px){.phones{justify-content:flex-start}.phone{--h:440px}.scr{width:220px}}
+  </style>
+  <div class="proof">
+    <div class="phones">
+      <a class="phone" href="https://ringwork.co/samples/northline/" target="_blank" rel="noopener"><div class="scr"><img src="assets/northline-m.jpg" alt="Northline Heating and Air sample site on a phone" width="600" height="2615" loading="lazy"></div><b>Northline Heating and Air</b><small>Heating and cooling</small></a>
+      <a class="phone" href="https://ringwork.co/samples/clearflow/" target="_blank" rel="noopener"><div class="scr"><img src="assets/clearflow-m.jpg" alt="Clearflow Plumbing sample site on a phone" width="600" height="2615" loading="lazy"></div><b>Clearflow Plumbing</b><small>Plumbing</small></a>
+      <a class="phone" href="https://ringwork.co/samples/shieldline/" target="_blank" rel="noopener"><div class="scr"><img src="assets/shieldline-m.jpg" alt="Shieldline Pest Control sample site on a phone" width="390" height="1700" loading="lazy"></div><b>Shieldline Pest Control</b><small>Pest control</small></a>
+    </div>
+    <p class="sample-note">Sample sites made by Ringwork to show the standard of work.</p>
+  </div>
+</section>
+
+<section class="ch" id="c-price">
+  <div class="tw"><h2 class="tilt">One monthly<br>line.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>So what does it cost?</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>One monthly fee covers the site, hosting, care and edits. Our first five clients keep a founding price for as long as they stay.</p></div>
+  </div>
+  <style>
+  .price{max-width:880px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+  .amt{font:700 clamp(56px,7vw,92px)/1 var(--d);letter-spacing:-.05em}
+  .amt small{font:500 18px 'Inter Tight',sans-serif;color:var(--mute);letter-spacing:0}
+  .was{color:var(--mute);text-decoration:line-through;font-size:20px;margin:16px 0 6px}
+  .price .fine{color:var(--mute);font-size:15px;margin:10px 0 24px}
+  .price [data-p]{display:none}.price[data-plan=m] [data-p=m],.price[data-plan=y] [data-p=y]{display:block}
+  .incl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .incl li{display:flex;gap:12px}.incl li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--mint) 0 4px,rgba(143,217,196,.18) 5px)}
+  .addon{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+  @media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="proof wrap"><div class="price card" data-plan="m">
+    <div>
+      <div class="seg"><button type="button" data-plan="m" aria-pressed="true">Monthly</button><button type="button" data-plan="y" aria-pressed="false">Yearly</button></div>
+      <div data-p="m"><p class="was">Regular $200 a month</p><div class="amt">$129<small> a month</small></div><p class="fine">Founding price. Plus $299 one-time setup (regular $499). 12-month minimum.</p></div>
+      <div data-p="y"><p class="was">Regular $2,000 a year</p><div class="amt">$1,290<small> a year</small></div><p class="fine">Founding price. Setup waived and two months free.</p></div>
+      <a class="btn co" href="#c-book">Start with a free preview</a>
+    </div>
+    <div>
+      <ul class="incl">
+        <li>Custom website, written and designed for your trade</li>
+        <li>Hosting, security, speed and backups</li>
+        <li>Google Business Profile cleanup</li>
+        <li>Local SEO, so you show up on Google and in AI answers</li>
+        <li>Call and WhatsApp buttons, every tap tracked</li>
+        <li>Two edits a month and a monthly report</li>
+      </ul>
+      <p class="addon">You own your domain from day one. Smart tools are optional, from $49 a month.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch" id="c-founder">
+  <div class="tw"><h2 class="tilt">Straight from<br>the founder.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>Who's actually behind this?</p></div>
+  </div>
+  <style>
+  .fnd{max-width:980px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center}
+  .fnd img{width:clamp(140px,22vw,260px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--line)}
+  .fnd blockquote{margin:0;font:700 clamp(26px,3.4vw,44px)/1.12 var(--d);letter-spacing:-.03em}
+  .fnd p{color:var(--mute);margin:18px 0 0;max-width:56ch}
+  .fnd cite{display:block;font-style:normal;margin-top:18px;font-weight:600}.fnd cite span{color:var(--mute);font-weight:400}
+  @media(max-width:700px){.fnd{grid-template-columns:minmax(0,1fr);justify-items:start}}
+  </style>
+  <div class="proof wrap"><div class="fnd">
+    <img src="assets/ibrahim-founder.webp" alt="Ibrahim Shanan, founder of Ringwork" width="900" height="900" loading="lazy">
+    <div>
+      <blockquote>You earned your reputation offline. We make it show online.</blockquote>
+      <p>When customers land on a clean, professional website, they expect clean, professional work too, and that trust turns into calls. That's what the name means: we turn our work into your phone ringing.</p>
+      <cite>Ibrahim Shanan <span>· Founder, Ringwork</span></cite>
+    </div>
+  </div></div>
+</section>
+
+<section class="ch" id="c-book">
+  <div class="tw"><h2 class="tilt">Your turn<br>to call.</h2></div>
+  <div class="talk">
+    <div class="cap them"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Caller</span><p>OK. What happens if I send you my website?</p></div>
+    <div class="cap us"><span class="who"><i class="wave"><b></b><b></b><b></b><b></b></i>Ringwork</span><p>Within 24 hours you get a free preview of your new homepage and a short note on what is holding your site back. No payment, no contract.</p></div>
+  </div>
+  <style>
+  .book{max-width:760px;margin:0 auto}
+  .book form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .book label{display:grid;gap:8px;font-weight:500;font-size:15px}
+  .book .full{grid-column:1/-1}
+  .book button.btn{width:100%;font-size:17px}
+  #f-state{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px;min-height:1.2em}
+  .sent{display:none;text-align:center}.sent h3{font-size:clamp(26px,3vw,38px);margin-bottom:12px}.sent p{color:var(--mute)}
+  .book.done form{display:none}.book.done .sent{display:block}
+  .alt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  @media(max-width:600px){.book form{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <div class="proof wrap"><div class="book card" id="book">
+    <form id="f" novalidate>
+      <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Business name<input id="f-biz" name="business" autocomplete="organization"></label>
+      <label class="full">Current website<input id="f-site" name="website" type="url" inputmode="url" autocomplete="url" placeholder="yourbusiness.com"></label>
+      <label>Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <div class="full"><button class="btn co" type="submit">Send it, get my free preview</button></div>
+      <p id="f-state" aria-live="polite"></p>
+    </form>
+    <div class="sent" aria-live="polite">
+      <h3>Got it. Your preview is on its way.</h3>
+      <p>Expect it within 24 hours. Want to talk sooner? It's a normal phone call, 15 minutes.</p>
+      <div class="alt"><a class="btn ghost" href="https://cal.com/ringwork/website" target="_blank" rel="noopener">Book a 15-minute call</a></div>
+    </div>
+    <p class="label" style="text-align:center;margin:20px 0 0">Prefer email? hello@ringwork.co</p>
+  </div></div>
+</section>
+
+<style>
+.end{padding:18vh 20px 170px;text-align:center;display:grid;justify-items:center;gap:18px}
+.end h2{font-size:clamp(34px,5vw,64px)}
+.end p{color:var(--mute);margin:0}
+.hang{width:92px;height:92px;border-radius:50%;background:var(--no);display:grid;place-items:center;transition:transform .3s var(--out)}
+.hang:hover{transform:scale(1.08) rotate(8deg)}.hang svg{width:38px;fill:#fff;transform:rotate(135deg)}
+.foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;font-size:14px;color:var(--mute);margin-top:30px}
+</style>
+<section class="end">
+  <h2>Thanks for picking up.</h2>
+  <p>Your customers are calling someone. Let's make it you.</p>
+  <button class="hang" type="button" data-end aria-label="End call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></button>
+  <div class="foot"><a href="https://ringwork.co/ar.html">عربي</a><a href="https://ringwork.co/privacy.html">Privacy</a><span>© Ringwork</span></div>
+</section>
+</main>
+
+<style>
+#dock{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:flex;gap:6px;padding:8px;border-radius:999px;background:rgba(10,36,39,.82);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform:translate(-50%,160%);transition:transform .9s var(--out) .8s}
+body.oncall #dock{transform:translate(-50%,0)}
+#dock button,#dock a{display:grid;justify-items:center;gap:2px;min-width:68px;padding:8px 10px 6px;border-radius:999px;font-size:12px;color:var(--mute);text-decoration:none;transition:background .3s,color .3s}
+#dock button:hover,#dock a:hover{background:rgba(243,238,229,.07);color:var(--ink)}
+#dock svg{width:22px;height:22px}
+#spk[aria-pressed=true]{color:var(--ink);background:rgba(143,217,196,.14)}
+#dock .pv{color:var(--co)}#dock .ed{color:#ff8a8d}
+</style>
+<nav id="dock" aria-label="Call controls">
+  <button id="spk" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span id="spk-l">Speaker</span></button>
+  <button id="pad-open" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="18" cy="5" r="1.8"/><circle cx="6" cy="11" r="1.8"/><circle cx="12" cy="11" r="1.8"/><circle cx="18" cy="11" r="1.8"/><circle cx="6" cy="17" r="1.8"/><circle cx="12" cy="17" r="1.8"/><circle cx="18" cy="17" r="1.8"/><circle cx="12" cy="22" r="1.4"/></svg>Keypad</button>
+  <a class="pv" href="#c-book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>Preview</a>
+  <button class="ed" type="button" data-end><svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(135deg)"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>End</button>
+</nav>
+
+<style>
+#pad{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;background:rgba(2,10,11,.6);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#pad.on{opacity:1;visibility:visible}
+.sheet{width:min(100%,420px);margin-bottom:max(16px,env(safe-area-inset-bottom));background:var(--bg2);border:1px solid var(--line);border-radius:32px;padding:22px 22px 18px;transform:translateY(30px);transition:transform .45s var(--out)}
+#pad.on .sheet{transform:none}
+#pad-d{text-align:center;font:500 30px/1.2 var(--d);min-height:40px;letter-spacing:.06em}
+#pad-h{text-align:center;color:var(--mute);font-size:14px;margin:0 0 14px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.keys>*{display:grid;justify-items:center;align-content:center;aspect-ratio:1.35;border-radius:22px;background:rgba(243,238,229,.06);text-decoration:none;transition:background .2s,transform .15s}
+.keys>*:hover{background:rgba(243,238,229,.12)}.keys>*:active{transform:scale(.95)}
+.keys b{font:500 26px/1 var(--d)}.keys small{font-size:12px;color:var(--mute);margin-top:4px}
+#pad-x{display:block;margin:14px auto 0;min-height:44px;padding:0 20px;color:var(--mute)}
+</style>
+<div id="pad" role="dialog" aria-modal="true" aria-label="Keypad">
+  <div class="sheet">
+    <div id="pad-d" aria-live="polite"></div>
+    <p id="pad-h">Press a number to jump. Your keyboard works too.</p>
+    <div class="keys">
+      <button type="button" data-k="1" data-go="#c-look"><b>1</b><small>Look</small></button>
+      <button type="button" data-k="2" data-go="#c-xray"><b>2</b><small>X-ray</small></button>
+      <button type="button" data-k="3" data-go="#c-missed"><b>3</b><small>Missed calls</small></button>
+      <button type="button" data-k="4" data-go="#c-work"><b>4</b><small>Work</small></button>
+      <button type="button" data-k="5" data-go="#c-price"><b>5</b><small>Price</small></button>
+      <button type="button" data-k="6" data-go="#c-founder"><b>6</b><small>Founder</small></button>
+      <button type="button" data-k="7" data-go="#c-book"><b>7</b><small>Free preview</small></button>
+      <a data-k="8" href="https://cal.com/ringwork/website" target="_blank" rel="noopener"><b>8</b><small>Book a call</small></a>
+      <a data-k="9" href="https://ringwork.co/ar.html"><b>9</b><small>عربي</small></a>
+      <button type="button" data-k="*"><b>*</b><small>Sound</small></button>
+      <button type="button" data-k="0" data-go="#top"><b>0</b><small>Top</small></button>
+      <button type="button" data-k="#"><b>#</b><small>End call</small></button>
+    </div>
+    <button id="pad-x" type="button">Hide keypad</button>
+  </div>
+</div>
+
+<style>
+#ended{position:fixed;inset:0;z-index:95;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:#020a0b;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+#ended.on{opacity:1;visibility:visible}
+#ended p{margin:0;color:var(--mute)}
+#ended h2{font-size:clamp(40px,7vw,88px)}
+#end-t{font:500 22px var(--d);font-variant-numeric:tabular-nums;color:var(--ink)}
+#ended .acts{justify-content:center;margin-top:16px}
+</style>
+<div id="ended" role="dialog" aria-modal="true" aria-labelledby="end-h">
+  <p>Call ended</p>
+  <span id="end-t">00:00</span>
+  <h2 id="end-h">Talk soon.</h2>
+  <p>Most businesses never answer this fast.</p>
+  <div class="acts"><button class="btn ghost" type="button" id="callback">Call back</button><a class="btn co" href="#c-book" id="end-book">Get a free preview</a></div>
+</div>
+
+<style>
+#cur{position:fixed;left:0;top:0;z-index:120;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:1.5px solid var(--co);pointer-events:none;transition:width .25s var(--out),height .25s var(--out),margin .25s var(--out),background .25s}
+#cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(255,107,74,.12)}
+.rip{position:fixed;z-index:119;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1.5px solid var(--co);pointer-events:none;animation:rip .7s var(--out) forwards}
+@keyframes rip{to{transform:scale(7);opacity:0}}
+</style>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const body = document.body;
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FORM_URL = 'https://formspree.io/f/xgaykepa';
+const store = { get(k){ try { return sessionStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { sessionStorage.setItem(k,v) } catch(e){} } };
+
+/* ---------- sound: everything is synthesised, nothing to download ---------- */
+let ac = null, soundOn = false, amb = null;
+function audio(){
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)() } catch(e){} }
+  if (ac && ac.state === 'suspended') ac.resume().catch(() => {});
+  return ac;
+}
+function tone(f, d = .12, g = .06, when = 0){
+  const c = audio(); if (!c) return;
+  const o = c.createOscillator(), v = c.createGain(), t = c.currentTime + when;
+  o.frequency.value = f;
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(v).connect(c.destination); o.start(t); o.stop(t + d + .03);
+}
+const pickup = () => { tone(660, .09, .07); tone(990, .16, .07, .1) };
+function dtmf(k){
+  if (!soundOn) return;
+  const i = '123456789*0#'.indexOf(k); if (i < 0) return;
+  tone([697,770,852,941][Math.floor(i/3)], .16, .035); tone([1209,1336,1477][i%3], .16, .035);
+}
+function ambient(on){
+  const c = audio(); if (!c) return;
+  if (on && !amb){
+    const g = c.createGain(), f = c.createBiquadFilter(), a = c.createOscillator(), b = c.createOscillator();
+    f.type = 'lowpass'; f.frequency.value = 520; a.frequency.value = 110; b.frequency.value = 164.8; b.detune.value = 7;
+    a.connect(f); b.connect(f); f.connect(g).connect(c.destination);
+    g.gain.value = 0; a.start(); b.start(); g.gain.linearRampToValueAtTime(.022, c.currentTime + 1.6);
+    amb = { g, a, b };
+  } else if (!on && amb){
+    const x = amb; amb = null;
+    x.g.gain.linearRampToValueAtTime(0, c.currentTime + .4);
+    setTimeout(() => { try { x.a.stop(); x.b.stop() } catch(e){} }, 500);
+  }
+}
+function setSound(on){
+  soundOn = on; ambient(on);
+  $('#spk').setAttribute('aria-pressed', String(on));
+  $('#spk-l').textContent = on ? 'Sound on' : 'Speaker';
+  if (on) tone(880, .08, .04);
+}
+
+/* ---------- caller personalisation: ?for=Business&site=example.com ---------- */
+const q = new URLSearchParams(location.search);
+const forName = (q.get('for') || '').trim().slice(0, 40);
+if (forName){
+  $('#in-name').textContent = 'A new customer';
+  $('#in-sub').textContent = 'for ' + forName + ', calling about the website';
+  $('#who').textContent = 'On call with a customer for ' + forName;
+}
+
+/* ---------- clock + call timer ---------- */
+let t0 = 0, timerId = 0;
+const mmss = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+function clock(){
+  const t = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  $('#clock').textContent = 'Your time ' + t;
+  $('#kick').textContent = t + " where you are. Your website answers when you can't.";
+}
+function startTimer(){
+  t0 = Date.now(); clearInterval(timerId);
+  const tick = () => { $('#timer').textContent = mmss(Math.floor((Date.now() - t0) / 1000)) };
+  tick(); timerId = setInterval(() => { tick(); if (new Date().getSeconds() === 0) clock() }, 1000);
+}
+clock();
+
+/* ---------- boot ---------- */
+const boot = $('#boot'), bootN = $('#boot-n'), bootT = performance.now();
+let n = 0;
+function bootStep(){
+  const ready = document.readyState === 'complete' && (!document.fonts || document.fonts.status === 'loaded');
+  n = Math.min(ready ? 100 : 88, n + (ready ? 7 : 2.4));
+  bootN.textContent = String(Math.round(n)).padStart(3, '0');
+  if (n >= 100 || performance.now() - bootT > 2600){
+    bootN.textContent = '100'; boot.classList.add('done');
+    if (store.get('rw-answered')) enterCall(null);
+  } else requestAnimationFrame(bootStep);
+}
+requestAnimationFrame(bootStep);
+
+/* ---------- incoming call ---------- */
+const inc = $('#incoming');
+function enterCall(btn){
+  if (body.classList.contains('oncall')) return;
+  if (btn){
+    const r = btn.getBoundingClientRect();
+    inc.style.setProperty('--x', (r.left + r.width/2) + 'px');
+    inc.style.setProperty('--y', (r.top + r.height/2) + 'px');
+  }
+  body.classList.remove('ringing'); body.classList.add('oncall');
+  inc.classList.add('gone'); store.set('rw-answered', '1');
+  setTimeout(() => { inc.hidden = true }, btn ? 1000 : 0);
+  startTimer();
+}
+$('#ans').addEventListener('click', e => {
+  audio(); pickup();
+  try { navigator.vibrate && navigator.vibrate(35) } catch(_){}
+  enterCall(e.currentTarget);
+});
+$('#dec').addEventListener('click', () => {
+  inc.classList.add('declined');
+  $('#in-msg').textContent = "That's what your old website does. Every day.";
+  setTimeout(() => enterCall($('#ans')), 2800);
+});
+
+/* ---------- live captions ---------- */
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$$('.cap p').forEach(p => { p.innerHTML = p.textContent.trim().split(/\s+/).map(w => '<span>' + esc(w) + '</span>').join(' ') });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function speak(talk){
+  for (const cap of talk.querySelectorAll('.cap')){
+    cap.classList.add('speaking');
+    if (cap.classList.contains('us')) await wait(RM ? 0 : 500);
+    for (const w of cap.querySelectorAll('p span')){ w.classList.add('on'); if (!RM) await wait(70) }
+    cap.classList.remove('speaking');
+    await wait(RM ? 0 : 380);
+  }
+}
+const capIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting){ capIO.unobserve(e.target); speak(e.target) }
+}), { threshold: .5 });
+$$('.talk').forEach(t => capIO.observe(t));
+
+const proofIO = new IntersectionObserver(es => es.forEach(e => {
+  e.target.classList.toggle('in', e.isIntersecting || e.target.classList.contains('in'));
+}), { threshold: .15 });
+$$('.proof').forEach(p => proofIO.observe(p));
+
+/* ---------- tilted headlines + cursor, one loop ---------- */
+const tilts = $$('.tilt');
+const fine = matchMedia('(pointer: fine)').matches && !RM;
+let cur = null, cx = -100, cy = -100, tx = -100, ty = -100;
+if (fine){
+  cur = document.createElement('div'); cur.id = 'cur'; body.append(cur);
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; cur.classList.toggle('big', !!e.target.closest('a,button,input,label')) }, { passive: true });
+  addEventListener('pointerdown', e => {
+    const r = document.createElement('i'); r.className = 'rip';
+    r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    body.append(r); setTimeout(() => r.remove(), 750);
+  });
+}
+function loop(){
+  const vh = innerHeight;
+  for (const el of tilts){
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    const p = Math.max(0, Math.min(1, ((r.top + r.height/2) - vh * .42) / (vh * .55)));
+    el.style.setProperty('--p', p.toFixed(3));
+  }
+  if (cur){ cx += (tx - cx) * .22; cy += (ty - cy) * .22; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)' }
+  requestAnimationFrame(loop);
+}
+if (!RM) requestAnimationFrame(loop);
+
+/* ---------- compare + price toggles ---------- */
+const cmp = $('.cmp');
+cmp.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  cmp.dataset.mode = b.dataset.m;
+  cmp.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  if (soundOn) tone(b.dataset.m === 'rw' ? 990 : 520, .1, .04);
+}));
+const price = $('.price');
+price.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  price.dataset.plan = b.dataset.plan;
+  price.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+}));
+
+/* ---------- x-ray link ---------- */
+const xin = $('#xray-url'), xgo = $('#xray-go');
+function xray(){
+  let v = xin.value.trim();
+  if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+  xgo.href = v ? 'https://pagespeed.web.dev/report?url=' + encodeURIComponent(v) + '&form_factor=mobile' : 'https://pagespeed.web.dev/';
+}
+xin.addEventListener('input', xray);
+const siteQ = (q.get('site') || '').trim().slice(0, 120);
+if (siteQ){ xin.value = siteQ; $('#f-site').value = siteQ }
+xray();
+
+/* ---------- missed-calls calculator ---------- */
+const money = v => '$' + Math.round(v).toLocaleString('en-US');
+function calc(){
+  const calls = +$('#c-calls').value, job = +$('#c-job').value, rate = +$('#c-rate').value;
+  $('#o-calls').textContent = calls; $('#o-job').textContent = money(job); $('#o-rate').textContent = rate + '%';
+  const year = Math.round(calls * job * rate / 100 * 52 / 100) * 100;
+  $('#o-month').textContent = money(Math.round(year / 12 / 10) * 10);
+  $('#o-year').textContent = money(year);
+}
+['#c-calls','#c-job','#c-rate'].forEach(s => $(s).addEventListener('input', calc));
+calc();
+
+/* ---------- free preview form ---------- */
+const f = $('#f'), st = $('#f-state');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!$('#f-name').value.trim() || !/.+@.+\..+/.test($('#f-email').value.trim())){
+    st.textContent = 'Please add your name and a valid email.'; return;
+  }
+  st.textContent = 'Sending…';
+  const fd = new FormData(f); fd.append('_subject', 'Free preview request (site v2)');
+  try {
+    const r = await fetch(FORM_URL, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error(r.status);
+    $('#book').classList.add('done'); f.reset(); st.textContent = '';
+    if (soundOn) pickup();
+  } catch(err){
+    st.textContent = "It didn't send from here. Email hello@ringwork.co or book a call, and we'll reply the same day.";
+  }
+});
+
+/* ---------- keypad ---------- */
+const pad = $('#pad'), padD = $('#pad-d');
+let lastFocus = null;
+function openPad(){ lastFocus = document.activeElement; pad.classList.add('on'); padD.textContent = ''; setTimeout(() => pad.querySelector('[data-k="1"]').focus(), 50) }
+function closePad(){ pad.classList.remove('on'); lastFocus && lastFocus.focus && lastFocus.focus() }
+function press(k){
+  dtmf(k); padD.textContent = (padD.textContent + k).slice(-10);
+  const el = pad.querySelector('[data-k="' + CSS.escape(k) + '"]');
+  if (!el) return;
+  if (k === '*'){ setSound(!soundOn); return }
+  if (k === '#'){ closePad(); endCall(); return }
+  if (el.dataset.go){ setTimeout(() => { closePad(); document.querySelector(el.dataset.go).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) }, 260) }
+}
+$('#pad-open').addEventListener('click', openPad);
+$('#pad-x').addEventListener('click', closePad);
+pad.addEventListener('click', e => { if (e.target === pad) closePad() });
+pad.querySelectorAll('[data-k]').forEach(el => el.addEventListener('click', e => { if (el.tagName === 'BUTTON'){ e.preventDefault(); press(el.dataset.k) } else dtmf(el.dataset.k) }));
+addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ if (pad.classList.contains('on')) closePad(); else if (ended.classList.contains('on')) callBack(); return }
+  if (!body.classList.contains('oncall') && (e.key === 'Enter') && !inc.hidden && document.activeElement === body){ $('#ans').click(); return }
+  if (!body.classList.contains('oncall') || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ('1234567*0#'.includes(e.key) && e.key.length === 1){ if (!pad.classList.contains('on')) openPad(); press(e.key) }
+});
+
+/* ---------- speaker ---------- */
+$('#spk').addEventListener('click', () => setSound(!soundOn));
+
+/* ---------- end call ---------- */
+const ended = $('#ended');
+function endCall(){
+  const s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+  $('#end-t').textContent = mmss(s); clearInterval(timerId);
+  ended.classList.add('on'); ambient(false);
+  if (soundOn){ tone(480, .22, .05); tone(360, .3, .05, .22) }
+  setTimeout(() => $('#callback').focus(), 80);
+}
+function callBack(){
+  ended.classList.remove('on'); startTimer();
+  if (soundOn){ ambient(true); pickup() }
+}
+$$('[data-end]').forEach(b => b.addEventListener('click', endCall));
+$('#callback').addEventListener('click', () => { callBack(); scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) });
+$('#end-book').addEventListener('click', () => { ended.classList.remove('on'); startTimer() });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
