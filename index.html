@@ -248,7 +248,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 <link rel="stylesheet" href="showcase.css">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="enhance.css"><link rel="preload" href="lens.css" as="style"><link rel="preload" as="image" href="art/sculpture.webp"></head>
 <body>
-<div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg><span>ringwork</span></div><div class="lbar"><i id="lbi"></i></div><div class="status"><span>Preparing your visit</span><div class="lpc" id="lpc">0%</div></div></div></div>
+<div id="ldr" aria-hidden="true"><div class="lb"><div class="lg"><svg width="40" height="40" viewBox="0 0 30 30"><path d="M23.5 8.5A11 11 0 1 0 26 15" fill="none" stroke="#0d2925" stroke-width="4.2" stroke-linecap="round"/><circle cx="25" cy="6" r="3.4" fill="#ff6b4a"/></svg><span>ringwork</span></div><div class="lbar"><i id="lbi"></i></div><div class="status"><span>Every detail has a purpose.</span><div class="lpc" id="lpc">0%</div></div></div></div>
 <script>
 (()=>{
  const h=document.documentElement, overlay=document.querySelector('#ldr'),bar=document.querySelector('#lbi'),pc=document.querySelector('#lpc')
@@ -1126,7 +1126,7 @@ if(G&&ST&&!reduce){
 }
 </script>
 <script>(function(){var f=document.querySelector('.fpic');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('in');return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){f.classList.add('in');o.disconnect()}})},{threshold:.35});o.observe(f)})();</script>
-<style>#ldr{background:#092d26;color:#fff9ed;z-index:10000;overflow:hidden;touch-action:none}
+<style>#ldr{background:#041511;color:#fff9ed;z-index:10000;overflow:hidden;touch-action:none}
 #ldr .lb{position:relative;gap:20px;width:min(276px,72vw)}
 #ldr .lg{color:#fff9ed;font-size:clamp(34px,5vw,48px);letter-spacing:-.055em}
 #ldr .lg svg{width:1.08em;height:1.08em;overflow:visible}
@@ -1136,14 +1136,14 @@ if(G&&ST&&!reduce){
 #ldr .lbar i{background:linear-gradient(90deg,#86e8c2,#ff805d);transition:transform .32s ease}
 #ldr .lpc{color:#aff1d0;direction:ltr;font-size:12px;margin:0}
 #ldr .status{display:flex;justify-content:space-between;align-items:center;width:100%;color:#e3eee7;margin-top:-8px;font:500 14px/1.65 "IBM Plex Sans Arabic","Plus Jakarta Sans",sans-serif}
-#ldr:before,#ldr:after{content:"";position:absolute;width:min(135vw,82vh);aspect-ratio:1;border-radius:50%;border:1px solid #aff1d01c;pointer-events:none}
-#ldr:after{border-color:#a2edc838 transparent #a2edc81c;transform:scale(.86)}
+#ldr:before{content:"";position:absolute;pointer-events:none;inset:-24%;background:radial-gradient(ellipse 44% 63% at 85% 0%,#98ffdf77,transparent),radial-gradient(ellipse 46% 70% at 5% 100%,#00b78488,transparent),#041511}
+@keyframes emeraldShift{to{transform:scale(1.32) rotate(12deg)}}
 @media(prefers-reduced-motion:no-preference){
  #ldr .lb{animation:rwEnter .8s cubic-bezier(.18,.8,.22,1) both}
  #ldr .lg svg path{animation:rwArc 2s ease-in-out infinite}
  #ldr .lg svg circle{animation:rwSpin 2s cubic-bezier(.65,0,.35,1) infinite}
  #ldr .lg span{animation:rwType 1s cubic-bezier(.25,.8,.2,1) both}
- #ldr:after{animation:rwSpin 9s linear infinite;scale:.86}
+ #ldr:not(.out):before{animation:emeraldShift 7s ease-in-out infinite alternate}
  #ldr .status span{animation:rwBreath 1.6s ease-in-out infinite alternate}
 }
 @keyframes rwEnter{from{opacity:0;transform:translateY(16px)}}
