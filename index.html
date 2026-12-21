@@ -362,7 +362,7 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-r
 <rw-lens id="top" dir="ltr"><template shadowrootmode="open"><link rel="stylesheet" href="lens.css"><div dir="ltr"><section id="journey">
 <div class="scene">
 <div class="wrap opening">
-<div class="copy"><h1><span>Your business</span><span>evolved.</span><span><em>Has your website?</em></span></h1>
+<div class="copy"><h1><span>Your business</span><span style="letter-spacing:-.012em;font-kerning:none;line-height:1.12">evolved.</span><span><em>Has your website?</em></span></h1>
 <p>We redesign websites for service businesses so customers can see your best work and book with ease.</p>
 <div class="actions"><a href="#preview" class="pill ">Get a free preview</a><a href="#work" class="lineLink">See our work</a></div></div>
 <div class="position" dir="ltr"><div class="orbits" aria-hidden="true"><i></i><i></i><i></i></div><div class="pool"></div><div class="guide"></div><button type="button" class="play" aria-label="Pause animation" hidden>Ⅱ</button></div>
@@ -1167,7 +1167,24 @@ if(G&&ST&&!reduce){
 #pricing.pp .pc-n{font-variant-numeric:tabular-nums;filter:none!important;transition:none}
 [dir=rtl] #pricing.pp .pc :is(h3,p,li,.pc-btn){letter-spacing:0;line-height:1.65}
 .foot .w .wm{direction:ltr;justify-content:flex-start;text-align:left;width:100%;font-size:19cqw}
-</style><script src="showcase.js?v=13"></script><script type="module" src="main.js?v=13"></script>
+[dir=rtl] rw-lens .hero #h1 .l:first-child{margin-bottom:.12em;padding-bottom:.34em}
+[dir=rtl] rw-lens .hero #h1 .l:last-child{padding-bottom:.52em}
+[dir=rtl] rw-lens .hero #h1 em::after{bottom:-.27em;height:.048em}
+[dir=rtl] rw-lens .hero #h1 .l>span{-webkit-text-stroke:0}
+#pricing.pp .pp-head>div:first-child{min-width:0;max-width:100%}
+#pricing.pp .pp-head h2{line-height:1.18;letter-spacing:-.025em;text-wrap:balance;overflow:visible;padding-block:.06em}
+#pricing.pp .pp-head h2 span{display:block;background:none;animation:none;color:#a2edc8;-webkit-text-fill-color:currentColor;line-height:inherit;margin-top:.1em}
+#pricing.pp .pp-head h2 br{display:none}
+[dir=rtl] #pricing.pp .pp-head h2{letter-spacing:normal;line-height:1.55;word-spacing:.025em;font-family:"IBM Plex Sans Arabic",sans-serif}
+#pricing.pp .pp-eye{white-space:normal;line-height:1.6;max-width:100%}
+@media(max-width:740px){
+ #studio .rw-steps{margin-top:20px}
+ #studio .rw-build[data-step="3"] .rw-caption{padding-bottom:0;gap:12px}
+ #studio .rw-build[data-step="3"] .rw-request{position:static;flex-shrink:0}
+ #pricing.pp .pp-head h2{font-size:clamp(28px,9.1vw,42px)}
+ [dir=rtl] #pricing.pp .pp-head h2{font-size:clamp(26px,8.65vw,40px)}
+}
+</style><script src="showcase.js?v=13"></script><script type="module" src="main.js?v=14"></script>
 <template id="motion-card"><div class="demo" data-play="0" aria-hidden="true">
 <div class="artboard"><div class="wire" aria-hidden="true"><div><b>FAY’</b><span></span><span></span><span></span><i></i></div><figure></figure><footer><i></i><i></i><i></i></footer></div><img loading="lazy" src="art/northline.jpg" alt=""></div>
 <div class="ranking"><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6"/></svg> AC repair near me</div><div></div><div></div><div><span class="wordmark" dir="ltr"><i class="mark"></i>ringwork</span></div></div>
