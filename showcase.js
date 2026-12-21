@@ -5,25 +5,25 @@ const $=s=>document.querySelector(s), ar=document.documentElement.lang==='ar',
  t=(en,arabic)=>ar?arabic:en, motion=matchMedia('(prefers-reduced-motion: reduce)'),
  clamp=x=>Math.max(0,Math.min(1,x)), num=i=>'0'+(i+1);
 const links=[...document.querySelectorAll('#work a')];
+const order=[0,4,5,1,2,3];
 const projects=[
- ['FAY’','فيء','Architecture · Dubai','عمارة · دبي','Turn twelve bronze screens and watch the courtyard slip from sunset into blue hour.','أدر الشرائح البرونزية الاثنتي عشرة وشاهد الفناء ينتقل من ضوء الغروب إلى زرقة المساء.','#20160f','#aa6132','#f5c998','samples/fay/assets/closing.webp'],
+ ['FAY’','فيء','Architecture · Dubai','عمارة · دبي','Turn twelve bronze screens and watch the courtyard slip from sunset into blue hour.','أدر الشرائح البرونزية الاثنتي عشرة وشاهد الفناء ينتقل من ضوء الغروب إلى زرقة المساء.','#20160f','#aa6132','#f5c998','art/fay.webp'],
  ['Northline','نورثلاين','Heating & cooling','تدفئة وتكييف','Turn the thermostat, compare repair costs and book a technician.','اضبط الحرارة وقارن تكاليف الإصلاح واحجز زيارة فنّي.','#24170f','#ad5133','#ffab86'],
  ['Shieldline','شيلدلاين','Pest control','مكافحة الحشرات','Pick a room on the house plan to find the right treatment.','اختر غرفة من مخطط المنزل لتعرف العلاج المناسب.','#0b2118','#497338','#ffdf63'],
  ['Clearflow','كلير فلو','Emergency plumbing','سباكة طارئة','Follow the nearest plumber on a map and see what to do while you wait.','تابع موقع أقرب سبّاك على الخريطة واعرف ما تفعله حتى يصل.','#061e2c','#007fa7','#80e7ff'],
- ['Maison','ميزون','Dental studio · Dubai','عيادة أسنان · دبي','Spend a day at the clinic, compare smiles and pick an appointment.','عش يوماً في العيادة وقارن الابتسامات واختر موعدك.','#1b2224','#876f5a','#f4dab7','samples/maison/media/interior.webp'],
+ ['Maison','ميزون','Dental studio · Dubai','عيادة أسنان · دبي','Spend a day at the clinic, compare smiles and pick an appointment.','عش يوماً في العيادة وقارن الابتسامات واختر موعدك.','#1b2224','#876f5a','#f4dab7','art/interior.webp'],
  ['Lumière','لوميير','Cosmetic dentistry','تجميل الأسنان','Explore treatments on a 3D tooth, check prices and start a booking.','استكشف العلاجات على نموذج ثلاثي الأبعاد للسنّ واطّلع على الأسعار وابدأ الحجز.','#182823','#927549','#f1dbad']
-].map((p,i)=>({name:t(p[0],p[1]),sector:t(p[2],p[3]),copy:t(p[4],p[5]),base:p[6],glow:p[7],accent:p[8],scene:p[9],url:links[i].getAttribute('href')}));
-const arrow='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>';
+].map((p,i)=>({name:t(p[0],p[1]),sector:t(p[2],p[3]),copy:t(p[4],p[5]),base:p[6],glow:p[7],accent:p[8],scene:p[9],url:new URL(links[i].getAttribute('href'),'https://ringwork.co/').href}));
 const phone=content=>'<div class="rw-phone"><div class="rw-glass">'+content+'</div></div>';
 const laptop=content=>'<div class="rw-laptop"><div class="rw-glass">'+content+'</div></div>';
 const img=(src,c='')=>'<img alt="" draggable="false" decoding="async" class="'+c+'" src="'+src+'">';
-const trade=(i,m)=>img('img/'+['','northline','shieldline','clearflow'][i]+(m?'-m':'-page')+t('','-ar')+'.jpg','rw-scroll');
+const trade=(i,m)=>img('art/'+['','northline','shieldline','clearflow'][i]+(m?'-m':'')+t('','-ar')+'.jpg','rw-scroll');
 const studio=$('#studio'),work=$('#work');
 const stages=ar?['المخطط','الهوية','التجربة','الإطلاق']:['Blueprint','Identity','Interaction','Reveal'];
 const captions=ar?['نرسم مسار الحجز.','نختار الألوان والخطوط.','نجرّب الموقع على الهاتف.','قد يكون موقعك التالي.']:['Map the path to booking.','Give the brand its voice.','Put it in your hands.','Your business could be next.'];
 studio.innerHTML=`<div class="rw-pin"><div class="rw-build">
  <div class="rw-grid"></div>
- <div class="rw-top"><h2><i></i>${t('Behind the build','خلف التصميم')}</h2><a href="#work">${t('Skip to projects','تصفّح المشاريع')} ↓</a></div>
+ <div class="rw-top"><h2><i></i>${t('Behind the build','خلف التصميم')}</h2><a href="#work">${t('Skip to projects','تصفّح المشاريع')}</a></div>
  <div class="rw-art" aria-hidden="true">
   <div class="rw-draft"><div class="rw-paper">
   <svg viewBox="0 0 1000 650" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2">
@@ -37,11 +37,11 @@ studio.innerHTML=`<div class="rw-pin"><div class="rw-build">
    <rect pathLength="1" x="128" y="472" width="142" height="38" rx="9"/><rect pathLength="1" x="280" y="472" width="143" height="38" rx="9"/>
    <path pathLength="1" stroke-width="17" d="M744 24h128M598 487h242"/>
    </g></svg>
-   ${trade(1,false)}<div class="rw-cursor"><svg viewBox="0 0 24 26" fill="#131c21" stroke="white"><path d="M2 2L21 15L12 16L7 24Z"/></svg></div>
+   ${trade(1,false)}<div class="rw-cursor"></div>
   </div><b class="rw-palette"><strong>Aa</strong><i></i><i></i><i></i></b></div>
   ${phone(trade(1,true))}
  </div>
- <div class="rw-caption"><h3></h3><a class="rw-request" href="#preview">${t('Get a free preview','احصل على معاينة مجانية')} ${arrow}</a></div>
+ <div class="rw-caption"><h3></h3><a class="rw-request" href="#preview">${t('Get a free preview','احصل على معاينة مجانية')}</a></div>
  <div class="rw-steps">${stages.map((s,i)=>'<button><i></i>'+num(i)+' &nbsp;'+s+'</button>').join('')}</div>
 </div></div>`;
 work.innerHTML=`<div class="rw-pin"><div class="rw-room">
@@ -49,26 +49,26 @@ work.innerHTML=`<div class="rw-pin"><div class="rw-room">
  <div class="rw-shell">
  <div class="rw-top"><h2><i></i>${t('Concept websites','مواقع تجريبية')}</h2>
  <div class="rw-tools"><span dir="ltr"></span><button class="rw-pause"></button>
- <button class="rw-prev" aria-label="${t('Previous project','المشروع السابق')}">${arrow}</button>
- <button class="rw-next" aria-label="${t('Next project','المشروع التالي')}">${arrow}</button></div></div>
+ <button class="rw-prev" aria-label="${t('Previous project','المشروع السابق')}">${t("Prev","السابق")}</button>
+ <button class="rw-next" aria-label="${t('Next project','المشروع التالي')}">${t("Next","التالي")}</button></div></div>
  <div class="rw-main">
  <div class="rw-detail" aria-live="polite" aria-atomic="true"><div class="rw-kicker"></div><h3></h3><p></p>
- <div class="rw-actions"><button class="rw-view">${t('Try the site','جرّب الموقع')} ${arrow}</button>
+ <div class="rw-actions"><button class="rw-view">${t('Try the site','جرّب الموقع')}</button>
  <a class="rw-like" href="#preview">${t('I want a site like this','أريد موقعاً كهذا')}</a></div></div>
  <button class="rw-devices" aria-label="${t('Open interactive preview','افتح المعاينة التفاعلية')}"><span class="rw-rig" aria-hidden="true"></span></button>
  </div>
- <div class="rw-index">${projects.map((p,i)=>'<button aria-label="'+p.name+'"><small>'+num(i)+'</small><span>'+p.name+'</span></button>').join('')}</div>
+ <div class="rw-index">${order.map(id=>projects[id]).map((p,i)=>'<button aria-label="'+p.name+'"><small>'+num(i)+'</small><span>'+p.name+'</span></button>').join('')}</div>
  </div></div></div>`;
 const dialog=document.createElement('dialog');
 dialog.className='rw-modal';
 dialog.setAttribute('aria-label',t('Interactive preview','المعاينة التفاعلية'));
-dialog.innerHTML=`<div class="rw-toolbar"><b></b><button data-size="1280">${t('Desktop','حاسوب')}</button><button data-size="390">${t('Mobile','هاتف')}</button><a target="_blank" rel="noopener">${t('Full site','الموقع الكامل')} ↗</a><button class="rw-close" aria-label="${t('Close preview','إغلاق المعاينة')}">×</button></div><div class="rw-screen"></div>`;
+dialog.innerHTML=`<div class="rw-toolbar"><b></b><button data-size="1280">${t('Desktop','حاسوب')}</button><button data-size="390">${t('Mobile','هاتف')}</button><a target="_blank" rel="noopener">${t('Full site','الموقع الكامل')}</a><button class="rw-close" aria-label="${t('Close preview','إغلاق المعاينة')}">×</button></div><div class="rw-screen"></div>`;
 document.body.append(dialog);
 let current=-1,step=-1,paused=motion.matches,visible=false;
 const room=$('.rw-room'),rig=$('.rw-rig'),toggle=$('.rw-pause'),back=$('.rw-back');
 const steps=[...studio.querySelectorAll('button')],tabs=[...work.querySelectorAll('.rw-index button')];
 function fay(m){
- const file=id=>'samples/fay/assets/'+id+(m?'-m':'')+'.webp';
+ const file=id=>'art/'+id+(m?'-m':'')+'.webp';
  return '<div class="rw-fay">'+img(file('villa'))+img(file('blue'),'rw-night')+
  '<div class="rw-blades">'+Array.from({length:12},(_,i)=>'<i style="--n:'+i+'"></i>').join('')+'</div>'+
  '<div class="rw-fcopy"><b dir="ltr">FAY’</b><div>'+t('A wall that turns<br><em>towards the sea.</em>','خصوصية<br>لا تحجب البحر.')+'</div><small>'+t('THE SEA COURT &nbsp; / &nbsp; DUBAI','الفناء البحري &nbsp; / &nbsp; دبي')+'</small></div></div>';
@@ -77,32 +77,33 @@ function reel(i,m){
  if(!i)return fay(m);
  if(i<4)return trade(i,m);
  if(i===4){
-  const dir='samples/maison/media/';
-  return '<div class="rw-maison">'+(m?img(dir+'interior.webp')+'<b>Maison<br>08:00</b>':img('img/maison.jpg'))+
+  const dir='art/';
+  return '<div class="rw-maison">'+(m?img(dir+'interior.webp')+'<b>Maison<br>08:00</b>':img('art/maison.jpg'))+
    '<div class="rw-smiles">'+img(dir+'smile1-before.webp')+img(dir+'smile1.webp','rw-after')+'</div></div>';
  }
- return '<div class="rw-lumi">'+img('img/lumiere'+t('','-ar')+'.jpg')+'<div class="rw-shade"><small>Lumière Dental</small><b>'+t('Whitening','تبييض الأسنان')+'</b><i></i><span>'+t('60 minutes · from $240','٦٠ دقيقة · ابتداءً من ٢٤٠ دولاراً')+'</span></div></div>';
+ return '<div class="rw-lumi">'+img('art/lumiere'+t('','-ar')+'.jpg')+'<div class="rw-shade"><small>Lumière Dental</small><b>'+t('Whitening','تبييض الأسنان')+'</b><i></i><span>'+t('60 minutes · from $240','٦٠ دقيقة · ابتداءً من ٢٤٠ دولاراً')+'</span></div></div>';
 }
 function playState(){
- room.classList.toggle('rw-playing',visible&&!paused&&!dialog.open);
+ room.classList.toggle('stopped',paused);room.classList.toggle('rw-playing',visible&&!paused&&!dialog.open&&!document.querySelector('.insights[open]')&&!document.hidden);
  toggle.hidden=motion.matches;
  toggle.setAttribute('aria-label',paused?t('Play animation','تشغيل الحركة'):t('Pause animation','إيقاف الحركة'));
- toggle.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><path d="'+(paused?'M5 3L17 10L5 17Z':'M4 3h4v14H4zM12 3h4v14h-4z')+'"/></svg>';
+ toggle.textContent=paused?t('Play','شغّل'):'Ⅱ';
 }
-toggle.onclick=()=>{paused=!paused;playState()};
+room.addEventListener('rw:sync',playState);document.addEventListener('visibilitychange',playState);
+ toggle.onclick=()=>{paused=!paused;playState()};
 function display(i){
  if(current===i)return;
- current=i;
- const p=projects[i];
+ current=i;room.dataset.project=String(order[i]);
+ const p=projects[order[i]];
  room.style.setProperty('--base',p.base);room.style.setProperty('--glow',p.glow);room.style.setProperty('--accent',p.accent);
  back.style.backgroundImage=p.scene?'url('+p.scene+')':'none';
  $('.rw-tools span').textContent=num(i)+' / 06';
  $('.rw-kicker').textContent=(i?'':t('Featured  /  ','مميّز  /  '))+p.sector;
  $('.rw-detail h3').textContent=p.name;$('.rw-detail p').textContent=p.copy;
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- rig.innerHTML=laptop(reel(i,false))+phone(reel(i,true));
+ rig.innerHTML=laptop(reel(order[i],false))+phone(reel(order[i],true));
+ room.dispatchEvent(new CustomEvent('rw:scene',{detail:order[i]}));
  if(!motion.matches&&!paused&&visible){
-  rig.animate([{opacity:.35,transform:'translateY(4%) rotateX(7deg)'},{opacity:1,transform:'none'}],{duration:580,easing:'cubic-bezier(.16,1,.3,1)'});
   $('.rw-detail').animate([{opacity:.4,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380});
  }
 }
@@ -124,6 +125,8 @@ function draw(s){
  build.style.setProperty('--finish',end);
  draft.style.transform='translateX('+((ar?7:-7)*mobile)+'%) scale('+(.91+.08*brand-.10*mobile+.11*end)+')';
  paper.style.clipPath='inset(0 '+((1-brand)*100)+'% 0 0)';
+ build.style.setProperty('--depth',motion.matches?0:1-brand);
+ build.style.setProperty('--lift',motion.matches?0:1-end);
  hand.style.transform='translateY('+(32*(1-mobile))+'%) rotate('+(8*(1-mobile))+'deg)';
  steps.forEach((b,j)=>b.firstElementChild.style.transform='scaleX('+clamp(s-j+.06)+')');
 }
@@ -139,17 +142,17 @@ path.innerHTML='<i></i><b><span></span></b>';
 document.body.append(path);
 const label=path.querySelector('span'), sections=[
  ['#top','Home','الرئيسية'],['#studio','Behind the build','خلف التصميم'],
- ['#work','Our work','أعمالنا'],['#founder','Founder','المؤسس'],
+ ['.stmt','Building websites','تصميم المواقع'],['#work','Our work','أعمالنا'],['#founder','Founder','المؤسس'],
  ['.nums','In numbers','بالأرقام'],['#why','Why Ringwork','لماذا رينغ وورك'],
- ['#services','Services','خدماتنا'],['#how','Process','طريقة العمل'],
+ ['rw-split','Before and after','قبل وبعد'],['#services','Services','خدماتنا'],['#how','Process','طريقة العمل'],
  ['#pricing','Pricing','الأسعار'],['#ai','Smart tools','الأدوات الذكية'],
  ['#faq','FAQ','الأسئلة'],['#preview','Free preview','معاينة مجانية'],['.foot','Contact','تواصل معنا']
 ].map(([selector,en,arabic])=>({el:$(selector),title:t(en,arabic)})).filter(a=>a.el);
 const touch=matchMedia('(pointer:coarse)');
-const prompts=tracks.map((track,i)=>{
+const prompts=tracks.slice(0,1).map((track,i)=>{
  const btn=document.createElement('button');
  btn.type='button';btn.className='rw-continue';
- btn.innerHTML='<span></span><svg aria-hidden="true" viewBox="0 0 20 24" width="16" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v17M4 14l6 6 6-6"/></svg>';
+ btn.innerHTML='<span></span>';
  $(i?'.rw-shell':'.rw-build').append(btn);
  btn.onclick=()=>{
   const index=i?current:step;
@@ -191,7 +194,7 @@ function guide(){
  prompts.forEach((btn,i)=>{
   const a=tracks[i],index=i?current:step;
   const exit=!a.pin||index===a.count-1;
-  const next=i?t('Meet the founder','تعرّف على المؤسس'):t('Explore our projects','تصفّح مشاريعنا');
+  const next=t('Explore our projects','تصفّح مشاريعنا');
   const hint=i?(swipe?t('Swipe up for more projects','اسحب لأعلى لمشاهدة المزيد'):t('Scroll for more projects','مرّر لمشاهدة المزيد من المشاريع')):
    (swipe?t('Swipe up to see the build','اسحب لأعلى لمتابعة التصميم'):t('Scroll to see the build','مرّر لمتابعة التصميم'));
   btn.classList.toggle('rw-leave',exit);
@@ -222,8 +225,8 @@ function measure(){
  for(const a of tracks){
   const panel=a.el.firstElementChild;
   a.top=parseFloat(getComputedStyle(panel).top)||0;
-  a.pin=!motion.matches&&panel.offsetHeight+a.top<=innerHeight+2;
-  a.distance=Math.round(Math.min(innerHeight,950)*(a.el===studio?1.35:2.65));
+  a.pin=a.el===studio&&!motion.matches&&panel.offsetHeight+a.top<=innerHeight+2;
+  a.distance=Math.round(Math.min(innerHeight,950)*(a.el===studio?2.48:0));
   a.el.style.height=a.pin?(panel.offsetHeight+a.distance)+'px':'auto';
   a.last=null;
   if(!a.pin&&(ready||a.el===studio))a.render(a.el===studio?3.6:Math.max(0,current));
@@ -232,6 +235,7 @@ function measure(){
  window.ScrollTrigger?.refresh();
 }
 function select(a,i,behavior='instant'){
+ if(a.el===work&&!ready){ready=true;}
  if(a.pin){
   const y=scrollY+a.el.getBoundingClientRect().top-a.top+(i+(a.el===studio?.68:.5))/a.count*a.distance;
   window.scrollTo({top:y,behavior});
@@ -260,9 +264,9 @@ function fit(){
 modes.forEach(b=>b.onclick=()=>{width=+b.dataset.size;fit()});
 function open(){
  if(current<0)display(0);
- const p=projects[current],frame=document.createElement('iframe');
+ const p=projects[order[current]],frame=document.createElement('iframe');
  frame.title=p.name;
- if(ar&&current===4)frame.onload=()=>{const d=frame.contentDocument;if(d&&d.documentElement.lang!=='ar')d.querySelector('#langbtn')?.click()};
+ if(ar&&order[current]===4)frame.onload=()=>{const d=frame.contentDocument;if(d&&d.documentElement.lang!=='ar')d.querySelector('#langbtn')?.click()};
  dialog.querySelector('b').textContent=p.name;
  dialog.querySelector('a').href=p.url;
  width=innerWidth<760?390:1280;
@@ -280,13 +284,13 @@ choice.innerHTML='<span></span><button type="button" aria-label="'+t('Remove ins
 form.prepend(choice);
 function reference(i){
  const name=projects[i]?.name||'';
- form.dataset.project=name;
+ form.dataset.project=name;form.dataset.reference=i;
  choice.hidden=!name;
  choice.querySelector('span').textContent=t('Inspired by ','مستوحى من ')+name;
 }
-choice.querySelector('button').onclick=()=>reference(-1);
+form.addEventListener('rw:reference',e=>reference(e.detail));choice.querySelector('button').onclick=()=>reference(-1);
 form.addEventListener('reset',()=>reference(-1));
-$('.rw-like').onclick=()=>reference(Math.max(0,current));
+$('.rw-like').onclick=()=>reference(order[Math.max(0,current)]);
 $('.rw-request').onclick=()=>reference(1);
 addEventListener('scroll',request,{passive:true});
 let winWidth=innerWidth;
@@ -296,6 +300,7 @@ addEventListener('resize',()=>{
 });
 motion.addEventListener('change',()=>{paused=motion.matches;playState();measure()});
 document.fonts.ready.then(measure);
+addEventListener('load',measure);
 addEventListener('rw:ready',measure);
 playState();measure();
 })();
