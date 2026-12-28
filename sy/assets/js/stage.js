@@ -144,7 +144,7 @@ const SHADERS = (() => {
       h.x = i => kind === 'square' ? clamp(W / 2 - s.sq[i] * w, W - w, 0) : w < W ? 0 : (W - w) * (kind === 'wide' ? s.sq[0] : .5); h.box.x = h.x(0); if (h.cam) { h.cam.style.width = w + 'px'; h.cam.style.height = t + 'px'; } h.last = '';
     }
     frame_(top); if (settled && !courts() && !shots.yard.pics[0].on_) place('yard');
-    dpr = Math.min(devicePixelRatio || 1, kind === 'tall' ? 2 : 9, Math.sqrt(4.2e6 / (W * H))) * ease; const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (gl && (fx.width !== cw || fx.height !== ch)) { fx.width = cw; fx.height = ch; } dirty = true;
+    dpr = Math.min(devicePixelRatio || 1, kind === 'tall' ? 2 : 9, Math.sqrt(4.2e6 / (W * H))); const cw = Math.round(W * dpr), ch = Math.round(H * dpr); if (gl && (fx.width !== cw || fx.height !== ch)) { fx.width = cw; fx.height = ch; } dirty = true;
     /* words that belong to a point in the picture */
     for (const e of $$('[data-at]')) { const h = shots[e.closest('section').dataset.scene], b = h.box; if (kind === 'tall' || (kind === 'square' && !h.s.two && e.classList.contains('says'))) { for (const k of ['right', 'left', 'top', 'bottom', 'width', 'maxWidth']) e.style[k] = ''; e.style.setProperty('--k', b.w / 1440); continue; }
       let [x, y] = e.dataset.at.split(',').map(Number); if (h.s.two) { const r = Math.max(clamp(W * .05, 20, 84) * .8, W - (b.x + x * b.w)), c = e.style; c.right = r + 'px'; c.left = c.top = 'auto'; c.bottom = Math.max(18, H * .05, H - (b.y + y * b.h)) + 'px'; c.width = 'max-content'; c.maxWidth = Math.max(200, W - r - (b.x + .475 * b.w)) + 'px'; c.setProperty('--k', b.w / 1440); continue; }      /* the works: the sentence lies in the dark beside the stand */
@@ -245,6 +245,7 @@ const SHADERS = (() => {
     clearTimeout(late); settled = true; sharp();
     /* the curtain is drawn a few times where nobody sees it, so that its first real picture is not its slowest */
     if (gl) for (let i = 0; i < 40; i++) jobs.push(() => { if (!cloth || lost || calm) return; gl.viewport(0, 0, 2, 2); cloth.pose(.05 + i * .022, now, W / H); if (i % 5 === 0) { pass('shade', null, {}, q => { gl.uniform1fv(q.eL, cloth.eL); gl.uniform1fv(q.eR, cloth.eR); gl.uniform1f(q.asp, W / H); }); cloth.draw(W / H, DYE); } dirty = true; });
+    if (gl) priced();
   }
   const mark = () => { if (root.classList.contains('ready')) keep.set(spot, Math.round(scrollY) + ',' + Date.now()); }; addEventListener('pagehide', mark); document.addEventListener('visibilitychange', mark); setInterval(mark, 2500);
 
@@ -333,7 +334,16 @@ const SHADERS = (() => {
   const mesh = (at, bi, n) => { at.forEach(([b, s], i) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, s, gl.FLOAT, false, 0, 0); }); gl.enable(gl.DEPTH_TEST); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bi); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0); gl.disable(gl.DEPTH_TEST); for (let i = 1; i < at.length; i++) gl.disableVertexAttribArray(i); };
 
   /* ---------- drawing ---------- */
-  let turn = 0, speed = 0, slow = 0, eased = 3;
+  let turn = 0, speed = 0, slow = 0, eased = 3, beat = 1 / 60;
+  /* the part of each canvas that is drawn on, and the stretch that makes it fill the screen: fx for the water and the silk, the room for the works and the courtyard. SILK and COURT are found out once, at the beginning, by timing this chip */
+  let SILK = .8, COURT = .8, fxQ = 1, roomX = 0, late_ = 0;
+  const on_ = q => { q = q > .96 ? 1 : Math.round(q * 40) / 40; if (q !== fxQ) { fxQ = q; dirty = true; fx.style.transformOrigin = q < 1 ? '0 100%' : ''; fx.style.transform = q < 1 ? `scale(${fx.width / Math.round(fx.width * q)},${fx.height / Math.round(fx.height * q)})` : ''; } gl.viewport(0, 0, Math.round(fx.width * q), Math.round(fx.height * q)); };
+  const inRoom_ = (q, x = roomX) => { q = q > .96 ? 1 : Math.round(q * 40) / 40; if (R.q === q && x === roomX) return; R.q = q; roomX = x; const [a, b] = R.part, c = R.canvas.style; c.transformOrigin = q < 1 ? '0 100%' : ''; c.transform = (x ? `translate3d(${-x}px,0,0)` : '') + (q < 1 ? ` scale(${1 / a},${1 / b})` : ''); };
+  const priced = () => { const fit = (ms, most) => ms > 0 ? clamp(Math.sqrt(most / ms), .5, 1) : 1;
+    jobs.push(() => { if (!cloth || lost || calm || kind !== 'tall') return; const w = fx.width >> 1, h = fx.height >> 1, f = gl.createFramebuffer(), t = gl.createRenderbuffer(), d = gl.createRenderbuffer(), px = new Uint8Array(4), run = (a, b, n) => { gl.viewport(0, 0, a, b); const t0 = performance.now(); for (let i = 0; i < n; i++) { gl.clear(gl.DEPTH_BUFFER_BIT); cloth.pose(.46 + i * .02, now, W / H); cloth.draw(W / H, DYE); } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t0) / n; };
+      gl.bindFramebuffer(gl.FRAMEBUFFER, f); for (const [b, k, at] of [[t, gl.RGBA8 || gl.RGBA4, gl.COLOR_ATTACHMENT0], [d, gl.DEPTH_COMPONENT16, gl.DEPTH_ATTACHMENT]]) { gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, k, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, b); }
+      run(w, h, 1); SILK = fit((run(w, h, 5) - run(2, 2, 5)) * 4, 4.5); gl.bindFramebuffer(gl.FRAMEBUFFER, null); for (const b of [t, d]) gl.deleteRenderbuffer(b); gl.deleteFramebuffer(f); dirty = true; });
+    if (R) jobs.push(() => { if (courts() && R.courtly) COURT = fit(R.price(), 3.5); }); };
   const STEP = Math.PI / 8;
   function pass(name, h, texs, more, box = [0, 0, 1, 1]) {
     const { o, u } = program(name); gl.useProgram(o); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); if (u.box) gl.uniform4fv(u.box, box); if (u.T) gl.uniform1f(u.T, calm ? 0 : now % 3600);
@@ -347,7 +357,7 @@ const SHADERS = (() => {
   const inside = b => b[2] > .001 && b[3] > .001;
   function moving(h, o) {                                            /* returns true while it needs to be drawn again */
     if (o < .004) return false; const id = h.id, f = u => gl.uniform1f(u.fade, id === 'wheel' && !calm ? o * ss(0, .8, now - liveAt) : o);
-    if (kind === 'square') { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, Math.round(fx.height * .26), fx.width, fx.height); }
+    if (kind === 'square') { gl.enable(gl.SCISSOR_TEST); gl.scissor(0, Math.round(fx.height * fxQ * .26), fx.width, fx.height); }
     if (id === 'wheel' && tex['wheel-mask' + WM]) {
       pass('river', h, { mk: tex['wheel-mask' + WM] }, u => { gl.uniform1f(u.m, h.m); f(u); }, part(h, -9, .752, 9, 9));
       if (day && tex['wheel-axle']) { const a = STEP / 4, t = turn / a, i = Math.floor(t), fr = t - i, x = i & 3, y = (i + 1) & 3, T_ = (s, k) => tex[`${s}${k}${WK}`];
@@ -402,19 +412,20 @@ const SHADERS = (() => {
   const waits = m => { const s = marks[m]?.s, h = s && s.shot; return !h || calm ? false : h.s.two ? !(h.t >= .9) : s.id === 'chess' ? !(h.g > .5 || h.idle > 1.2) : false; };
   {
     addEventListener('resize', () => { if (hand.v === marks.length - 1) scrollTo(0, startTop); });      /* a keyboard that opens or closes leaves the form where it was */
-    const L = { passive: true }, busy_ = () => !root.classList.contains('ready') || /menu|trying/.test(root.className);
-    addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length > 1 || busy_()) { if (hand.g?.on) release(0); hand.g = null; return; } const f = e.target.closest?.('#start'); hand.slow = false; hand.g = { x: t.clientX, y: t.clientY, on: false, form: f, s: [[performance.now(), t.clientY]] }; }, L);
-    addEventListener('touchmove', e => { const g = hand.g, t = e.touches[0]; if (!g || g.dead || e.touches.length > 1) return; let d = g.y - t.clientY;
+    const L = { passive: true }, at_ = e => { const t = e.timeStamp, n = performance.now(); return t > 0 && t <= n + 1 && n - t < 2000 ? t : n; }, /* when the finger moved, not when the page heard of it: a busy phone hears late */ busy_ = () => !root.classList.contains('ready') || /menu|trying/.test(root.className);
+    addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length > 1 || busy_()) { if (hand.g?.on) release(0); hand.g = null; return; } const f = e.target.closest?.('#start'); hand.slow = false; hand.g = { x: t.clientX, y: t.clientY, on: false, form: f, t0: at_(e), y0: t.clientY, s: [[at_(e), t.clientY]] }; }, L);
+    const moved = (e, t) => { const g = hand.g; if (!g || g.dead || e.touches.length > 1) return; let d = g.y - t.clientY;
       if (!g.on) { const dx = g.x - t.clientX; if (Math.hypot(dx, d) < (g.form ? .5 : 7)) return; if (Math.abs(dx) > Math.abs(d) * 1.4) { g.dead = true; return; }
         if (g.form) { if (g.form.scrollTop > 1 || d > 0 || writing()) { g.dead = true; return; } }
         const v = hand.v, m = Math.round(v), N = marks.length - 1; g.on = true; g.y = t.clientY; d = 0; hand.cut = null; g.v0 = v; g.rest = Math.abs(v - m) < .006; g.m = m; g.lo = Math.max(0, g.rest ? m - 1 : Math.floor(v)); g.hi = Math.min(N, g.rest ? m + 1 : Math.ceil(v)); g.wait = g.rest && waits(m); g.to = v; }
-      if (e.cancelable) e.preventDefault(); g.s.push([performance.now(), t.clientY]); if (g.s.length > 12) g.s.shift();
-      const c = g.rest ? (d > 0 ? g.m : g.m - 1) : g.lo, f = d / ((PASS[Math.max(0, c)] || [.6])[0] * H); g.to = clamp(g.v0 + f, g.lo, g.hi); if (g.wait && f > 0) { g.to = g.m + .05 * (1 - Math.exp(-f * 5)); if (marks[g.m].s) marks[g.m].s.shot.hurry = true; } }, { passive: false });
-    const release = vel => { const g = hand.g; hand.g = null; if (!g || !g.on) return; const to = g.to, m = g.m, free = g.rest ? (to > m ? m : m - 1) === FREE : g.lo === FREE;
-      if (free) { let q = clamp(to + vel * 150 / (PASS[FREE][0] * H), FREE, FREE + 1); if (q > FREE + (to > g.v0 ? .84 : .96)) q = FREE + 1; else if (q < FREE + (to < g.v0 ? .16 : .05)) q = FREE; hand.goal = q; return; }      /* the silk stays where it is left */
+      if (e.cancelable) e.preventDefault(); g.s.push([at_(e), t.clientY]); if (g.s.length > 12) g.s.shift();
+      const c = g.rest ? (d > 0 ? g.m : g.m - 1) : g.lo, f = d / ((PASS[Math.max(0, c)] || [.6])[0] * H); g.to = clamp(g.v0 + f, g.lo, g.hi); if (g.wait && f > 0) { g.to = g.m + .05 * (1 - Math.exp(-f * 5)); if (marks[g.m].s) marks[g.m].s.shot.hurry = true; } }; addEventListener('touchmove', e => moved(e, e.touches[0]), { passive: false });
+    const release = (vel, whole = 0) => { const g = hand.g; hand.g = null; if (!g || !g.on) return; const to = g.to, m = g.m, free = g.rest ? (to > m ? m : m - 1) === FREE : g.lo === FREE;
+      if (free) { const go = Math.abs(vel) > .28 ? vel : Math.abs(whole) > .35 ? whole : 0; if (go && (go > 0 ? to > g.v0 : to < g.v0)) { hand.goal = go > 0 ? FREE + 1 : FREE; return; } } if (free) { let q = clamp(to + vel * 150 / (PASS[FREE][0] * H), FREE, FREE + 1); if (q > FREE + (to > g.v0 ? .84 : .96)) q = FREE + 1; else if (q < FREE + (to < g.v0 ? .16 : .05)) q = FREE; hand.goal = q; return; }      /* the silk stays where it is left */
       if (g.wait && to > m) hand.goal = m; else if (Math.abs(vel) > .22) hand.goal = g.rest ? (vel > 0 ? (to >= m - .002 ? g.hi : m) : (to <= m + .002 ? g.lo : m)) : vel > 0 ? g.hi : g.lo;
       else hand.goal = g.rest ? (to - m > .055 ? g.hi : to - m < -.055 ? g.lo : m) : to - g.lo > .5 ? g.hi : g.lo; };
-    addEventListener('touchend', e => { const g = hand.g; if (!g || e.touches.length) return; const n = performance.now(), y = e.changedTouches[0].clientY, a = g.s.find(q => n - q[0] < 110); release(a && n - g.s[g.s.length - 1][0] < 90 ? (a[1] - y) / Math.max(16, n - a[0]) : 0); }, L);
+    addEventListener('touchend', e => { const g = hand.g; if (!g || e.touches.length) return; const n = at_(e), t = e.changedTouches[0], y = t.clientY; if (Math.abs(g.s[g.s.length - 1][1] - y) > 2) moved(e, t);      /* a busy phone may tell only where the finger came down and where it left */
+      const S = g.s, gap = n - S[S.length - 1][0], i = Math.min(S.findIndex(q => n - q[0] < 110), S.length - 2), a = S[i]; release(gap < 90 && a ? (a[1] - y) / Math.max(16, n - a[0]) : 0, gap < 150 ? (g.y0 - y) / Math.max(16, n - g.t0) : 0); }, L);
     addEventListener('touchcancel', () => release(0), L);
     /* a mouse or a trackpad: one turn, however strong, asks for one moment; a hand that keeps turning gets the next one a moment after the picture has arrived. The curtain is the exception: there the turn draws the cloth itself, and it stays where it is left */
     let spun = -1e4, peak = 0, way = 0, idle = 0, sum = 0, used = false; const free_ = d => hand.v > FREE && hand.v < FREE + 1 || hand.goal > FREE && hand.goal < FREE + 1 || d > 0 && hand.goal === FREE && Math.abs(hand.v - FREE) < .02 || d < 0 && hand.goal === FREE + 1 && Math.abs(hand.v - FREE - 1) < .02;
@@ -446,7 +457,7 @@ const SHADERS = (() => {
   function frame_(top) {
     const tall = kind === 'tall', r = EYES[tall ? 'tall' : 'wide'].r, w = Math.max(W, H * r), t = w / r, x = tall ? (W - w) / 2 : -clamp(.10 * w, 0, w - W), y = -Math.min(Math.max(0, t - H), Math.max(0, tall ? .135 * t - top : mix(.16 * t - top, .238 * t - top - .025 * H, clamp((t / H - 1.15) / .2)))), edge = clamp(W * .05, 20, 84) * .8;
     for (const id of WORKS) { const h = shots[id]; h.box = { w, h: t, x, y }; h.x = () => x; const c = h.cam.style; c.width = w + 'px'; c.height = t + 'px'; c.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`; c.setProperty('--wy', Math.max(0, top - .135 * t - y).toFixed(1) + 'px'); c.setProperty('--wx', (tall ? 0 : Math.min(0, W - edge - x - .945 * w)).toFixed(1) + 'px'); }
-    if (R) { const q = Math.min(devicePixelRatio || 1, 3, Math.sqrt(4.4e6 / (W * H))) * Math.max(.75, ease), cw = Math.round(W * q), ch = Math.round(H * q); if (R.canvas.width !== cw || R.canvas.height !== ch) { R.canvas.width = cw; R.canvas.height = ch; } drawn = ''; }
+    if (R) { const q = Math.min(devicePixelRatio || 1, 3, Math.sqrt(4.4e6 / (W * H))), cw = Math.round(W * q), ch = Math.round(H * q); if (R.canvas.width !== cw || R.canvas.height !== ch) { R.canvas.width = cw; R.canvas.height = ch; } drawn = ''; }
   }
   /* getting it: the room and the tower first, then the other pieces, then their views from along the walks */
   /* 'flat' and 'room' wait for the same thing on purpose: on a weak line both loaders are then busy with the room, and nothing less urgent takes its share of the line */
@@ -458,23 +469,23 @@ const SHADERS = (() => {
   let scene = null, drawn = '';
   const set = (m, o) => { scene = { m, o: 1, day: [0, 0], lamp: [0, 0], off: 0, night: 0, windows: 1.1, soft: 0, slide: 1, ...o }; };
   /* the courtyard in the room's canvas. o how much of it is there, x how far the silk still covers it from the left */
-  let court_ = '';
+  let court_ = '', stood = 0;
   function courtyard(h, o, x) {
     const on = !!h && o > 0 && courts() && R.courtly, f = R && R.frame; if (h && h.gone !== on) { h.gone = on; h.cam.style.display = on ? 'none' : ''; h.o = -1; }
-    if (!on) { if (court_) { court_ = ''; drawn = ''; f.style.zIndex = ''; f.style.transform = R.canvas.style.transform = ''; f.x_ = 0; vis(R.canvas, 0); } return false; }
-    if (!court_) { f.style.zIndex = secs[h.n].i * 10 + 4; h.came = now; } vis(R.canvas, o); if ((f.x_ || 0) !== x) { f.x_ = x; f.style.transform = x ? `translate3d(${x}px,0,0)` : ''; R.canvas.style.transform = x ? `translate3d(${-x}px,0,0)` : ''; }
-    const [X, Y, w, t] = h.c, q = h.p.w, r = h.s.p.r / (1170 / 2532), map = [-X / w, -Y / t, W / w, H / t], lit = h.burn || [0, 0, 0, 0], key = map.map(v => v.toFixed(5)).join() + lit.map(v => v.toFixed(3)).join() + R.canvas.width; if (key === court_) return true; court_ = key; R.yard({ map, lit }); return true;
+    if (!on) { if (court_) { court_ = ''; drawn = ''; f.style.zIndex = ''; f.style.transform = ''; inRoom_(1, 0); f.x_ = 0; vis(R.canvas, 0); } return false; }
+    if (!court_) { f.style.zIndex = secs[h.n].i * 10 + 4; h.came = now; } vis(R.canvas, o); if ((f.x_ || 0) !== x) { f.x_ = x; f.style.transform = x ? `translate3d(${x}px,0,0)` : ''; inRoom_(R.q, x); }
+    const [X, Y, w, t] = h.c, q = h.p.w, r = h.s.p.r / (1170 / 2532), map = [-X / w, -Y / t, W / w, H / t], lit = h.burn || [0, 0, 0, 0], key = map.map(v => v.toFixed(5)).join() + lit.map(v => v.toFixed(3)).join() + R.canvas.width; const first = !court_; if (key === court_) { if (R.q < 1 && ++stood > 2) { inRoom_(1); R.yard({ map, lit }); } return true; } stood = 0; court_ = key; inRoom_(first && x === 0 && o < .01 ? 1 : Math.min(ease, COURT)); R.yard({ map, lit }); return true;
   }
   function develop(on) {
     if (!R) return; const o = on && scene && !R.lost ? scene.o : 0, was = R.canvas.o_; vis(R.canvas, o); if (!o) { drawn = ''; return; }
-    const b = shots.flat.box, lean = calm || finger ? null : [M.x * .055, -M.y * .022], z = v => Math.round(v * 5000), key = [scene.m, ...scene.day, ...scene.lamp, scene.off, scene.night, scene.windows, scene.soft, scene.slide, ...(lean || [])].map(z).join(); if (key === drawn && !R.dirty && was) return; drawn = key;
+    const b = shots.flat.box, lean = calm || finger ? null : [M.x * .055, -M.y * .022], z = v => Math.round(v * 5000), key = [scene.m, ...scene.day, ...scene.lamp, scene.off, scene.night, scene.windows, scene.soft, scene.slide, ...(lean || [])].map(z).join(); if (key === drawn && !R.dirty && was) { if (R.q === 1 || ++stood < 3) return; inRoom_(1, 0); } else { inRoom_(key === drawn ? R.q : ease, 0); stood = 0; } drawn = key;
     const t0 = performance.now(); R.draw({ ...scene, W, H, box: [b.x, b.y, b.w, b.h], eye: EYES[kind === 'tall' ? 'tall' : 'wide'], lean, wide: kind === 'tall' ? 1 : 1.16 }); R.cost = performance.now() - t0;
   }
   /* the hand has to feel an answer at once, so half of the camera's soft start is taken out again */
   const pace = (() => { const e = t => .5 * (.5 - .5 * Math.cos(Math.PI * t)) + .5 * t * t * t * (t * (6 * t - 15) + 10), T = [0]; for (let i = 1; i <= 200; i++) { let a = 0, b = 1; for (let k = 0; k < 22; k++) { const m = (a + b) / 2; e(m) < i / 200 ? a = m : b = m; } T.push(b); } return t => { const x = clamp(t) * 200, i = Math.min(199, Math.floor(x)); return mix(t, mix(T[i], T[i + 1], x - i), .5); }; })();
   /* the services: one is open at a time on an upright screen. The list is laid out once, and then only slides into its new place */
-  const services = n => { if (yard.n_ === n) return; const li = yard.li, all = [...$$('.svc h2,.svc .aim', yard.pane), ...li], slides = yard.n_ !== undefined && kind === 'tall' && !calm && yard.shot.on, y0 = slides ? all.map(e => e.getBoundingClientRect().top) : null; yard.n_ = n; li.forEach((x, i) => x.classList.toggle('on', i === n)); if (!slides) return;
-    all.map(e => { for (const a of e.getAnimations()) if (a.id === 'slide') a.cancel(); return e.getBoundingClientRect().top; }).forEach((y, i) => { const d = y0[i] - y; if (Math.abs(d) > .5) all[i].animate([{ transform: `translate3d(0,${d.toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 680, easing: 'cubic-bezier(.4,.05,.15,1)', id: 'slide' }); }); };
+  const services = n => { if (yard.n_ === n) return; const li = yard.li, all = [...$$('.svc h2,.svc .aim', yard.pane), ...li], slides = yard.n_ !== undefined && kind === 'tall' && !calm && yard.shot.on, y0 = slides ? all.map(e => e.getBoundingClientRect().top) : null; yard.n_ = n; for (const e of all) if (e.go_) { e.go_.cancel(); e.go_ = null; } li.forEach((x, i) => x.classList.toggle('on', i === n)); if (!slides) return;
+    all.map(e => { return e.getBoundingClientRect().top; }).forEach((y, i) => { const d = y0[i] - y; if (Math.abs(d) > .5) all[i].go_ = all[i].animate([{ transform: `translate3d(0,${d.toFixed(1)}px,0)` }, { transform: 'none' }], { duration: 680, easing: 'cubic-bezier(.4,.05,.15,1)', id: 'slide' }); }); };
 
   /* the words: [what, the way it comes on, from-to of that way, the way it leaves on, from-to]. They come on under a light that passes over them in the direction they are read, and leave by going dark */
   let WORDS = null;
@@ -529,18 +540,22 @@ const SHADERS = (() => {
     if (real) { const on = 1 - io(.05, .95, t), o = 1 - ss(.54, .64, u); set(2 + .365 * t ** 1.7, { o, lamp: [2, on], off: .9 * io(0, 1, t), night: .2 + .8 * on }); return o; }
     const o = 1 - ss(0, .46, u); scene = null; dim(A_.pics[1], 1); dim(A_.pics[0], 0); return o;
   }
-  let owner = null; const form_ = $('#start');
+  let owner = null, still_ = false; const form_ = $('#start');
   function show(dt, real) {
     if (!marks.length) return; sy = advance(real);
-    if (settled && !jobs.length && !(R && R.waiting)) { if (hand.v !== hand.goal || hand.g?.on || busy) slow = slow * .96 + (real > .024 ? .04 : 0); if (slow > .5 && ease > .62 && now - eased > 2 && hand.rest > .2) { ease = Math.max(.62, ease * .82); slow = 0; eased = now; size(); } }
+    /* a chip that cannot keep up gets a smaller part of the canvas to draw on, stretched over the screen (see on_). The canvas itself is never given another size on the way: that stopped the picture just as a place had arrived.
+       beat: how often this screen asks for a picture. In a phone's battery saver that is 30 times a second, and then 33 ms is not slow */
+    beat += clamp(real - beat, -.002, .0004);
+    if (settled && !jobs.length && !(R && R.waiting)) { if (hand.v !== hand.goal || hand.g?.on || busy) slow = slow * .96 + (real > beat * 1.45 ? .04 : 0); if (slow > .5 && ease > .62 && now - eased > 2) { ease = Math.max(.62, ease * .82); slow = 0; eased = now; dirty = true; } }
     const v = hand.v, N = marks.length - 1, c = Math.min(N - 1, Math.floor(v + 1e-4)); let u = v - c; if (u < .0008) u = 0; const A_ = marks[c].s, B_ = u ? marks[c + 1].s : null, a = A_, b = B_ && B_ !== A_ ? B_ : null, L_ = locate(sy), r = (p, q) => clamp((u - p) / (q - p)), cd = Math.min(.12, real);
     where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === FREE && cloth && !lost && !calm && k > 0 && k < 1, past = c === N - 1 && u >= 1 || v >= N;
     stage = curtain ? (k >= .5 ? b.i : a.i) : b && u > .5 ? b.i : a.i;
     if (R && hand.v === hand.goal) { const i = clamp(a.i - 1, 0, 2), by = v < 6.5, at = i + (by ? 0 : 3); if (R.at_ !== at) { R.at_ = at; R.near(i, Math.min(2, i + 1), by); } }
-    for (const s of secs) { const h = s.shot, on = s === a || s === b, near = Math.abs(s.i - a.i) <= 1, kept = on || Math.abs(s.i - a.i) <= 2; if (h.s.two && !h.own) own(h); if (h.kept !== kept) { h.kept = kept; h.el.style.display = kept ? '' : 'none'; } if (h.on !== on) { h.on = on; dirty = true; if (!on) { h.hurry = false; if (h.s.two || s.id === 'yard') for (const x of s.beats) state(x.el, 'pre'); if (s.i > a.i) { h.t = h.read = h.top = 0; h.eve = 0; h.view = null; h.r = h.g = 0; h.lit = [0, 0, 0, 0]; } if (h.sh && h.sh.classList.contains('shade')) dim(h.sh, 0); } }
+    let free_ = !root.classList.contains('ready') || calm ? 99 : hand.rest > .22 ? 1 : 0; const may = (need, up) => need || !up || free_-- > 0;      /* what lies ahead is unpacked one thing at a time, and only while nothing moves */
+    for (const s of secs) { const h = s.shot, on = s === a || s === b, near = Math.abs(s.i - a.i) <= 1, kept = on || Math.abs(s.i - a.i) <= 2; if (h.s.two && !h.own) own(h); if (h.kept !== kept && may(on, kept)) { h.kept = kept; h.el.style.display = kept ? '' : 'none'; } if (h.on !== on) { h.on = on; dirty = true; if (!on) { h.hurry = false; if (h.s.two || s.id === 'yard') for (const x of s.beats) state(x.el, 'pre'); if (s.i > a.i) { h.t = h.read = h.top = 0; h.eve = 0; h.view = null; h.r = h.g = 0; h.lit = [0, 0, 0, 0]; } if (h.sh && h.sh.classList.contains('shade')) dim(h.sh, 0); } }
       /* the places next door are kept ready: there already, but too faint to see, so nothing has to be unpacked when the hand moves */
-      { const w = on ? 2 : near && settled && !h.s.two ? 1 : 0; if (h.warm !== w) { h.warm = w; h.el.style.visibility = w ? 'visible' : 'hidden'; if (w === 1) { h.el.style.opacity = h.o = .004; for (const x of [...h.pics, ...h.lamps]) if (!(x.o_ > .004) && x !== h.pics[0] && !x.classList.contains('still')) dim(x, .004); } else if (!w) h.o = -1; } }
-      const show_ = Math.abs(s.i - a.i) <= 1; if (s.near !== show_) { s.near = show_; s.pane.style.display = show_ ? '' : 'none'; } }
+      { const w = on ? 2 : near && settled && !h.s.two ? 1 : 0; if (h.warm !== w && may(w !== 1 || h.warm === 2, true)) { h.warm = w; h.el.style.visibility = w ? 'visible' : 'hidden'; if (w === 1) { h.el.style.opacity = h.o = .004; for (const x of [...h.pics, ...h.lamps]) if (!(x.o_ > .004) && x !== h.pics[0] && !x.classList.contains('still')) dim(x, .004); } else if (!w) h.o = -1; } }
+      const show_ = Math.abs(s.i - a.i) <= 1; if (s.near !== show_ && may(on, show_)) { s.near = show_; s.pane.style.display = show_ ? '' : 'none'; } }
     const A = a.shot, B = b && b.shot, op = [1, 1];
     if (v < N - .5 && form_.scrollTop) form_.scrollTop = 0;
     /* the ways: what goes dark and what comes up */
@@ -573,10 +588,14 @@ const SHADERS = (() => {
     if (!gl) return; if (calm) turn = 0; else { speed += ((day && now - liveAt > 1.5 ? .175 : 0) - speed) * (1 - Math.exp(-dt * .9)); turn = (turn + dt * speed) % (Math.PI * 200); }
     /* the moving layer belongs to one place at a time */
     const live = s => s && LIVE.includes(s.id), w = lost || past ? null : curtain ? b : live(a) && op[0] > 0 ? a : live(b) && op[1] > 0 ? b : null;
-    if (wakes) { if (owner !== 'silk') { owner = 'silk'; fx.style.visibility = 'visible'; fx.style.opacity = .004; fx.style.zIndex = 65; gl.viewport(0, 0, fx.width, fx.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); cloth.pose(.03, now, W / H); cloth.draw(W / H, DYE); cloth.pose(0, now, W / H); } return; }
-    if (w !== owner) { if (owner === 'silk') fx.style.opacity = ''; owner = w; dirty = true; fx.style.visibility = w ? 'visible' : 'hidden'; fx.style.zIndex = w ? (curtain ? 65 : w.i * 10 + 5) : 0; } if (!w) return; if (!dirty && !busy && !curtain) return; dirty = false;
-    
-    gl.viewport(0, 0, fx.width, fx.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); busy = false;
+    if (wakes) { if (owner !== 'silk') { owner = 'silk'; fx.style.visibility = 'visible'; fx.style.opacity = .004; fx.style.zIndex = 65; on_(Math.min(ease, SILK)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); cloth.pose(.03, now, W / H); cloth.draw(W / H, DYE); cloth.pose(0, now, W / H); } return; }
+    if (w !== owner) { fx.style.opacity = ''; still_ = false; owner = w; dirty = true; fx.style.visibility = w ? 'visible' : 'hidden'; fx.style.zIndex = w ? (curtain ? 65 : w.i * 10 + 5) : 0; } if (!w) return;
+    /* the fountain's water stands still while the courtyard goes dark: nobody sees it move there, and the way to the next place stays free */
+    { const s_ = w === a && w.id === 'yard' && !!b && w.shot.for_ > 1.6 && !calm; if (s_) { fx.style.opacity = op[0]; still_ = true; return; } if (still_) { still_ = false; fx.style.opacity = ''; dirty = true; } }
+    /* two late pictures in a row while the silk falls: it goes on a little softer, at once */
+    if (curtain) { late_ = real > beat * 1.6 ? late_ + 1 : 0; if (late_ > 1 && SILK > .45) { SILK = Math.max(.45, SILK * .86); late_ = 0; } }
+    if (!dirty && !busy && !curtain) return; dirty = false; on_(curtain ? Math.min(ease, SILK) : ease);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); busy = false;
     if (curtain) { pass('shade', null, {}, q => { gl.uniform1fv(q.eL, cloth.eL); gl.uniform1fv(q.eR, cloth.eR); gl.uniform1f(q.asp, W / H); }); cloth.draw(W / H, DYE); } else busy = moving(w.shot, w.shot.o);
   }
   const day_ = () => day;
@@ -627,5 +646,5 @@ const SHADERS = (() => {
       wheelLive(); wheelDusk(); water('fay'); water('yard'); load('king'); dark(); if (clothData) hang(); });
   }
   window.__stage = { secs, shots, tex, locate, get L() { return locate(sy); }, get sy() { return sy; }, get marks() { return marks; }, get stage() { return stage; }, room: R, get kind() { return kind; }, get live() { return day; }, get cloth() { return cloth; }, get jobs() { return jobs.length; }, pump() { if (jobs.length) jobs.shift()(); }, get loaded() { return !!(shots.chess.pics[0].on_) && (!gl || tex.king !== undefined && !Object.values(tex).includes(null)); }, gl, set turn(v) { turn = v; dirty = true; }, get turn() { return turn; }, set speed(v) { speed = v; }, jump(y) { hand.set(vOf(y)); scrollTo(0, y); sy = y; dirty = true; }, hand, get v() { return hand.v; }, now(v) { now = v; dirty = true; },
-    paint(id, k) { gl.viewport(0, 0, fx.width, fx.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); now += .016; turn += .003; if (id === 'curtain') { cloth.pose(k, now, fx.width / fx.height); pass('shade', null, {}, u => { gl.uniform1fv(u.eL, cloth.eL); gl.uniform1fv(u.eR, cloth.eR); gl.uniform1f(u.asp, W / H); }); cloth.draw(W / H, DYE); } else { camera(shots[id], k); moving(shots[id], 1); } dirty = true; } };
+    get part() { return { SILK, COURT, fx: fxQ, room: R && R.q, ease, beat }; }, paint(id, k) { on_(fxQ); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); now += .016; turn += .003; if (id === 'curtain') { cloth.pose(k, now, fx.width / fx.height); pass('shade', null, {}, u => { gl.uniform1fv(u.eL, cloth.eL); gl.uniform1fv(u.eR, cloth.eR); gl.uniform1f(u.asp, W / H); }); cloth.draw(W / H, DYE); } else { camera(shots[id], k); moving(shots[id], 1); } dirty = true; } };
 })();
