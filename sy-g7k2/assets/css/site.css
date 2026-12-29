@@ -345,7 +345,8 @@ html .t4 .ln>span{white-space:inherit}
 .visit .like{padding:0 18px;border-radius:3px;background:var(--cream);color:var(--ink);font-weight:700;min-height:44px;white-space:nowrap;transition:background .3s}.visit .like:hover{background:var(--brass)}
 .visit .like i{font-style:normal}.visit .like i+i{display:none}.visit .shut{min-width:44px;white-space:nowrap;padding:0 4px}.visit :is(.like,.shut){flex:none}
 .visit .pane{position:relative;flex:1;overflow:hidden;background:#0a0605}
-.visit .pane p{display:block;inset:auto}.visit .desk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0}.visit .desk:not([src]){display:none}
+.visit .pane p{display:block;inset:auto}.visit .desk{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform-origin:50% 0}.visit .desk:not([src]){display:none}.visit .desk{transition:opacity .3s}.visit .desk.late{opacity:0}
+.visit .veil{position:absolute;inset:-7%;background:#0a0605 50% 14%/cover;filter:blur(26px) brightness(.82)}:root[data-kind=tall] .visit .veil{display:none}
 .visit iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .22s;background:#0a0605;z-index:2}.visit.stood iframe{opacity:1;transition:opacity .28s ease}
 .visit .reel{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;will-change:transform}.visit .reel>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .visit .wait{position:absolute;left:0;right:0;top:0;height:2px;z-index:3;opacity:0;overflow:hidden;transition:opacity .4s}.visit .wait::after{content:"";position:absolute;inset:0;width:34%;background:linear-gradient(90deg,transparent,var(--brass),transparent);animation:wait 1.5s ease-in-out infinite}.visit.slow:not(.stood) .wait{opacity:1}
