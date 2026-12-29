@@ -116,3 +116,7 @@ footer{padding:clamp(60px,9vw,140px) var(--gut) 44px;background:var(--deep);text
 .still .film,.still .room,.still .door{height:auto}.still .calm{display:block}.still #bcv,.still #cv{display:none}.still .stick{position:relative}.still #c5,.still #c6,.still .lead{visibility:visible}.still .info-s,.still .segs,.still .lf{display:none}.still .arch{clip-path:none}
 @media (scripting:none){.calm{display:block}#bcv,#cv{display:none}.film,.room,.door{height:auto}.stick{position:relative}.info-s,.segs,.lf{display:none}#c5{visibility:visible;clip-path:inset(0 50% 0 0)}.arch{clip-path:none}}
 @media (max-width:380px){.brand span{font-size:13px}.top .btn.sm{padding:0 1em}}
+/* copy for ringwork.co: on phones of middle height the headline keeps clear of the text under it */
+@media (max-width:599px) and (orientation:portrait){.view .hw{bottom:max(16px,calc(var(--vh) - 100svh + 299px))}}
+@media (max-width:599px) and (orientation:portrait) and (max-height:720px){.view .hw{bottom:max(16px,calc(var(--bar) + var(--head) - 53svh + 259px))}}
+@media (max-width:599px) and (orientation:portrait) and (max-height:600px){.view .hw{bottom:16px}}
