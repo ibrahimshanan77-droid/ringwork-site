@@ -202,8 +202,8 @@ const SHADERS = (() => {
       for (const s of [secs[stage], secs[stage + 1]]) { const h = s && s.shot; if (!h || !h.pics) continue;
         for (const e of [...(h.s.two ? [] : h.pics), ...h.lamps]) { if (e.full_ || !e.on_) continue; await full(e); if (Math.abs(scrollY - y) > 6) break; }
         if (Math.abs(scrollY - y) > 6) break; } } }
-  const open = async () => { if (open.did) return; open.did = true; step(1); if (rise && !root.classList.contains('again')) { await rise.full; if (day && !calm) { turn = ((rise.th || 0) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2); speed = .175; liveAt = Math.min(liveAt, now - 2); rise.turn = () => turn; } else rise.rest = true; }      /* the wheel of the loading screen and the wheel of the picture are one wheel */
-    root.classList.add('ready'); keep.set('rw-open', 1); if (rise) rise.out = 1; setTimeout(() => gate?.remove(), rise ? 12000 : 2600); };
+  const open = async () => { if (open.did) return; open.did = true; step(1); if (rise && !root.classList.contains('again')) { await rise.full; root.classList.add('opening'); rise.out = 1; dirty = true; await Promise.race([rise.through, sleep(9000)]); }      /* the door opens on the first place; its words wait until the visitor is through */
+    root.classList.add('ready'); keep.set('rw-open', 1); setTimeout(() => gate?.remove(), rise ? 12000 : 2600); };
   const big = () => shots.wheel.box.w * shots.wheel.p.w[2] ** -1 * .56 * dpr > 1250 ? 'x' : '', tail = () => kind === 'tall' ? '-p' : '-l';
   let day = false, dusk = false, WK = '', WM = '-l', liveAt = 0, booted = false, settled = false;
   const still = $('.still', shots.wheel.el);
@@ -569,7 +569,7 @@ const SHADERS = (() => {
     beat += clamp(real - beat, -.002, .0004);
     if (settled && !jobs.length && !(R && R.waiting)) { if (hand.v !== hand.goal || hand.g?.on || busy) slow = slow * .96 + (real > beat * 1.45 ? .04 : 0); if (slow > .5 && ease > .62 && now - eased > 2) { ease = Math.max(.62, ease * .82); slow = 0; eased = now; dirty = true; } }
     const v = hand.v, N = marks.length - 1, C = Math.min(N - 1, Math.floor(v + 1e-4)), c = C <= 5 ? C : C < 5 + EX ? 5 : C - EX; let u = v - C; if (u < .0008) u = 0; const A_ = marks[C].s, B_ = u ? marks[C + 1].s : null, a = A_, b = B_ && B_ !== A_ ? B_ : null, L_ = locate(sy), r = (p, q) => clamp((u - p) / (q - p)), cd = Math.min(.12, real);
-    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === 7 && cloth && !lost && !calm && k > 0 && k < 1, past = C === N - 1 && u >= 1 || v >= N;
+    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = root.classList.contains('opening') && !root.classList.contains('ready') ? false : !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === 7 && cloth && !lost && !calm && k > 0 && k < 1, past = C === N - 1 && u >= 1 || v >= N;
     stage = curtain ? (k >= .5 ? b.i : a.i) : b && u > .5 ? b.i : a.i;
     if (R && hand.v === hand.goal) { const i = clamp(a.i - 1, 0, 2), by = v < 6.5 + EX, at = i + (by ? 0 : 3); if (R.at_ !== at) { R.at_ = at; R.near(i, Math.min(2, i + 1), by); } }
     let free_ = !root.classList.contains('ready') || calm ? 99 : hand.rest > .22 ? 1 : 0; const may = (need, up) => need || !up || free_-- > 0;      /* what lies ahead is unpacked one thing at a time, and only while nothing moves */
@@ -615,7 +615,7 @@ const SHADERS = (() => {
     { const s_ = w === a && w.id === 'yard' && !!b && w.shot.for_ > 1.6 && !calm; if (s_) { fx.style.opacity = op[0]; if (!still_) { hold_ = now; more_ = COPIES; } still_ = true; if (more_-- <= 0) return; const t = now; now = hold_; on_(ease); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); moving(w.shot, 1); soft.end(); now = t; return; } if (still_) { still_ = false; fx.style.opacity = back_ ? 0 : ''; dirty = true; } }
     /* two late pictures in a row while the silk falls: it goes on a little softer, at once */
     if (curtain) { late_ = real > beat * 1.6 ? late_ + 1 : 0; if (late_ > 1 && SILK > .45) { SILK = Math.max(.45, SILK * .86); late_ = 0; } }
-    if (dirty || busy || curtain) more_ = COPIES; else if (more_-- <= 0) return; if (rise && !root.classList.contains('ready')) { if (now < veil_) return; veil_ = now + .5; }      /* nobody sees the wheel behind the loading screen: the chip is left to the name */
+    if (dirty || busy || curtain) more_ = COPIES; else if (more_-- <= 0) return; if (rise && !root.classList.contains('ready') && !root.classList.contains('opening')) { if (now < veil_) return; veil_ = now + .5; }      /* nobody sees the wheel behind the loading screen: the chip is left to the door */
     dirty = false; on_(curtain ? Math.min(ease, SILK) : ease);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); busy = false;
     if (curtain) { pass('shade', null, {}, q => { gl.uniform1fv(q.eL, cloth.eL); gl.uniform1fv(q.eR, cloth.eR); gl.uniform1f(q.asp, W / H); }); cloth.draw(W / H, DYE); } else busy = moving(w.shot, w.shot.o); soft.end();
