@@ -239,7 +239,7 @@ const SHADERS = (() => {
   async function boot() {
     try { history.scrollRestoration = 'manual'; } catch { }
     WK = big(); WM = tail(); booted = true; const again_ = root.classList.contains('again'), late = setTimeout(open, 40000), t0 = performance.now(), left = Object.keys(NEED), here = () => locate(scrollY).i, far = k => { const d = NEED[k][0] - here(); return d >= -.01 ? d : .5 - d * 1.5; };
-    const next = () => { left.sort((a, b) => far(a) - far(b)); const k = left.shift(); return Promise.resolve(NEED[k][2]()).catch(() => { }).then(() => step(NEED[k][1])); }, work = async () => { while (left.length) { await next(); if (root.classList.contains('ready')) await sleep(kind === 'tall' ? 120 : 40); } }, crew = n => Promise.all(Array.from({ length: n }, work));
+    const next = () => { left.sort((a, b) => far(a) - far(b)); const k = left.shift(); return Promise.resolve(NEED[k][2]()).catch(() => { }).then(() => step(NEED[k][1])); }, work = async () => { while (left.length) { await next(); if (hall) while (hall.hold) await sleep(250);      /* a website is being opened: it gets the whole line */ if (root.classList.contains('ready')) await sleep(kind === 'tall' ? 120 : 40); } }, crew = n => Promise.all(Array.from({ length: n }, work));
     document.fonts.ready.then(() => step(.01));
     const nav = performance.getEntriesByType('navigation')[0]?.type, to_ = location.hash === '#start' ? marks.length - 1 : marks.findIndex(m => m.s && m.s.id === location.hash.slice(1)), at_ = i => { hand.set(i); scrollTo(0, sy = yOf(i)); hand.put = scrollY; };
     if (to_ > 0 && nav !== 'reload') at_(to_);
