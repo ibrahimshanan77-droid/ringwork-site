@@ -98,7 +98,7 @@ const SHADERS = (() => {
     chess: { l: L(.62), p: P(0, 0, 1, 3.8475, .3), sq: [.26, .26], walk: .012, at: [.3, .5], whole: .6 }
   };
   const EYE = { l: { C: [-0.40000, -9.40000, 1.90000], F: [0.08301, 0.99608, -0.03058], X: [0.38995, -0.03250, 0.00000], Y: [0.00056, 0.00671, 0.22001] }, p: { C: [-1.55000, -9.60000, 1.75000], F: [0.01114, 0.99362, -0.11221], X: [0.18279, -0.00205, 0.00000], Y: [0.00050, 0.04439, 0.39311] } };      /* the camera that took the last picture, wide and upright: where it stood, where it looked, and half its width and height */
-  const DYE = ['#3F0A1B', '#93312B', '#7A2030', '#C9744E', '#DDAE62'].map(h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)));
+  const DYE = ['#3E0816', '#8C2733', '#6E1423', '#A9414A', '#CDA266'].map(h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2)));
 
   /* ---------- the moving layer ---------- */
   const O = { antialias: true, alpha: true, premultipliedAlpha: true, depth: true, powerPreference: 'high-performance' };
@@ -163,9 +163,8 @@ const SHADERS = (() => {
   const catches = x => x <= 0 ? 0 : x < .10 ? x * 5.5 : x < .20 ? mix(.55, .10, (x - .1) * 10) : x < .32 ? mix(.10, .78, (x - .2) / .12) : mix(.78, 1, ss(.32, 1, x));
 
   /* ---------- loading: each place just before it is needed ---------- */
-  const jobs = [], gate = $('#load'), pc = $('#pc'), rim = $('#load .fill'); let done = 0, seen = 0; const step = n => { done = clamp(done + n); };
+  const jobs = [], gate = $('#load'), rise = window.__gate; let done = 0; const step = n => { done = clamp(done + n); if (rise) rise.p = done; };      /* the name rises as far as the site has arrived */
   const digits = n => root.lang === 'ar' ? String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]) : String(n), sleep = ms => new Promise(r => setTimeout(r, ms));
-  const filling = dt => { if (!gate || gate.done_) return; seen = done >= 1 && seen > .985 ? 1 : seen + (done - seen) * (1 - Math.exp(-dt * 5)); const v = seen.toFixed(3); if (gate.v_ !== v) { gate.style.setProperty('--p', gate.v_ = v); rim.style.strokeDashoffset = (100 - seen * 100).toFixed(1); const n = digits(Math.round(seen * 100)); if (pc && pc.textContent !== n) pc.textContent = n; } if (seen >= 1) gate.done_ = true; };
   const bits = async (url, pre, on) => { if (window.createImageBitmap && window.fetch) try { const q = await fetch(url); if (q.ok) { let b; const n = +q.headers.get('content-length'); if (on && n && q.body) { const r = q.body.getReader(), parts = []; for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); on(value.length / n); } b = new Blob(parts, { type: 'image/webp' }); } else b = await q.blob(); return await createImageBitmap(b, { premultiplyAlpha: pre ? 'premultiply' : 'none', colorSpaceConversion: 'none' }); } } catch { } const i = new Image(); i.src = url; await i.decode(); return i; };
   const tick = w => { let f = 0; return d => { const g = Math.min(1, f + d); step((g - f) * w); f = g; }; };
   const put = (im, alpha) => new Promise(ok => jobs.push(() => { const t = gl.createTexture(), f = alpha ? gl.RGBA : gl.RGB; gl.bindTexture(gl.TEXTURE_2D, t); par(gl.CLAMP_TO_EDGE, gl.LINEAR); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !!alpha && !(window.ImageBitmap && im instanceof ImageBitmap)); gl.texImage2D(gl.TEXTURE_2D, 0, f, f, gl.UNSIGNED_BYTE, im); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); im.close && im.close(); ok(t); }));
@@ -192,7 +191,8 @@ const SHADERS = (() => {
       for (const s of [secs[stage], secs[stage + 1]]) { const h = s && s.shot; if (!h || !h.pics) continue;
         for (const e of [...(h.s.two ? [] : h.pics), ...h.lamps]) { if (e.full_ || !e.on_) continue; await full(e); if (Math.abs(scrollY - y) > 6) break; }
         if (Math.abs(scrollY - y) > 6) break; } } }
-  const open = () => { if (root.classList.contains('ready')) return; step(1); const m = gate && $('.mill', gate), h = shots.wheel; if (m && h.c && scrollY < VH * .4 && kind !== 'square') { const [x, y, w, t] = h.c, q = h.p.w, r = m.getBoundingClientRect(); const u = 120 / r.width; m.style.setProperty('--tx', ((x + (.281 - q[0]) / q[2] * w - r.left - r.width / 2) * u).toFixed(2)); m.style.setProperty('--ty', ((y + (.486 - q[1]) / q[3] * t - r.top - r.height / 2) * u).toFixed(2)); m.style.setProperty('--ts', (.80 / q[3] * t / (r.width * .733)).toFixed(3)); } root.classList.add('ready'); keep.set('rw-open', 1); setTimeout(() => gate?.remove(), 2200); };
+  const open = async () => { if (open.did) return; open.did = true; step(1); if (rise && !root.classList.contains('again')) { await rise.full; root.classList.add('opening'); rise.out = 1; dirty = true; await Promise.race([rise.through, sleep(9000)]); }      /* the door opens on the first place; its words wait until the visitor is through */
+    root.classList.add('ready'); keep.set('rw-open', 1); setTimeout(() => gate?.remove(), rise ? 12000 : 2600); };
   const big = () => shots.wheel.box.w * shots.wheel.p.w[2] ** -1 * .56 * dpr > 1250 ? 'x' : '', tail = () => kind === 'tall' ? '-p' : '-l';
   let day = false, dusk = false, WK = '', WM = '-l', liveAt = 0, booted = false, settled = false;
   const still = $('.still', shots.wheel.el);
@@ -254,12 +254,13 @@ const SHADERS = (() => {
   /* silk damask: warm threads one way, copper the other, gold in the pattern */
   const WEAVE = `precision highp float;varying vec3 Q,G;varying vec2 U;varying float ao;uniform sampler2D tile;uniform vec4 cam;uniform vec3 dye[5];
       void main(){vec3 V=normalize(vec3(0.,0.,cam.z)-Q),N=normalize(G);float back=step(dot(N,V),0.);N=mix(N,-N,back);
-        vec3 tx=texture2D(tile,U*vec2(18.,6.5)).rgb;float fig=mix(tx.r,1.-tx.r,back),gd=tx.g;vec3 X=normalize(vec3(0.,1.,0.)-N*N.y),B=cross(N,X);
+        vec3 tx=texture2D(tile,U*vec2(15.,4.9)).rgb;float th=tx.b*2.-1.;float fig=mix(tx.r,1.-tx.r,back),gd=tx.g;vec3 X=normalize(vec3(0.,1.,0.)-N*N.y),B=cross(N,X);
         float f=pow(1.-max(dot(N,V),0.),1.5);vec3 b=mix(mix(dye[0],dye[1],f),mix(dye[2],dye[3],f),fig*.86);
         vec3 L1=normalize(vec3(-.75,.55,.62)),L2=normalize(vec3(.92,.18,.30));float d1=max(dot(N,L1),0.),d2=max(dot(N,L2),0.),d3=max(dot(N,normalize(vec3(.1,-.6,.75))),0.);
         vec3 H1=normalize(L1+V),H2=normalize(L2+V);float t1=dot(X,H1),t2=dot(X,H2),b1=dot(B,H1),b2=dot(B,H2),h1=max(dot(N,H1),0.),h2=max(dot(N,H2),0.),ax=mix(.20,.17,fig),ay=mix(.38,.44,fig);
         float s1=exp(-(b1*b1/(ax*ax)+t1*t1/(ay*ay))/(h1*h1+1e-3))*step(0.,dot(N,L1)),s2=exp(-(b2*b2/(ax*ax)+t2*t2/(ay*ay))/(h2*h2+1e-3))*step(0.,dot(N,L2)),o=ao*ao;
         vec3 c=b*(vec3(.09,.08,.11)*(.4+.6*ao)+vec3(1.30,1.04,.78)*d1*o+vec3(.42,.50,.72)*d2*o*.6+vec3(.5,.3,.2)*d3*.22*o);
+        s1*=1.+.60*th;s2*=1.+.50*th;c*=1.+.20*th;
         c+=mix(b*1.5+.05,vec3(1.,.84,.64),.42)*(s1*vec3(1.05,.86,.62)+s2*vec3(.50,.62,.90)*.5)*o*mix(.30,.60,fig);
         vec3 g=dye[4]*(.10+.55*d1+1.9*(s1+.45*s2)+.35*f)*o;c=mix(c,g,gd*.92);
         float hem=smoothstep(.022,.018,1.-U.y)+smoothstep(.0085,.0065,U.x)+smoothstep(.0085,.0065,1.-U.x);c=mix(c,dye[4]*(.10+.55*d1+1.3*s1)*o,clamp(hem,0.,1.)*.88);
@@ -273,7 +274,7 @@ const SHADERS = (() => {
       for (let j = 1; j < ny; j++) for (let i = 0; i < nx; i++) q[b + j * nx + i] += q[b + (j - 1) * nx + i]; for (let j = 0; j < ny; j++) for (let i = 1; i < nx; i++) q[b + j * nx + i] += q[b + j * nx + i - 1];
       if (k === 1) for (let i = 0; i < S; i++) q[b + i] += q[b - S + i]; else if (k > 1) for (let i = 0; i < S; i++) q[b + i] += 2 * q[b - S + i] - q[b - 2 * S + i]; }
     const key = new Float32Array(n * 3); for (let c = 0; c < 3; c++) for (let i = 0; i < n; i++) key[i * 3 + c] = lo[c] + q[c * n + i] / Q * (hi[c] - lo[c]);
-    const im = await again(() => bits(`${A}/fx/damask.webp`)); clothData = [key, KY, nx, ny, im]; await hang();
+    const im = await again(() => bits(`${A}/fx/damask.webp?v=21`)); clothData = [key, KY, nx, ny, im]; await hang();
   }
   /* the cloth is made ready piece by piece, one in a picture's time, and is there when all of it is */
   const hang = () => new Promise(done => jobs.push(() => { if (lost) return done(); const g = gen, c = (gl.texStorage2D && gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS) > 0) ? new Silk(...clothData) : new Cloth(...clothData), n = c.parts || 0; for (let i = 0; i < n; i++) jobs.push(() => { if (g === gen && !lost) c.part(i); }); jobs.push(() => { if (g === gen && !lost) cloth = c; done(); }); }));
@@ -336,9 +337,9 @@ const SHADERS = (() => {
   /* ---------- drawing ---------- */
   let turn = 0, speed = 0, slow = 0, eased = 3, beat = 1 / 60;
   /* the part of each canvas that is drawn on, and the stretch that makes it fill the screen: fx for the water and the silk, the room for the works and the courtyard. SILK and COURT are found out once, at the beginning, by timing this chip */
-  let SILK = .8, COURT = .8, fxQ = 1, roomX = 0, late_ = 0;
-  const on_ = q => { q = q > .96 ? 1 : Math.round(q * 40) / 40; if (q !== fxQ) { fxQ = q; dirty = true; fx.style.transformOrigin = q < 1 ? '0 100%' : ''; fx.style.transform = q < 1 ? `scale(${fx.width / Math.round(fx.width * q)},${fx.height / Math.round(fx.height * q)})` : ''; } gl.viewport(0, 0, Math.round(fx.width * q), Math.round(fx.height * q)); };
-  const inRoom_ = (q, x = roomX) => { q = q > .96 ? 1 : Math.round(q * 40) / 40; if (R.q === q && x === roomX) return; R.q = q; roomX = x; const [a, b] = R.part, c = R.canvas.style; c.transformOrigin = q < 1 ? '0 100%' : ''; c.transform = (x ? `translate3d(${-x}px,0,0)` : '') + (q < 1 ? ` scale(${1 / a},${1 / b})` : ''); };
+  let SILK = .8, COURT = .8, fxQ = 1, roomX = 0, late_ = 0; const soft = gl && window.__soft ? window.__soft(gl, true, () => { }) : { begin() { gl.viewport(0, 0, fx.width, fx.height); }, end() { }, reset() { } };
+  const on_ = q => { q = q > .96 || !window.__soft ? 1 : Math.round(q * 40) / 40; if (q !== fxQ) { fxQ = q; dirty = true; } soft.begin(q); };
+  const inRoom_ = (q, x = roomX) => { q = q > .96 ? 1 : Math.round(q * 40) / 40; R.q = q; if (x === roomX) return; roomX = x; R.canvas.style.transform = x ? `translate3d(${-x}px,0,0)` : ''; };
   const priced = () => { const fit = (ms, most) => ms > 0 ? clamp(Math.sqrt(most / ms), .5, 1) : 1;
     jobs.push(() => { if (!cloth || lost || calm || kind !== 'tall') return; const w = fx.width >> 1, h = fx.height >> 1, f = gl.createFramebuffer(), t = gl.createRenderbuffer(), d = gl.createRenderbuffer(), px = new Uint8Array(4), run = (a, b, n) => { gl.viewport(0, 0, a, b); const t0 = performance.now(); for (let i = 0; i < n; i++) { gl.clear(gl.DEPTH_BUFFER_BIT); cloth.pose(.46 + i * .02, now, W / H); cloth.draw(W / H, DYE); } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t0) / n; };
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); for (const [b, k, at] of [[t, gl.RGBA8 || gl.RGBA4, gl.COLOR_ATTACHMENT0], [d, gl.DEPTH_COMPONENT16, gl.DEPTH_ATTACHMENT]]) { gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, k, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, b); }
@@ -469,17 +470,18 @@ const SHADERS = (() => {
   let scene = null, drawn = '';
   const set = (m, o) => { scene = { m, o: 1, day: [0, 0], lamp: [0, 0], off: 0, night: 0, windows: 1.1, soft: 0, slide: 1, ...o }; };
   /* the courtyard in the room's canvas. o how much of it is there, x how far the silk still covers it from the left */
-  let court_ = '', stood = 0;
+  /* a phone keeps up to three copies of a canvas and may show any of them again while nothing is drawn (Safari does). So whatever comes to rest is drawn into all of them, or an old picture flickers through */
+  const COPIES = 4, MELT = 16; let court_ = '', stood = 0, more = 0, more_ = 0, hold_ = 0;
   function courtyard(h, o, x) {
     const on = !!h && o > 0 && courts() && R.courtly, f = R && R.frame; if (h && h.gone !== on) { h.gone = on; h.cam.style.display = on ? 'none' : ''; h.o = -1; }
     if (!on) { if (court_) { court_ = ''; drawn = ''; f.style.zIndex = ''; f.style.transform = ''; inRoom_(1, 0); f.x_ = 0; vis(R.canvas, 0); } return false; }
     if (!court_) { f.style.zIndex = secs[h.n].i * 10 + 4; h.came = now; } vis(R.canvas, o); if ((f.x_ || 0) !== x) { f.x_ = x; f.style.transform = x ? `translate3d(${x}px,0,0)` : ''; inRoom_(R.q, x); }
-    const [X, Y, w, t] = h.c, q = h.p.w, r = h.s.p.r / (1170 / 2532), map = [-X / w, -Y / t, W / w, H / t], lit = h.burn || [0, 0, 0, 0], key = map.map(v => v.toFixed(5)).join() + lit.map(v => v.toFixed(3)).join() + R.canvas.width; const first = !court_; if (key === court_) { if (R.q < 1 && ++stood > 2) { inRoom_(1); R.yard({ map, lit }); } return true; } stood = 0; court_ = key; inRoom_(first && x === 0 && o < .01 ? 1 : Math.min(ease, COURT)); R.yard({ map, lit }); return true;
+    const [X, Y, w, t] = h.c, q = h.p.w, r = h.s.p.r / (1170 / 2532), map = [-X / w, -Y / t, W / w, H / t], lit = h.burn || [0, 0, 0, 0], key = map.map(v => v.toFixed(5)).join() + lit.map(v => v.toFixed(3)).join() + R.canvas.width; const first = !court_; if (key === court_) { if (R.q < 1 && ++stood > 2) { inRoom_(1); more = COPIES + MELT; } if (more > 0) { more--; R.yard({ map, lit }); if (more > COPIES) R.over((more - COPIES) / MELT); } return true; } stood = 0; more = COPIES; court_ = key; inRoom_(first && x === 0 && o < .01 ? 1 : Math.min(ease, COURT)); R.yard({ map, lit }); return true;
   }
   function develop(on) {
     if (!R) return; const o = on && scene && !R.lost ? scene.o : 0, was = R.canvas.o_; vis(R.canvas, o); if (!o) { drawn = ''; return; }
-    const b = shots.flat.box, lean = calm || finger ? null : [M.x * .055, -M.y * .022], z = v => Math.round(v * 5000), key = [scene.m, ...scene.day, ...scene.lamp, scene.off, scene.night, scene.windows, scene.soft, scene.slide, ...(lean || [])].map(z).join(); if (key === drawn && !R.dirty && was) { if (R.q === 1 || ++stood < 3) return; inRoom_(1, 0); } else { inRoom_(key === drawn ? R.q : ease, 0); stood = 0; } drawn = key;
-    const t0 = performance.now(); R.draw({ ...scene, W, H, box: [b.x, b.y, b.w, b.h], eye: EYES[kind === 'tall' ? 'tall' : 'wide'], lean, wide: kind === 'tall' ? 1 : 1.16 }); R.cost = performance.now() - t0;
+    const b = shots.flat.box, lean = calm || finger ? null : [M.x * .055, -M.y * .022], z = v => Math.round(v * 5000), key = [scene.m, ...scene.day, ...scene.lamp, scene.off, scene.night, scene.windows, scene.soft, scene.slide, ...(lean || [])].map(z).join(); if (key === drawn && !R.dirty && was) { if (R.q < 1 && ++stood > 2) { inRoom_(1, 0); more = COPIES + MELT; } if (more <= 0) return; more--; } else { inRoom_(key === drawn ? R.q : ease, 0); stood = 0; more = COPIES; } drawn = key;
+    const t0 = performance.now(); R.draw({ ...scene, W, H, box: [b.x, b.y, b.w, b.h], eye: EYES[kind === 'tall' ? 'tall' : 'wide'], lean, wide: kind === 'tall' ? 1 : 1.16 }); if (more > COPIES) R.over((more - COPIES) / MELT); R.cost = performance.now() - t0;
   }
   /* the hand has to feel an answer at once, so half of the camera's soft start is taken out again */
   const pace = (() => { const e = t => .5 * (.5 - .5 * Math.cos(Math.PI * t)) + .5 * t * t * t * (t * (6 * t - 15) + 10), T = [0]; for (let i = 1; i <= 200; i++) { let a = 0, b = 1; for (let k = 0; k < 22; k++) { const m = (a + b) / 2; e(m) < i / 200 ? a = m : b = m; } T.push(b); } return t => { const x = clamp(t) * 200, i = Math.min(199, Math.floor(x)); return mix(t, mix(T[i], T[i + 1], x - i), .5); }; })();
@@ -540,7 +542,7 @@ const SHADERS = (() => {
     if (real) { const on = 1 - io(.05, .95, t), o = 1 - ss(.54, .64, u); set(2 + .365 * t ** 1.7, { o, lamp: [2, on], off: .9 * io(0, 1, t), night: .2 + .8 * on }); return o; }
     const o = 1 - ss(0, .46, u); scene = null; dim(A_.pics[1], 1); dim(A_.pics[0], 0); return o;
   }
-  let owner = null, still_ = false; const form_ = $('#start');
+  let owner = null, still_ = false, veil_ = 0, back_ = 0; const form_ = $('#start');
   function show(dt, real) {
     if (!marks.length) return; sy = advance(real);
     /* a chip that cannot keep up gets a smaller part of the canvas to draw on, stretched over the screen (see on_). The canvas itself is never given another size on the way: that stopped the picture just as a place had arrived.
@@ -548,7 +550,7 @@ const SHADERS = (() => {
     beat += clamp(real - beat, -.002, .0004);
     if (settled && !jobs.length && !(R && R.waiting)) { if (hand.v !== hand.goal || hand.g?.on || busy) slow = slow * .96 + (real > beat * 1.45 ? .04 : 0); if (slow > .5 && ease > .62 && now - eased > 2) { ease = Math.max(.62, ease * .82); slow = 0; eased = now; dirty = true; } }
     const v = hand.v, N = marks.length - 1, c = Math.min(N - 1, Math.floor(v + 1e-4)); let u = v - c; if (u < .0008) u = 0; const A_ = marks[c].s, B_ = u ? marks[c + 1].s : null, a = A_, b = B_ && B_ !== A_ ? B_ : null, L_ = locate(sy), r = (p, q) => clamp((u - p) / (q - p)), cd = Math.min(.12, real);
-    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === FREE && cloth && !lost && !calm && k > 0 && k < 1, past = c === N - 1 && u >= 1 || v >= N;
+    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = root.classList.contains('opening') && !root.classList.contains('ready') ? false : !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === FREE && cloth && !lost && !calm && k > 0 && k < 1, past = c === N - 1 && u >= 1 || v >= N;
     stage = curtain ? (k >= .5 ? b.i : a.i) : b && u > .5 ? b.i : a.i;
     if (R && hand.v === hand.goal) { const i = clamp(a.i - 1, 0, 2), by = v < 6.5, at = i + (by ? 0 : 3); if (R.at_ !== at) { R.at_ = at; R.near(i, Math.min(2, i + 1), by); } }
     let free_ = !root.classList.contains('ready') || calm ? 99 : hand.rest > .22 ? 1 : 0; const may = (need, up) => need || !up || free_-- > 0;      /* what lies ahead is unpacked one thing at a time, and only while nothing moves */
@@ -588,20 +590,20 @@ const SHADERS = (() => {
     if (!gl) return; if (calm) turn = 0; else { speed += ((day && now - liveAt > 1.5 ? .175 : 0) - speed) * (1 - Math.exp(-dt * .9)); turn = (turn + dt * speed) % (Math.PI * 200); }
     /* the moving layer belongs to one place at a time */
     const live = s => s && LIVE.includes(s.id), w = lost || past ? null : curtain ? b : live(a) && op[0] > 0 ? a : live(b) && op[1] > 0 ? b : null;
-    if (wakes) { if (owner !== 'silk') { owner = 'silk'; fx.style.visibility = 'visible'; fx.style.opacity = .004; fx.style.zIndex = 65; on_(Math.min(ease, SILK)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); cloth.pose(.03, now, W / H); cloth.draw(W / H, DYE); cloth.pose(0, now, W / H); } return; }
-    if (w !== owner) { fx.style.opacity = ''; still_ = false; owner = w; dirty = true; fx.style.visibility = w ? 'visible' : 'hidden'; fx.style.zIndex = w ? (curtain ? 65 : w.i * 10 + 5) : 0; } if (!w) return;
+    if (wakes) { if (owner !== 'silk') { owner = 'silk'; fx.style.visibility = 'visible'; fx.style.opacity = .004; fx.style.zIndex = 65; on_(Math.min(ease, SILK)); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); cloth.pose(.03, now, W / H); cloth.draw(W / H, DYE); soft.end(); cloth.pose(0, now, W / H); } return; }
+    if (w !== owner) { if (still_ && !curtain) back_ = 3; else if (!back_ || curtain) { fx.style.opacity = ''; back_ = 0; } still_ = false; owner = w; dirty = true; fx.style.visibility = w ? 'visible' : 'hidden'; fx.style.zIndex = w ? (curtain ? 65 : w.i * 10 + 5) : 0; } if (!w) return; if (back_ && !--back_) fx.style.opacity = ''; if (back_) { fx.style.opacity = 0; dirty = true; }
     /* the fountain's water stands still while the courtyard goes dark: nobody sees it move there, and the way to the next place stays free */
-    { const s_ = w === a && w.id === 'yard' && !!b && w.shot.for_ > 1.6 && !calm; if (s_) { fx.style.opacity = op[0]; still_ = true; return; } if (still_) { still_ = false; fx.style.opacity = ''; dirty = true; } }
+    { const s_ = w === a && w.id === 'yard' && !!b && w.shot.for_ > 1.6 && !calm; if (s_) { fx.style.opacity = op[0]; if (!still_) { hold_ = now; more_ = COPIES; } still_ = true; if (more_-- <= 0) return; const t = now; now = hold_; on_(ease); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); moving(w.shot, 1); soft.end(); now = t; return; } if (still_) { still_ = false; fx.style.opacity = back_ ? 0 : ''; dirty = true; } }
     /* two late pictures in a row while the silk falls: it goes on a little softer, at once */
     if (curtain) { late_ = real > beat * 1.6 ? late_ + 1 : 0; if (late_ > 1 && SILK > .45) { SILK = Math.max(.45, SILK * .86); late_ = 0; } }
-    if (!dirty && !busy && !curtain) return; dirty = false; on_(curtain ? Math.min(ease, SILK) : ease);
+    if (dirty || busy || curtain) more_ = COPIES; else if (more_-- <= 0) return; if (rise && !root.classList.contains('ready') && !root.classList.contains('opening')) { if (now < veil_) return; veil_ = now + .5; }      /* nobody sees the wheel behind the loading screen: the chip is left to the door */
+    dirty = false; on_(curtain ? Math.min(ease, SILK) : ease);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); busy = false;
-    if (curtain) { pass('shade', null, {}, q => { gl.uniform1fv(q.eL, cloth.eL); gl.uniform1fv(q.eR, cloth.eR); gl.uniform1f(q.asp, W / H); }); cloth.draw(W / H, DYE); } else busy = moving(w.shot, w.shot.o);
+    if (curtain) { pass('shade', null, {}, q => { gl.uniform1fv(q.eL, cloth.eL); gl.uniform1fv(q.eR, cloth.eR); gl.uniform1f(q.asp, W / H); }); cloth.draw(W / H, DYE); } else busy = moving(w.shot, w.shot.o); soft.end();
   }
   const day_ = () => day;
   function frame(ms) {
-    requestAnimationFrame(frame); const real = Math.min(.3, (ms - last) / 1000 || .016), dt = Math.min(.05, real); last = ms; if (document.hidden || root.classList.contains('trying')) return; now += dt; filling(real);
-    const e = 1 - Math.exp(-dt * 2.6); M.x += (M.tx - M.x) * e; M.y += (M.ty - M.y) * e; show(dt, real);
+    requestAnimationFrame(frame); const real = Math.min(.3, (ms - last) / 1000 || .016), dt = Math.min(.05, real); last = ms; if (document.hidden || root.classList.contains('trying')) return; now += dt;     const e = 1 - Math.exp(-dt * 2.6); M.x += (M.tx - M.x) * e; M.y += (M.ty - M.y) * e; show(dt, real);
   }
   /* ---------- sound: made here, silent until asked ---------- */
   const sound = { on: false, ctx: null, to(id) { if (!this.ctx) return; const t = this.ctx.currentTime, L = { wheel: [.20, 0], silk: [.03, .05], flat: [0, .05], ring: [0, .05], chair: [0, .05], fay: [.09, .03], yard: [.13, .03], letter: [.04, .035], chess: [0, .06], start: [0, .03] }[id] || [0, 0]; this.w.gain.setTargetAtTime(this.on ? L[0] : 0, t, 1.1); this.d.gain.setTargetAtTime(this.on ? L[1] : 0, t, 1.6); },
@@ -642,9 +644,9 @@ const SHADERS = (() => {
   menu.inert = true; addEventListener('resize', size); addEventListener('load', size); new ResizeObserver(() => { measure(); }).observe(document.body); size(); boot(); requestAnimationFrame(frame);
   if (gl) {
     fx.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; day = dusk = false; cloth = null; root.classList.remove('live'); fx.style.visibility = 'hidden'; fx.on_ = 0; });
-    fx.addEventListener('webglcontextrestored', () => { gen++; for (const k in tex) delete tex[k]; for (const k in prog) delete prog[k]; initGL(); lost = false; dirty = true;
+    fx.addEventListener('webglcontextrestored', () => { gen++; for (const k in tex) delete tex[k]; for (const k in prog) delete prog[k]; initGL(); soft.reset(); lost = false; dirty = true;
       wheelLive(); wheelDusk(); water('fay'); water('yard'); load('king'); dark(); if (clothData) hang(); });
   }
   window.__stage = { secs, shots, tex, locate, get L() { return locate(sy); }, get sy() { return sy; }, get marks() { return marks; }, get stage() { return stage; }, room: R, get kind() { return kind; }, get live() { return day; }, get cloth() { return cloth; }, get jobs() { return jobs.length; }, pump() { if (jobs.length) jobs.shift()(); }, get loaded() { return !!(shots.chess.pics[0].on_) && (!gl || tex.king !== undefined && !Object.values(tex).includes(null)); }, gl, set turn(v) { turn = v; dirty = true; }, get turn() { return turn; }, set speed(v) { speed = v; }, jump(y) { hand.set(vOf(y)); scrollTo(0, y); sy = y; dirty = true; }, hand, get v() { return hand.v; }, now(v) { now = v; dirty = true; },
-    get part() { return { SILK, COURT, fx: fxQ, room: R && R.q, ease, beat }; }, paint(id, k) { on_(fxQ); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); now += .016; turn += .003; if (id === 'curtain') { cloth.pose(k, now, fx.width / fx.height); pass('shade', null, {}, u => { gl.uniform1fv(u.eL, cloth.eL); gl.uniform1fv(u.eR, cloth.eR); gl.uniform1f(u.asp, W / H); }); cloth.draw(W / H, DYE); } else { camera(shots[id], k); moving(shots[id], 1); } dirty = true; } };
+    get part() { return { SILK, COURT, fx: fxQ, room: R && R.q, ease, beat }; }, paint(id, k) { on_(fxQ); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); now += .016; turn += .003; if (id === 'curtain') { cloth.pose(k, now, fx.width / fx.height); pass('shade', null, {}, u => { gl.uniform1fv(u.eL, cloth.eL); gl.uniform1fv(u.eR, cloth.eR); gl.uniform1f(u.asp, W / H); }); cloth.draw(W / H, DYE); } else { camera(shots[id], k); moving(shots[id], 1); } soft.end(); dirty = true; } };
 })();

@@ -1,3 +1,15 @@
+/* a softer picture for a chip that cannot keep up: it is drawn small beside the canvas and laid over the whole of it in the same stroke. The canvas and its place on the page never change, so the two can never be seen apart (an iPhone shows a stretched canvas a moment before or after its new picture) */
+window.__soft = (gl, deep, back) => { let W = 0, H = 0, f, t, d, p, b, u, on = false; const cv = gl.canvas;
+  return { reset() { W = 0; p = null; },
+    begin(q) { on = q < 1; if (!on) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); return; }
+      if (W !== cv.width || H !== cv.height) { if (W) { gl.deleteTexture(t); gl.deleteFramebuffer(f); if (d) gl.deleteRenderbuffer(d); } W = cv.width; H = cv.height; t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); if (deep) { d = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d); } }
+      if (!p) { p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, 'attribute vec2 a;uniform vec2 s;varying vec2 u;void main(){u=a*s;gl_Position=vec4(a*2.-1.,0.,1.);}'], [gl.FRAGMENT_SHADER, 'precision mediump float;varying highp vec2 u;uniform sampler2D t;uniform float k;void main(){gl_FragColor=texture2D(t,u)*k;}']]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); gl.attachShader(p, o); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); u = { s: gl.getUniformLocation(p, 's'), t: gl.getUniformLocation(p, 't'), k: gl.getUniformLocation(p, 'k') }; b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); back(); }
+      this.w = Math.round(W * q); this.h = Math.round(H * q); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, this.w, this.h); },
+    end() { if (!on) return; on = false; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); this.lay(1); },
+    /* the small picture once more, thinly, over the sharp one: so that it melts into it */
+    over(k) { if (!p || !W || !this.w || on) return; gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.lay(k); },
+    lay(k) { gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u.t, 0); gl.uniform1f(u.k, k); gl.uniform2f(u.s, (this.w - .5) / W, (this.h - .5) / H); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND); back(); } }; };
 /* Ringwork Syria: the room of the works.
    The tower, the ring and the chair stand in one room. Its light was worked out once, in 3D, and is kept here in parts: the morning, the lamp, and what is left of the night.
    This file puts the room together again for every picture the screen shows, so the camera can stand anywhere and the lamps can burn at any strength. Nothing has to be opened while a hand is moving.
@@ -60,7 +72,8 @@ window.Room = (canvas, base) => {
   const prog = {}; let buf, lost = false;
   const compile = n => { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('room ' + n + ': ' + gl.getShaderInfoLog(x)); return x; }, o = gl.createProgram(); gl.attachShader(o, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(o, sh(gl.FRAGMENT_SHADER, HEAD + FS[n])); gl.bindAttribLocation(o, 0, 'p'); gl.linkProgram(o);
     const u = {}; for (let i = 0, c = gl.getProgramParameter(o, gl.ACTIVE_UNIFORMS), s = 0; i < c; i++) { const a = gl.getActiveUniform(o, i), k = a.name.replace('[0]', ''); u[k] = gl.getUniformLocation(o, k); if (a.type === gl.SAMPLER_2D || a.type === gl.SAMPLER_3D) { (o.units ||= {})[k] = s++; } } return prog[n] = { o, u, units: o.units, set: false }; };
-  const init = () => { for (const k in prog) delete prog[k]; buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); for (const n in FS) compile(n); };
+  const soft = window.__soft(gl, false, () => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); });
+  const init = () => { soft.reset(); for (const k in prog) delete prog[k]; buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); for (const n in FS) compile(n); };
   init();
 
   /* ---------- what the room is made of ---------- */
@@ -115,9 +128,9 @@ window.Room = (canvas, base) => {
     /* the courtyard: asked for once, handed over in strips, drawn once out of sight so that its first real picture is not its slowest */
     async court() { if (!self.open) throw 0; const n = roomy ? 'p' : 's', o = { drop: () => false }; await Promise.all([load('court-d', `${base}/court-d-${n}.webp`, o), load('court-l', `${base}/court-l-${n}.webp`, o), asked['court-m'] || (asked['court-m'] = shapes(`${base}/court-m.webp`))]);
       await put(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 8, 8, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); yard({ map: [0, 0, 1, 1], lit: [1, 1, 1, 1] }, 8, 8); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.deleteTexture(t); }); },
-    get courtly() { return !lost && has('court-d', 'court-l', 'court-m'); }, yard: s => yard(s, wide(), high()),
+    get courtly() { return !lost && has('court-d', 'court-l', 'court-m'); }, over: k => soft.over(k), yard: s => { soft.begin(Q); const r = yard(s, wide(), high()); soft.end(); return r; },
     /* how much of the canvas is drawn on, 0 to 1. Changing this costs nothing; changing the canvas itself would stop the picture for a moment */
-    get q() { return Q; }, set q(x) { Q = x; }, get part() { return [wide() / canvas.width, high() / canvas.height]; },
+    get q() { return Q; }, set q(x) { Q = x; }, 
     /* what one courtyard costs this graphics chip at full size, in ms: drawn out of sight, a few times over */
     price() { if (!self.courtly) return 0; const w = canvas.width >> 1, h = canvas.height >> 1, f = gl.createFramebuffer(), t = gl.createRenderbuffer(), px = new Uint8Array(4), s = { map: [0, 0, 1, 1], lit: [1, 1, 1, 1] }, run = (a, b, n) => { const t0 = performance.now(); for (let i = 0; i < n; i++) yard(s, a, b); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t0) / n; };
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.bindRenderbuffer(gl.RENDERBUFFER, t); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, t); run(w, h, 1); const c = (run(w, h, 6) - run(2, 2, 6)) * 4; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.deleteRenderbuffer(t); changed = true; return c; },
@@ -139,7 +152,7 @@ window.Room = (canvas, base) => {
     /* across: frame = .5 + sx + K·X/D, down: frame = .5 - (K·Y/D + sy)·r. Then onto the screen, then to -1..1 */
     fine = Math.max(0, Math.log2((size === 'p' ? 600 : 1000) * FAR / (K * bw * wide() / s.W)) - .35); const ax = 2 * bw / s.W, ox = 2 * (bx + (.5 + sx) * bw) / s.W - 1, ay = 2 * bh / s.H, oy = 1 - 2 * (by + (.5 - sy * r) * bh) / s.H, tx = -(cx * rx + cy * ry), tf = -(cx * fx + cy * fy);
     V.set([ax * K * rx + ox * fx, oy * fx, 0, fx, ax * K * ry + ox * fy, oy * fy, 0, fy, 0, ay * K * r, 0, 0, ax * K * tx + ox * tf, -ay * K * r * cz + oy * tf, 0, tf]);
-    gl.viewport(0, 0, wide(), high()); gl.disable(gl.BLEND);
+    soft.begin(Q); gl.disable(gl.BLEND);
     const [di, d] = s.day, [li, l] = s.lamp, n = s.night, sh = SHADOW[li];
     { const p = use('wall'), q = p.u; bind(p, 'D', tex['wall-d']); bind(p, 'L', tex['wall-l']); bind(p, 'N', tex['wall-n']); bind(p, 'P', tex['wall-t']); bind(p, 'S0', tex[sh[0]]); bind(p, 'S1', tex[sh[1] || sh[0]]); box4(q.bD, 'wall-d'); box4(q.bL, 'wall-l'); box4(q.bN, 'wall-n'); box4(q.bS, 'sh');
       const g = l * ON_WALL[li]; gl.uniform3f(q.lamp, LAMP[li][0] * g, LAMP[li][1] * g, LAMP[li][2] * g); gl.uniform4f(q.at, di * G, li * G, s.off || 0, s.m * G); gl.uniform1f(q.day, d); gl.uniform1f(q.night, n); gl.uniform1f(q.soft, s.soft || 0); gl.uniform1f(q.two, sh[1] ? 1 : 0); gl.uniform1f(q.slide, SECOND * ((s.slide ?? 1) - 1)); gl.uniform1f(q.wide, s.wide || 1);
@@ -151,7 +164,7 @@ window.Room = (canvas, base) => {
         const y0 = YP - .5, y1 = YP + .5, zb = -3.4; if (cx > x + .5) face('right', [0, 1, 0], [x + .5, y0, 0], [x + .5, y1, 0], [x + .5, y0, zb], [x + .5, y1, zb]); if (cx < x - .5) face('left', [0, -1, 0], [x - .5, y1, 0], [x - .5, y0, 0], [x - .5, y1, zb], [x - .5, y0, zb]);
         if (own && tex[`top${i}-l`]) face('top' + i, [1, 0, 1], [x - .5, y1, 0], [x + .5, y1, 0], [x - .5, y0, 0], [x + .5, y0, 0]); face('front', [1, 0, 0], [x - .5, y0, 0], [x + .5, y0, 0], [x - .5, y0, zb], [x + .5, y0, zb]); }
       if (self.ready(i)) piece(i, (s.m - i) * G / STEP, day, i === li ? l : 0, n, s.windows ?? 1.1); }
-    return true;
+    soft.end(); return true;
   }
   /* s: map which part of the picture the screen shows (x, y, width, height), lit how strongly each of the four lamps burns */
   const FLAT = new Float32Array([2, 0, 0, 0, 0, -2, 0, 0, 0, 0, 1, 0, -1, 1, 0, 1]);

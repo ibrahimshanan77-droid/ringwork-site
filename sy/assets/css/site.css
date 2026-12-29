@@ -161,19 +161,15 @@ footer{max-width:1320px;margin:14vh auto 0;border-top:1px solid rgba(251,240,223
 footer a{display:inline-flex;min-height:44px;align-items:center}
 
 /* first moment */
-/* the loading screen: a water wheel is built beam by beam as the page arrives, turns, and opens the site */
-#load{position:fixed;inset:0;z-index:50;background:radial-gradient(70vmax 70vmax at 50% 44%,#1a110d,var(--night) 72%);display:grid;place-content:center;justify-items:center;gap:26px;--p:0;transition:opacity .9s .35s,visibility 0s 1.3s}
-#load .mill{width:clamp(140px,34vmin,200px);aspect-ratio:1}#load .grow{transform-origin:0 0;transition:transform 1.35s cubic-bezier(.45,0,.15,1)}
-#load svg{display:block;width:100%;height:100%;overflow:visible}
-#load .turn{transform-origin:0 0;animation:mill 18s linear infinite}
-#load svg *{vector-effect:non-scaling-stroke}
-#load .track{fill:none;stroke:rgba(251,240,223,.13);stroke-width:1.2}
-#load .fill{fill:none;stroke:var(--brass);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg)}
-#load .sp line{stroke:rgba(251,240,223,.72);stroke-width:1.1;stroke-linecap:round;opacity:calc(var(--p)*17 - var(--i))}#load .pd line{stroke-width:2.2;stroke:rgba(251,240,223,.9)}
-#load .hub{fill:var(--cream)}#load .dot{fill:var(--coral)}#load .hub,#load .dot{transition:opacity .3s}
-#load .pc{margin:0;font:500 15px/1 var(--text);letter-spacing:.1em;color:rgba(251,240,223,.6);font-variant-numeric:tabular-nums;direction:ltr;display:flex;gap:3px;transition:opacity .4s}#load .pc i{font-style:normal;opacity:.7}
-@keyframes mill{to{transform:rotate(360deg)}}
-.ready #load{opacity:0;visibility:hidden}.ready #load .grow{transform:translate(calc(var(--tx,0)*1px),calc(var(--ty,0)*1px)) scale(var(--ts,1.4))}.ready #load :is(.hub,.dot,.fill,.track){opacity:0}.ready #load .pc{opacity:0}
+/* the loading screen: a door that opens on the first place (drawn by the small script beside it) */
+#load{position:fixed;inset:0;z-index:50;background:#090605;overflow:hidden}.opening #load,.ready #load{background:none;pointer-events:none}
+#load canvas{display:block;width:100%;height:100%}#load b{display:none}
+/* without a graphics chip, or with less motion: the same door as two still pictures */
+#load.plain{perspective:1600px}#load.plain canvas{display:none}#load.plain b{display:block;position:absolute;top:0;bottom:0;right:0;width:50.05%;overflow:hidden;background:#120a06;transform-origin:100% 50%;transition:transform 1.5s cubic-bezier(.6,0,.2,1),opacity .7s .5s;--m:50vw;--y:51vw;--h:36.5vw;--w:46vw}
+#load.plain b:before,#load.plain b:after{content:'';position:absolute;inset:0;background:var(--leaf) 0 0/115% auto no-repeat}#load.plain b:after{inset:auto;left:calc(.0805*var(--m));top:var(--y);width:var(--w);height:var(--h);background:var(--name) 100% 0/200% 200%;filter:brightness(1.6)}
+#load.plain b:first-of-type{right:auto;left:0;transform-origin:0 50%}#load.plain b:first-of-type:before{transform:scaleX(-1)}#load.plain b:first-of-type:after{left:auto;right:calc(.0805*var(--m));background-position:0 0}
+#load.plain.wide b{--m:32.05vw;--y:calc(50% - 27.6vw);--h:25.6vw;--w:45.5vw}#load.plain.wide b:before{background-size:147.4% auto;background-position:0 50%}
+.opening #load.plain b{transform:rotateY(74deg);opacity:0}.opening #load.plain b:first-of-type{transform:rotateY(-74deg)}@media(prefers-reduced-motion:reduce){.opening #load.plain b,.opening #load.plain b:first-of-type{transform:none}}.ready #load.plain{visibility:hidden;transition:visibility 0s 1.6s}
 html:not(.ready){overflow:hidden}
 .again #load{display:none}
 
