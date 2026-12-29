@@ -82,6 +82,10 @@ const SHADERS = (() => {
   const ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fx = $('#fx'), finger = matchMedia('(hover:none) and (pointer:coarse)').matches;
 
+  /* the last of the works is either the gallery of websites (hall.js, sites.js) or the single villa that stood here before it. data-works="phones" on the page asks for the gallery; without it the villa is back, exactly as it was */
+  const PHONES = root.dataset.works === 'phones' && !!self.Hall && !!self.SITES?.length; for (const id of PHONES ? ['fay'] : ['hall']) for (const e of $$(`section[data-scene=${id}],[data-shot=${id}],#shades [data-sh=${id}]`)) e.remove();
+  if (PHONES) for (const a of $$('.where a')) a.dataset.go = a.dataset.go.replace('fay', 'hall');
+
   /* ---------- the places ----------
      r: shape of the picture, w: the part of the master picture it shows (x, y, width, height), y: which height stays when the screen is wider,
      sq: what to keep in the middle on a nearly square window (on a wide window narrower than the picture the same point keeps its place, and a picture with a word keeps its word side whole), walk: how far the camera steps in, at: the point it walks towards, whole: on very wide windows show more of the picture and let its dark side run on */
@@ -93,6 +97,7 @@ const SHADERS = (() => {
     ring: { l: L(.5, 1.6), p: L(.5, 1170 / 2532), two: true },
     chair: { l: L(.5, 1.6), p: L(.5, 1170 / 2532), two: true },
     fay: { l: L(.55), p: P(.575, 0, .26, 1, .5), sq: [.68, .68], walk: .035, at: [.7, .45] },
+    hall: { l: L(.5), p: L(.5), sq: [.5, .5], walk: 0, at: [.5, .5] },
     yard: { l: L(.45), p: P(.03, -.234, .60, 2.308, .2), sq: [.32, .32], walk: .03, at: [.4, .45], whole: .6 },
     letter: { l: L(.5), p: L(.5), sq: [.5, .5], walk: 0, at: [.5, .5] },
     chess: { l: L(.62), p: P(0, 0, 1, 3.8475, .3), sq: [.26, .26], walk: .012, at: [.3, .5], whole: .6 }
@@ -128,16 +133,22 @@ const SHADERS = (() => {
   for (const s of secs) { const h = s.shot; h.n = s.i; h.el.style.zIndex = s.i * 10; if (h.sh && h.sh.classList.contains('shade')) h.sh.style.zIndex = s.i * 10 + 6; } fx.style.zIndex = 65;
   /* the room of the works (room.js): under the words of the three pieces, over the opening */
   const WORKS = ['flat', 'ring', 'chair'], R = self.Room && !navigator.connection?.saveData ? (() => { const c = document.createElement('canvas'), f = document.createElement('div'); c.id = 'room'; f.className = 'stand'; f.append(c); $('#view').append(f); try { const r = Room(c, A + '/room'); if (r) r.frame = f; else f.remove(); return r; } catch { f.remove(); return null; } })() : null;
+  const hall = PHONES ? Hall({ root, R, A, calm, clamp, mix, ss, light: () => lean || !!navigator.connection?.saveData, walk: t => io(0, 1, pace(t)), like: w => like_(w), back: () => { dirty = true; } }) : null;
   let W = 0, H = 0, VH = 0, dpr = 1, kind = 'wide', startTop = 1e9, now = 0, dirty = true, ease = 1;
   /* Every moment has its own stop, its own distance and its own speed, measured from what it asks of the visitor (the words to read, and how long its picture takes to arrive).
      They are written on each section in the page: data-stops (where in its hold each moment rests), data-way (the way to the next place, in hundredths of a screen), data-pace (seconds each passage takes at the least) */
   let marks = [];
   const measure = () => { VH = innerHeight; H = $('#view').clientHeight; startTop = $('#start').offsetTop; marks = [];
     for (const s of secs) { s.top = s.el.offsetTop; s.tail = s.way * H; s.hold = Math.max(1, s.el.offsetHeight - s.tail); s.from = s.i ? s.top - secs[s.i - 1].tail / 2 : 0; s.at = s.stops.map(p => s.top + p * s.hold); s.at.forEach((y, i) => marks.push({ y, t: s.pace[i], s, i, free: s.id === 'silk' && i === s.at.length - 1 })); } marks.push({ y: startTop, t: 0 }); };
+  /* the gallery has as many stops as its phones need on this screen: two on a laptop, four on a phone. EX is how many more than the one stop the villa had; everything after it moves on by as much. In show() the places keep their old numbers, whatever EX is */
+  let EX = 0; const fit_ = () => { const was = EX, per = hall.per, v = hand.v, rows = hall.layout(W, H, innerHeight, kind, $('header').getBoundingClientRect().bottom), s = secs.find(s => s.id === 'hall'); EX = rows - 1; FREE = 7 + EX; PASS = [...WAYS.slice(0, 5), ...Array.from({ length: EX }, () => kind === 'tall' ? [.62, 1.25] : [.80, 2.2]), ...WAYS.slice(5)];
+    s.stops = Array.from({ length: rows }, (_, i) => EX ? i / EX : 0); s.pace = s.stops.map(() => 1); s.el.style.height = (s.way + .6 * EX) * 100 + 2 + 'vh'; measure();
+    /* a phone that is turned stays beside the same website */
+    if (v > 5 && (was !== EX || per !== hall.per)) { hand.set(v <= 5 + was + .001 ? 5 + clamp(Math.round(Math.min(Math.round(v - 5) * per, hall.n - per) / hall.per), 0, EX) : v - was + EX); scrollTo(0, sy = yOf(hand.v)); hand.put = scrollY; } };
   const leg = (s, i, p) => clamp((p - s.stops[i]) / (s.stops[i + 1] - s.stops[i]));
   function size() {
-    const v = $('#view'); W = v.clientWidth; H = v.clientHeight; const asp = W / Math.min(H, innerHeight); kind = asp < .8 ? 'tall' : asp < 1.3 ? 'square' : 'wide'; root.dataset.kind = kind; measure();
-    if (booted && gl && tail() !== WM) { const w = tail(), m = 'wheel-mask' + w; water('fay'); water('yard'); dark(); load(m).then(() => { if (tex[m]) { WM = w; dirty = true; } }); }
+    const v = $('#view'); W = v.clientWidth; H = v.clientHeight; const asp = W / Math.min(H, innerHeight); kind = asp < .8 ? 'tall' : asp < 1.3 ? 'square' : 'wide'; root.dataset.kind = kind; hall ? fit_() : measure();
+    if (booted && gl && tail() !== WM) { const w = tail(), m = 'wheel-mask' + w; if (!hall) water('fay'); water('yard'); dark(); load(m).then(() => { if (tex[m]) { WM = w; dirty = true; } }); }
     const top = $('header').getBoundingClientRect().bottom + 18;
     for (const h of Object.values(shots)) if (!h.s.two) {
       const s = h.s, p = h.p = kind === 'tall' ? s.p : s.l, hh = kind === 'square' && h.id !== 'letter' ? H * .74 : H, w0 = hh * p.r >= W ? hh * p.r : mix(W, hh * p.r, kind === 'wide' ? s.whole || 0 : 0), w = w0, t = w / p.r; h.box = { w, h: t, y: (hh - t) * p.y };
@@ -202,7 +213,7 @@ const SHADERS = (() => {
   const NEED = {
     wheel: [0, 0, () => first()],
     dusk: [.4, .18, () => wheelDusk()],
-    flat: [1, .04, () => first_()], room: [1.1, .04, () => opened || enterRoom()], ring: [2, .035, () => piece_(1)], chair: [3, .035, () => piece_(2)], walks: [3.5, 0, () => walks_()], fay: [4, .09, () => place('fay')], sea: [4.2, .05, () => water('fay')], silk: [5, .04, () => place('silk')], cloth: [5.1, .08, () => gl && loadCloth().catch(() => { })], yard: [6, .11, () => yardly()], basin: [6.2, .02, () => water('yard')], letter: [7, .02, () => Promise.all($$('.letter img').map(i => { i.loading = 'eager'; return wait(i); }))], chess: [8, .02, () => Promise.all([place('chess'), load('king'), dark()])],
+    flat: [1, .04, () => first_()], room: [1.1, .04, () => opened || enterRoom()], ring: [2, .035, () => piece_(1)], chair: [3, .035, () => piece_(2)], walks: [3.5, 0, () => walks_()], ...(hall ? { hall: [4, .09, () => hall.kit().then(() => opened || enterRoom()).then(() => hall.ledge())], films: [4.2, .05, () => { const go_ = () => hand.v > .4 ? hall.films() : setTimeout(go_, 600); go_(); }] } : { fay: [4, .09, () => place('fay')], sea: [4.2, .05, () => water('fay')] }), silk: [5, .04, () => place('silk')], cloth: [5.1, .08, () => gl && loadCloth().catch(() => { })], yard: [6, .11, () => yardly()], basin: [6.2, .02, () => water('yard')], letter: [7, .02, () => Promise.all($$('.letter img').map(i => { i.loading = 'eager'; return wait(i); }))], chess: [8, .02, () => Promise.all([place('chess'), load('king'), dark()])],
     still: [99, 0, () => still ? paint(still) : 0]
   };
   /* the whole first screen, before the page opens: its picture, and the wheel alive on it, already drawn once behind the loading screen */
@@ -228,7 +239,7 @@ const SHADERS = (() => {
   async function boot() {
     try { history.scrollRestoration = 'manual'; } catch { }
     WK = big(); WM = tail(); booted = true; const again_ = root.classList.contains('again'), late = setTimeout(open, 40000), t0 = performance.now(), left = Object.keys(NEED), here = () => locate(scrollY).i, far = k => { const d = NEED[k][0] - here(); return d >= -.01 ? d : .5 - d * 1.5; };
-    const next = () => { left.sort((a, b) => far(a) - far(b)); const k = left.shift(); return Promise.resolve(NEED[k][2]()).catch(() => { }).then(() => step(NEED[k][1])); }, work = async () => { while (left.length) { await next(); if (root.classList.contains('ready')) await sleep(kind === 'tall' ? 120 : 40); } }, crew = n => Promise.all(Array.from({ length: n }, work));
+    const next = () => { left.sort((a, b) => far(a) - far(b)); const k = left.shift(); return Promise.resolve(NEED[k][2]()).catch(() => { }).then(() => step(NEED[k][1])); }, work = async () => { while (left.length) { await next(); if (hall) while (hall.hold) await sleep(250);      /* a website is being opened: it gets the whole line */ if (root.classList.contains('ready')) await sleep(kind === 'tall' ? 120 : 40); } }, crew = n => Promise.all(Array.from({ length: n }, work));
     document.fonts.ready.then(() => step(.01));
     const nav = performance.getEntriesByType('navigation')[0]?.type, to_ = location.hash === '#start' ? marks.length - 1 : marks.findIndex(m => m.s && m.s.id === location.hash.slice(1)), at_ = i => { hand.set(i); scrollTo(0, sy = yOf(i)); hand.put = scrollY; };
     if (to_ > 0 && nav !== 'reload') at_(to_);
@@ -392,8 +403,8 @@ const SHADERS = (() => {
   function where(L_) {
     const at = L_.k > .5 && secs[L_.i + 1] ? secs[L_.i + 1].id : L_.s.id, end = sy > startTop - VH * .55, id = end ? 'start' : at;
     groups.forEach((g, i) => { const a = secs.find(s => s.id === g.ids[0]), n = groups[i + 1] && secs.find(s => s.id === groups[i + 1].ids[0]), to = n ? n.from : startTop, f = clamp((sy - a.from) / (to - a.from)).toFixed(3); if (g.v !== f) g.f.style.transform = `scaleX(${g.v = f})`; });
-    const g = groups.find(g => g.ids.includes(id)), w = g.ids.indexOf(id), sub = id === 'yard' ? Math.max(0, L_.s.n_ ?? 0) + 1 : g.ids.length > 2 ? w + 1 : 0, key = id + sub; if (key === cur) return; cur = key; root.dataset.now = id;
-    for (const q of groups) { q.a.classList.toggle('on', q === g); q === g ? q.a.setAttribute('aria-current', 'true') : q.a.removeAttribute('aria-current'); q.n.textContent = q === g && sub ? ` ${num(sub)}/${num(4)}` : ''; } sound.to(id);
+    const g = groups.find(g => g.ids.includes(id)), w = g.ids.indexOf(id), sub = id === 'yard' ? Math.max(0, L_.s.n_ ?? 0) + 1 : id === 'hall' ? 4 + (L_.s.id === 'hall' ? Math.round(L_.p * EX) : 0) : g.ids.length > 2 ? w + 1 : 0, key = id + sub; if (key === cur) return; cur = key; root.dataset.now = id;
+    for (const q of groups) { q.a.classList.toggle('on', q === g); q === g ? q.a.setAttribute('aria-current', 'true') : q.a.removeAttribute('aria-current'); q.n.textContent = q === g && sub ? ` ${num(sub)}/${num(id === 'yard' ? 4 : 4 + EX)}` : ''; } sound.to(id);
   }
   /* ---------- the hand ----------
      The same for a finger, a mouse, a trackpad and the keys.
@@ -401,7 +412,7 @@ const SHADERS = (() => {
      The hand moves v, so everything on the way (the camera that walks to the next piece, the lamp that goes down, the morning that comes up) happens under the hand, forwards and backwards.
      Let go, and it finishes by itself; one hand moves one moment, never two, never half. The browser's own scrolling, snapping and gliding take no part, so nothing can pull against it.
      PASS: for each way, how much of the screen's height the finger travels for all of it, and the seconds it takes at the least */
-  const PASS = [[.62, .95], [.80, 2.6], [.86, 3.0], [.86, 3.0], [.84, 2.7], [.72, 1.7], [.62, 1.0], [.84, .5], [.52, .95], [.52, .95], [.52, .95], [.70, 1.6], [.58, 1.0], [.64, 1.15], [.58, .9], [.70, 1.6], [.80, .75]], FREE = 7;
+  let FREE = 7; const WAYS = [[.62, .95], [.80, 2.6], [.86, 3.0], [.86, 3.0], [.84, 2.7], [.72, 1.7], [.62, 1.0], [.84, .5], [.52, .95], [.52, .95], [.52, .95], [.70, 1.6], [.58, 1.0], [.64, 1.15], [.58, .9], [.70, 1.6], [.80, .75]]; let PASS = WAYS;
   const yOf = v => { const i = Math.min(marks.length - 2, Math.floor(v)), a = marks[i], b = marks[i + 1]; return a.y + (b.y - a.y) * (v - i); }, vOf = y => { let i = 0; while (i < marks.length - 2 && y >= marks[i + 1].y) i++; return i + clamp((y - marks[i].y) / (marks[i + 1].y - marks[i].y)); };
   const hand = { v: 0, goal: 0, vel: 0, put: 0, g: null, cut: null, rest: 0, slow: false, hold: false, held: [0, 0, 0],
     set(v) { this.v = this.goal = v; this.vel = 0; this.cut = null; this.put = scrollY; },
@@ -415,18 +426,18 @@ const SHADERS = (() => {
     addEventListener('resize', () => { if (hand.v === marks.length - 1) scrollTo(0, startTop); });      /* a keyboard that opens or closes leaves the form where it was */
     const L = { passive: true }, at_ = e => { const t = e.timeStamp, n = performance.now(); return t > 0 && t <= n + 1 && n - t < 2000 ? t : n; }, /* when the finger moved, not when the page heard of it: a busy phone hears late */ busy_ = () => !root.classList.contains('ready') || /menu|trying/.test(root.className);
     addEventListener('touchstart', e => { const t = e.touches[0]; if (e.touches.length > 1 || busy_()) { if (hand.g?.on) release(0); hand.g = null; return; } const f = e.target.closest?.('#start'); hand.slow = false; hand.g = { x: t.clientX, y: t.clientY, on: false, form: f, t0: at_(e), y0: t.clientY, s: [[at_(e), t.clientY]] }; }, L);
-    const moved = (e, t) => { const g = hand.g; if (!g || g.dead || e.touches.length > 1) return; let d = g.y - t.clientY;
-      if (!g.on) { const dx = g.x - t.clientX; if (Math.hypot(dx, d) < (g.form ? .5 : 7)) return; if (Math.abs(dx) > Math.abs(d) * 1.4) { g.dead = true; return; }
+    const moved = (e, t) => { const g = hand.g; if (!g || g.dead || e.touches.length > 1) return; let d = g.side ? (g.x - t.clientX) * g.side : g.y - t.clientY;
+      if (!g.on) { const dx = g.x - t.clientX; if (Math.hypot(dx, d) < (g.form ? .5 : 7)) return; if (Math.abs(dx) > Math.abs(d) * 1.4) { if (!(hall && EX && Math.round(hand.v) >= 5 && hand.v > 4.99 && hand.v < 5.01 + EX && !g.form)) { g.dead = true; return; } g.side = root.lang === 'ar' ? -1 : 1; }
         if (g.form) { if (g.form.scrollTop > 1 || d > 0 || writing()) { g.dead = true; return; } }
-        const v = hand.v, m = Math.round(v), N = marks.length - 1; g.on = true; g.y = t.clientY; d = 0; hand.cut = null; g.v0 = v; g.rest = Math.abs(v - m) < .006; g.m = m; g.lo = Math.max(0, g.rest ? m - 1 : Math.floor(v)); g.hi = Math.min(N, g.rest ? m + 1 : Math.ceil(v)); g.wait = g.rest && waits(m); g.to = v; }
-      if (e.cancelable) e.preventDefault(); g.s.push([at_(e), t.clientY]); if (g.s.length > 12) g.s.shift();
-      const c = g.rest ? (d > 0 ? g.m : g.m - 1) : g.lo, f = d / ((PASS[Math.max(0, c)] || [.6])[0] * H); g.to = clamp(g.v0 + f, g.lo, g.hi); if (g.wait && f > 0) { g.to = g.m + .05 * (1 - Math.exp(-f * 5)); if (marks[g.m].s) marks[g.m].s.shot.hurry = true; } }; addEventListener('touchmove', e => moved(e, e.touches[0]), { passive: false });
+        const v = hand.v, m = Math.round(v), N = marks.length - 1; g.on = true; g.y = t.clientY; g.x = t.clientX; d = 0; hand.cut = null; g.v0 = v; g.rest = Math.abs(v - m) < .006; g.m = m; g.lo = Math.max(0, g.rest ? m - 1 : Math.floor(v)); g.hi = Math.min(N, g.rest ? m + 1 : Math.ceil(v)); g.wait = g.rest && waits(m); g.to = v; if (g.side) { g.lo = Math.max(5, g.lo); g.hi = Math.min(5 + EX, g.hi); g.s = [[at_(e), t.clientX * g.side]]; } }
+      if (e.cancelable) e.preventDefault(); g.s.push([at_(e), g.side ? t.clientX * g.side : t.clientY]); if (g.s.length > 12) g.s.shift();
+      const c = g.rest ? (d > 0 ? g.m : g.m - 1) : g.lo, f = d / (g.side ? W * .92 : (PASS[Math.max(0, c)] || [.6])[0] * H); g.to = clamp(g.v0 + f, g.lo, g.hi); if (g.wait && f > 0) { g.to = g.m + .05 * (1 - Math.exp(-f * 5)); if (marks[g.m].s) marks[g.m].s.shot.hurry = true; } }; addEventListener('touchmove', e => moved(e, e.touches[0]), { passive: false });
     const release = (vel, whole = 0) => { const g = hand.g; hand.g = null; if (!g || !g.on) return; const to = g.to, m = g.m, free = g.rest ? (to > m ? m : m - 1) === FREE : g.lo === FREE;
       if (free) { const go = Math.abs(vel) > .28 ? vel : Math.abs(whole) > .35 ? whole : 0; if (go && (go > 0 ? to > g.v0 : to < g.v0)) { hand.goal = go > 0 ? FREE + 1 : FREE; return; } } if (free) { let q = clamp(to + vel * 150 / (PASS[FREE][0] * H), FREE, FREE + 1); if (q > FREE + (to > g.v0 ? .84 : .96)) q = FREE + 1; else if (q < FREE + (to < g.v0 ? .16 : .05)) q = FREE; hand.goal = q; return; }      /* the silk stays where it is left */
       if (g.wait && to > m) hand.goal = m; else if (Math.abs(vel) > .22) hand.goal = g.rest ? (vel > 0 ? (to >= m - .002 ? g.hi : m) : (to <= m + .002 ? g.lo : m)) : vel > 0 ? g.hi : g.lo;
       else hand.goal = g.rest ? (to - m > .055 ? g.hi : to - m < -.055 ? g.lo : m) : to - g.lo > .5 ? g.hi : g.lo; };
-    addEventListener('touchend', e => { const g = hand.g; if (!g || e.touches.length) return; const n = at_(e), t = e.changedTouches[0], y = t.clientY; if (Math.abs(g.s[g.s.length - 1][1] - y) > 2) moved(e, t);      /* a busy phone may tell only where the finger came down and where it left */
-      const S = g.s, gap = n - S[S.length - 1][0], i = Math.min(S.findIndex(q => n - q[0] < 110), S.length - 2), a = S[i]; release(gap < 90 && a ? (a[1] - y) / Math.max(16, n - a[0]) : 0, gap < 150 ? (g.y0 - y) / Math.max(16, n - g.t0) : 0); }, L);
+    addEventListener('touchend', e => { const g = hand.g; if (!g || e.touches.length) return; const n = at_(e), t = e.changedTouches[0], y = g.side ? t.clientX * g.side : t.clientY; if (Math.abs(g.s[g.s.length - 1][1] - y) > 2) moved(e, t);      /* a busy phone may tell only where the finger came down and where it left */
+      const S = g.s, gap = n - S[S.length - 1][0], i = Math.min(S.findIndex(q => n - q[0] < 110), S.length - 2), a = S[i]; release(gap < 90 && a ? (a[1] - y) / Math.max(16, n - a[0]) : 0, gap < 150 ? ((g.side ? g.s[0][1] : g.y0) - y) / Math.max(16, n - g.t0) : 0); }, L);
     addEventListener('touchcancel', () => release(0), L);
     /* a mouse or a trackpad: one turn, however strong, asks for one moment; a hand that keeps turning gets the next one a moment after the picture has arrived. The curtain is the exception: there the turn draws the cloth itself, and it stays where it is left */
     let spun = -1e4, peak = 0, way = 0, idle = 0, sum = 0, used = false; const free_ = d => hand.v > FREE && hand.v < FREE + 1 || hand.goal > FREE && hand.goal < FREE + 1 || d > 0 && hand.goal === FREE && Math.abs(hand.v - FREE) < .02 || d < 0 && hand.goal === FREE + 1 && Math.abs(hand.v - FREE - 1) < .02;
@@ -463,8 +474,8 @@ const SHADERS = (() => {
   /* getting it: the room and the tower first, then the other pieces, then their views from along the walks */
   /* 'flat' and 'room' wait for the same thing on purpose: on a weak line both loaders are then busy with the room, and nothing less urgent takes its share of the line */
   let opened = null; const first_ = () => Promise.all([...shots.flat.words.map(paint), R ? opened || enterRoom() : place('flat')]); const enterRoom = () => { if (!R) return 0; const go_ = () => Promise.all([R.start(Math.min(W, H) <= 600), R.piece(0)]); return opened = go_().catch(() => sleep(1500).then(go_)).catch(() => { R.off = true; return Promise.all(WORKS.map(place)); }); }, piece_ = i => Promise.all([...shots[WORKS[i]].words.map(paint), R ? R.piece(i).catch(() => place(WORKS[i])) : place(WORKS[i])]);
-  const walks_ = async () => { if (!R) return; await opened; if (!R.open) return; R.walks = true; const i = clamp(Math.round(hand.v) - 2, 0, 2); R.near(i, Math.min(2, i + 1), hand.v < 6.5); return R.fetchAll(); };
-  if (R) { R.again = () => { enterRoom().then(yardly).then(() => Promise.all([R.piece(1), R.piece(2)])).then(walks_); };
+  const walks_ = async () => { if (!R) return; await opened; if (!R.open) return; R.walks = true; const i = clamp(Math.round(hand.v) - 2, 0, 2); R.near(i, Math.min(2, i + 1), hand.v < 6.5 + EX); return R.fetchAll(); };
+  if (R) { R.again = () => { enterRoom().then(yardly).then(() => Promise.all([R.piece(1), R.piece(2)])).then(walks_).then(() => hall && hall.ledge()); };
     R.canvas.addEventListener('webglcontextlost', () => setTimeout(() => { if (R.lost && !shots.yard.pics[0].on_) place('yard'); }, 1500)); }
   /* what the room shows now (null: it is not in use), and the picture that was last made of it */
   let scene = null, drawn = '';
@@ -483,6 +494,13 @@ const SHADERS = (() => {
     const b = shots.flat.box, lean = calm || finger ? null : [M.x * .055, -M.y * .022], z = v => Math.round(v * 5000), key = [scene.m, ...scene.day, ...scene.lamp, scene.off, scene.night, scene.windows, scene.soft, scene.slide, ...(lean || [])].map(z).join(); if (key === drawn && !R.dirty && was) { if (R.q < 1 && ++stood > 2) { inRoom_(1, 0); more = COPIES + MELT; } if (more <= 0) return; more--; } else { inRoom_(key === drawn ? R.q : ease, 0); stood = 0; more = COPIES; } drawn = key;
     const t0 = performance.now(); R.draw({ ...scene, W, H, box: [b.x, b.y, b.w, b.h], eye: EYES[kind === 'tall' ? 'tall' : 'wide'], lean, wide: kind === 'tall' ? 1 : 1.16 }); if (more > COPIES) R.over((more - COPIES) / MELT); R.cost = performance.now() - t0;
   }
+  /* the gallery (hall.js) in the same canvas. g: 1 the visitor is in it or leaving it, 2 he is coming in from the chair */
+  let hung = false, asked_ = -9; const unhang = () => { hung = false; hall.leave(); drawn = ''; };
+  function gallery(g, C, c, u, dt, real) {
+    const go = g === 1 && c === 5 && C === 5 + EX ? u : 0, come = g === 2 ? (u - DUSK) / (1 - DUSK) : 1, dark = hand.cut ? (hand.cut.t < 1 ? sm(hand.cut.t) : 1 - sm(clamp((hand.cut.t - 1) / 1.6))) : 0; if (!hung) { hung = true; drawn = ''; hall.again(); }
+    if (R && R.halls) { inRoom_(ease, 0); vis(R.canvas, 1 - ss(.46, .56, go)); } else { if (R) vis(R.canvas, 0); if (R && R.open && !R.lost && !R.off && now - asked_ > 2) { asked_ = now; hall.ledge(); } }
+    hall.show({ v: g === 2 ? 0 : go ? EX : hand.v - 5, come, go, dark, dt, now, lean: calm || finger ? null : [M.x * .10, -M.y * .03] });
+  }
   /* the hand has to feel an answer at once, so half of the camera's soft start is taken out again */
   const pace = (() => { const e = t => .5 * (.5 - .5 * Math.cos(Math.PI * t)) + .5 * t * t * t * (t * (6 * t - 15) + 10), T = [0]; for (let i = 1; i <= 200; i++) { let a = 0, b = 1; for (let k = 0; k < 22; k++) { const m = (a + b) / 2; e(m) < i / 200 ? a = m : b = m; } T.push(b); } return t => { const x = clamp(t) * 200, i = Math.min(199, Math.floor(x)); return mix(t, mix(T[i], T[i + 1], x - i), .5); }; })();
   /* the services: one is open at a time on an upright screen. The list is laid out once, and then only slides into its new place */
@@ -494,9 +512,9 @@ const SHADERS = (() => {
   const words = () => { const p = id => secs.find(s => s.id === id).pane, q = (id, x) => $(x, p(id)), l = $$('.first .ln', p('wheel')), L_ = 'letter', say = $$('.say', p(L_)), S = -1;
     WORDS = [[l[0], S, 0, 1, [0, .26]], [l[1], 0, [.10, .86], 1, [.03, .30]], [q('wheel', '.lead'), 0, [.52, 1], 1, [0, .24]], [q('wheel', '.btn'), 0, [.62, 1], 1, [0, .22]], [q('wheel', '.hint'), S, 0, 0, [0, .24]],
       ...WORKS.map((id, i) => [p(id), i + 1, [.86, .985], i + 2, [0, .20]]),
-      [q('fay', 'h2'), 4, [.66, .94], 5, [0, .26]], [q('fay', '.lead'), 4, [.72, .98], 5, [0, .25]], [q('fay', '.lead~p:not(.tag)'), 4, [.76, 1], 5, [0, .24]], [q('fay', '.btn'), 4, [.80, 1], 5, [0, .22]], [q('fay', '.tag'), 4, [.84, 1], 5, [0, .20]],
+      ...(hall ? [[q('hall', 'h2'), 4, [.74, .98], 5, [0, .24]], [q('hall', '.lead'), 4, [.82, 1], 5, [0, .22]], [q('hall', '.tag'), 4, [.86, 1], 5, [0, .20]]] : [[q('fay', 'h2'), 4, [.66, .94], 5, [0, .26]], [q('fay', '.lead'), 4, [.72, .98], 5, [0, .25]], [q('fay', '.lead~p:not(.tag)'), 4, [.76, 1], 5, [0, .24]], [q('fay', '.btn'), 4, [.80, 1], 5, [0, .22]], [q('fay', '.tag'), 4, [.84, 1], 5, [0, .20]]]),
       [q('silk', '.t1 h2'), 5, [.62, 1], 6, [0, .34]], [q('silk', '.t2 h2'), 6, [.30, .92], 7, [.02, .16]], [q('silk', '.t2 .lead'), 6, [.56, 1], 7, [.02, .14]],
-      [p('yard'), FREE, [0, .02], 11, [0, .24]],
+      [p('yard'), 7, [0, .02], 11, [0, .24]],
       [q(L_, '.who'), 11, [.54, .82], 13, [0, .34]], [$('.hush', say[0]), 11, [.66, .92], 12, [0, .26]], [$('.voice', say[0]), 11, [.74, 1], 12, [0, .32]], [$('.hush', say[1]), 12, [.30, .72], 13, [0, .26]], [$('.voice', say[1]), 12, [.46, 1], 13, [0, .32]],
       [q(L_, '.shake'), 13, [.34, .86], 14, [0, .40]], [q(L_, '.l h2'), 13, [.50, 1], 14, [0, .30]], [q(L_, '.poem'), 14, [.28, .36], 15, [0, .26]],
       [q('chess', 'h2'), 15, [.66, .96], 99], [q('chess', '.lead'), 15, [.74, 1], 99], [q('chess', '.btn'), 15, [.80, 1], 99]
@@ -537,9 +555,10 @@ const SHADERS = (() => {
     if (real) { const w = mix(IN_, 1, t), d = io(.46, 1, w), o = ss(.26, .40, u); set(io(0, 1, w) - 1, { o, day: [0, d * (1 - b)], lamp: [0, b], night: b ? .2 + .8 * b : .2 * (1 - d) }); return o; }
     const o = ss(.54, 1, u); scene = null; dim(B_.pics[0], 1 - b); dim(B_.pics[1], b); return o;
   }
+  const DUSK = .60;      /* here, in the dark, the room of the three pieces becomes the room of the gallery */
   function leave(A_, u) {
     const real = real_(2), t = clamp(u / .62); A_.t = 1; A_.seen = true; inRoom(A_, real); low(A_, 1 - ss(.04, .30, u)); word(A_, 1); dim(A_.words[1], 1 - ss(0, .16, u)); dim(A_.words[0], 0);
-    if (real) { const on = 1 - io(.05, .95, t), o = 1 - ss(.54, .64, u); set(2 + .365 * t ** 1.7, { o, lamp: [2, on], off: .9 * io(0, 1, t), night: .2 + .8 * on }); return o; }
+    if (real) { const on = 1 - io(.05, .95, t), o = hall ? 1 : 1 - ss(.54, .64, u); set(2 + .365 * t ** 1.7, { o, lamp: [2, on], off: .9 * io(0, 1, t), night: (.2 + .8 * on) * (hall ? 1 - ss(.34, .58, u) : 1) }); return hall ? +(u < DUSK) : o; }
     const o = 1 - ss(0, .46, u); scene = null; dim(A_.pics[1], 1); dim(A_.pics[0], 0); return o;
   }
   let owner = null, still_ = false, veil_ = 0, back_ = 0; const form_ = $('#start');
@@ -549,10 +568,10 @@ const SHADERS = (() => {
        beat: how often this screen asks for a picture. In a phone's battery saver that is 30 times a second, and then 33 ms is not slow */
     beat += clamp(real - beat, -.002, .0004);
     if (settled && !jobs.length && !(R && R.waiting)) { if (hand.v !== hand.goal || hand.g?.on || busy) slow = slow * .96 + (real > beat * 1.45 ? .04 : 0); if (slow > .5 && ease > .62 && now - eased > 2) { ease = Math.max(.62, ease * .82); slow = 0; eased = now; dirty = true; } }
-    const v = hand.v, N = marks.length - 1, c = Math.min(N - 1, Math.floor(v + 1e-4)); let u = v - c; if (u < .0008) u = 0; const A_ = marks[c].s, B_ = u ? marks[c + 1].s : null, a = A_, b = B_ && B_ !== A_ ? B_ : null, L_ = locate(sy), r = (p, q) => clamp((u - p) / (q - p)), cd = Math.min(.12, real);
-    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = root.classList.contains('opening') && !root.classList.contains('ready') ? false : !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === FREE && cloth && !lost && !calm && k > 0 && k < 1, past = c === N - 1 && u >= 1 || v >= N;
+    const v = hand.v, N = marks.length - 1, C = Math.min(N - 1, Math.floor(v + 1e-4)), c = C <= 5 ? C : C < 5 + EX ? 5 : C - EX; let u = v - C; if (u < .0008) u = 0; const A_ = marks[C].s, B_ = u ? marks[C + 1].s : null, a = A_, b = B_ && B_ !== A_ ? B_ : null, L_ = locate(sy), r = (p, q) => clamp((u - p) / (q - p)), cd = Math.min(.12, real);
+    where(L_); /* pictures are handed to the graphics chip while nothing moves, or a hand would feel it */ const quiet = root.classList.contains('opening') && !root.classList.contains('ready') ? false : !root.classList.contains('ready') || hand.rest > .12 && !hand.g?.on; if (quiet || hand.v < 1 || hand.hold) { const t = performance.now(); let n = 0; do { if (R && R.waiting) R.pump(); else if (jobs.length) jobs.shift()(); else break; } while (++n < 5 && performance.now() - t < 4); } const k = L_.k, curtain = c === 7 && cloth && !lost && !calm && k > 0 && k < 1, past = C === N - 1 && u >= 1 || v >= N;
     stage = curtain ? (k >= .5 ? b.i : a.i) : b && u > .5 ? b.i : a.i;
-    if (R && hand.v === hand.goal) { const i = clamp(a.i - 1, 0, 2), by = v < 6.5, at = i + (by ? 0 : 3); if (R.at_ !== at) { R.at_ = at; R.near(i, Math.min(2, i + 1), by); } }
+    if (R && hand.v === hand.goal) { const i = clamp(a.i - 1, 0, 2), by = v < 6.5 + EX, at = i + (by ? 0 : 3); if (R.at_ !== at) { R.at_ = at; R.near(i, Math.min(2, i + 1), by); } }
     let free_ = !root.classList.contains('ready') || calm ? 99 : hand.rest > .22 ? 1 : 0; const may = (need, up) => need || !up || free_-- > 0;      /* what lies ahead is unpacked one thing at a time, and only while nothing moves */
     for (const s of secs) { const h = s.shot, on = s === a || s === b, near = Math.abs(s.i - a.i) <= 1, kept = on || Math.abs(s.i - a.i) <= 2; if (h.s.two && !h.own) own(h); if (h.kept !== kept && may(on, kept)) { h.kept = kept; h.el.style.display = kept ? '' : 'none'; } if (h.on !== on) { h.on = on; dirty = true; if (!on) { h.hurry = false; if (h.s.two || s.id === 'yard') for (const x of s.beats) state(x.el, 'pre'); if (s.i > a.i) { h.t = h.read = h.top = 0; h.eve = 0; h.view = null; h.r = h.g = 0; h.lit = [0, 0, 0, 0]; } if (h.sh && h.sh.classList.contains('shade')) dim(h.sh, 0); } }
       /* the places next door are kept ready: there already, but too faint to see, so nothing has to be unpacked when the hand moves */
@@ -562,30 +581,30 @@ const SHADERS = (() => {
     if (v < N - .5 && form_.scrollTop) form_.scrollTop = 0;
     /* the ways: what goes dark and what comes up */
     const early = b && A.s.two && A.t < .9 && u < .07; if (early) stand(A, cd, true), op[1] = 0;      /* a hand that leaves before the lamp has come on: the piece stays, and hurries */
-    else if (b && !curtain) { if (c === 1) op[0] = 1 - ss(0, .34, u), op[1] = enter(B, u); else if (c === 2 || c === 3) [op[0], op[1]] = walk(A, B, u); else if (c === 4) op[0] = leave(A, u), op[1] = ss(.56, 1, u); else if (c === FREE) op[1] = cloth && !calm && k <= 0 ? 0 : sm(u); else op[0] = 1 - ss(0, .42, u), op[1] = ss(.52, 1, u); }
+    else if (b && !curtain) { if (c === 1) op[0] = 1 - ss(0, .34, u), op[1] = enter(B, u); else if (c === 2 || c === 3) [op[0], op[1]] = walk(A, B, u); else if (c === 4) op[0] = leave(A, u), op[1] = hall ? +(u >= DUSK) : ss(.56, 1, u); else if (c === 5 && hall) op[0] = u < .56 ? 1 : 0, op[1] = ss(.52, 1, u); else if (c === 7) op[1] = cloth && !calm && k <= 0 ? 0 : sm(u); else op[0] = 1 - ss(0, .42, u), op[1] = ss(.52, 1, u); }
     else if (A.s.two) stand(A, cd, !hand.g?.on && !hand.vel);
     for (const h of [A, B]) if (h) { const z = secs[h.n].i * 10; if (h.z_ !== z) h.el.style.zIndex = h.z_ = z; }
     const lit = (s, first) => { const h = s.shot, p = s === L_.s ? L_.p : first ? 1 : 0;
       if (h.s.two) return;
       if (s.id === 'fay') { if (first) h.read = (h.read || 0) + (u < .1 ? cd : 0); h.eve = calm ? 1 : clamp((h.eve || 0) + (first && h.read > 1.3 ? cd / 2.4 : 0)); h.m = ss(0, 1, h.eve); dim(h.pics[1], h.m); }
-      else if (s.id === 'yard') { const n = first ? c - 8 : 0, e = 1 - Math.exp(-cd * 3.4), here = first || k > .95 && c === FREE && !!b, q = first && !b ? sm(u) : 0, V0 = VIEW[here ? n : 0], V1 = VIEW[Math.min(3, (here ? n : 0) + (first && !b ? 1 : 0))], to = kind === 'tall' ? (here ? V0.map((x, i) => mix(x, V1[i], q)) : [1, .5, .5]) : [1, .5, .5], at = first && !b && u > .42 ? n + 1 : n; h.for_ = here ? (h.for_ || 0) + cd : 0; const g = calm ? 1 : 1 - Math.exp(-cd * (h.for_ > 1.6 ? 14 : 2.6));
+      else if (s.id === 'yard') { const n = first ? c - 8 : 0, e = 1 - Math.exp(-cd * 3.4), here = first || k > .95 && c === 7 && !!b, q = first && !b ? sm(u) : 0, V0 = VIEW[here ? n : 0], V1 = VIEW[Math.min(3, (here ? n : 0) + (first && !b ? 1 : 0))], to = kind === 'tall' ? (here ? V0.map((x, i) => mix(x, V1[i], q)) : [1, .5, .5]) : [1, .5, .5], at = first && !b && u > .42 ? n + 1 : n; h.for_ = here ? (h.for_ || 0) + cd : 0; const g = calm ? 1 : 1 - Math.exp(-cd * (h.for_ > 1.6 ? 14 : 2.6));
         h.lit = h.lit.map((x, i) => calm ? +(here && i <= at) : clamp(x + (here && i <= at ? cd / 1.05 : -cd / .45))); h.floor = catches(h.lit[3]); h.glow = (h.glow || [0, 0, 0, 0]).map((x, i) => x + ((at === 3 || i === at || kind !== 'tall' ? 1 : .20) - x) * (calm ? 1 : e)); h.view = kind === 'tall' ? (h.view || [1, .5, .5]).map((x, i) => x + (to[i] - x) * g) : null;
         h.burn = h.lit.map((x, i) => (i === 3 ? h.floor : catches(x)) * h.glow[i]); if (!h.gone) h.lamps.forEach((x, i) => dim(x, Math.max(.004, h.burn[i]))); services(at); }
-      else if (s.id !== 'letter') pose(h, p, cd, first || u > .55); };
-    lit(a, true); if (b) lit(b, false); if (!A.s.two) camera(A, a === L_.s ? L_.p : 1, 0); if (B && !B.s.two) camera(B, 0); { const w = A.s.two || !!B && B.s.two; if (w || !court_) develop(w); }
+      else if (s.id !== 'letter' && s.id !== 'hall') pose(h, p, cd, first || u > .55); };
+    lit(a, true); if (b) lit(b, false); if (!A.s.two) camera(A, a === L_.s ? L_.p : 1, 0); if (B && !B.s.two) camera(B, 0); { const w = A.s.two || !!B && B.s.two, g = hall && (A.id === 'hall' ? 1 : B && B.id === 'hall' && u >= DUSK ? 2 : 0); if (g) gallery(g, C, c, u, cd, real); else { if (hung) unhang(); if (w || !court_) develop(w); } }
     fade(A, op[0]); if (B) fade(B, op[1]);
     for (const [h, o] of [[A, op[0]], [B, op[1]]]) if (h && h.sh) dim(h.sh, curtain && h === B ? ss(.62, .95, k) : curtain && h.id === 'silk' ? 1 - ss(.35, .62, k) : o);
     /* the villa goes dark, one thread of its evening light stays, and the silk comes up out of it */
     { const t = c === 5 && b ? ss(.10, .30, u) * (1 - ss(.62, .84, u)) : 0; vis(thread, t); if (t) { const n = 24, g = sm(r(.08, .56)), loose_ = (1 - sm(r(.12, .64))) * .06 * H, p = []; for (let i = 0; i <= n; i++) { const x = i / n; p.push(`${((1 - x) * W).toFixed(1)} ${(H * .46 + (Math.sin(x * 5.2 + now * 1.2 + u * 3) * .7 + Math.sin(x * 11 - now * 1.5) * .3) * loose_ * Math.sin(Math.PI * Math.min(1, x * .9 + .05)) + Math.sin(x * 9 + now * 2) * .8).toFixed(1)}`); } const d = 'M' + p.join('L'); for (const e of thread.querySelectorAll('path')) { e.setAttribute('d', d); e.setAttribute('pathLength', 100); e.style.strokeDashoffset = (100 - g * 100).toFixed(1); } } }
     tint(false); dim(night, hand.cut ? (hand.cut.t < 1 ? sm(hand.cut.t) : 1 - sm(clamp((hand.cut.t - 1) / 1.6))) : 0);
     /* the words */
-    if (root.classList.contains('ready')) { say(c, u); for (const s of [a, b]) if (s) { if (s.shot.s.two) state(s.beats[0].el, s.shot.t >= .80 ? 'in' : 'pre'); else if (s.id === 'yard') for (const x of s.beats) state(x.el, s === a || c === FREE && (curtain ? k > .88 : u > .6) ? 'in' : 'pre'); else if (s.id === 'letter') for (const x of $$('.poem p', s.pane)) state(x, c === 15 || c === 14 && u > .34 ? 'in' : 'pre'); } if (a.id === 'silk' && c < FREE) for (const x of yard.beats) state(x.el, 'pre'); }
+    if (root.classList.contains('ready')) { say(c, u && !b && c === 5 ? 0 : u); for (const s of [a, b]) if (s) { if (s.shot.s.two) state(s.beats[0].el, s.shot.t >= .80 ? 'in' : 'pre'); else if (s.id === 'yard') for (const x of s.beats) state(x.el, s === a || c === 7 && (curtain ? k > .88 : u > .6) ? 'in' : 'pre'); else if (s.id === 'letter') for (const x of $$('.poem p', s.pane)) state(x, c === 15 || c === 14 && u > .34 ? 'in' : 'pre'); } if (a.id === 'silk' && c < 7) for (const x of yard.beats) state(x.el, 'pre'); }
     const day = h => h.t < .08; inked(c === 1 ? (u > .80 && day(B) ? 'dark' : 'light') : c === 2 || c === 3 ? (b ? u > .80 && day(B) : day(A)) ? 'dark' : 'light' : c === 4 ? (!b && day(A) ? 'dark' : 'light') : c === 11 ? (u > .74 ? 'dark' : 'light') : c > 11 && c < 15 || c === 15 && u < .26 ? 'dark' : 'light');
     /* the curtain uncovers the next place as far as the cloth has gone */
     let x = 0; if (curtain) { cloth.pose(k, now, fx.width / fx.height); let q = clamp((cloth.eL[3] + cloth.eR[3]) / 2 / (W / H)); if (Math.max(...cloth.eL) / (W / H) <= 0) q = 0; if (Math.min(...cloth.eR) / (W / H) >= 1) q = 1; x = Math.round(q * W); }
     if (curtain || yard.shot.x_) { const h = yard.shot; if (!curtain) x = 0; if (h.x_ !== x) { h.x_ = x; h.el.style.transform = x ? `translate3d(${x}px,0,0)` : 'none'; h.el.firstElementChild.style.transform = x ? `translate3d(${-x}px,0,0)` : ''; } }
     /* while the visitor rests on the last words before the silk falls, both canvases are already awake behind it, too faint to see: switched on at the first touch, they cost the first moments of the fall */
-    const wakes = c === FREE && k <= 0 && !calm && !lost && !!cloth && (owner === 'silk' || !u && hand.rest > .3);
+    const wakes = c === 7 && k <= 0 && !calm && !lost && !!cloth && (owner === 'silk' || !u && hand.rest > .3);
     { const y = yard.shot, h = A.id === 'yard' ? A : B && B.id === 'yard' ? B : null; if (wakes) { if (!court_) { y.view = kind === 'tall' ? [1, .5, .5] : null; y.burn = null; camera(y, 0); } courtyard(y, .004, 0); } else courtyard(h, h ? (h === A ? op[0] : op[1]) : 0, curtain && h ? x : 0); }
     if (!gl) return; if (calm) turn = 0; else { speed += ((day && now - liveAt > 1.5 ? .175 : 0) - speed) * (1 - Math.exp(-dt * .9)); turn = (turn + dt * speed) % (Math.PI * 200); }
     /* the moving layer belongs to one place at a time */
@@ -606,12 +625,13 @@ const SHADERS = (() => {
     requestAnimationFrame(frame); const real = Math.min(.3, (ms - last) / 1000 || .016), dt = Math.min(.05, real); last = ms; if (document.hidden || root.classList.contains('trying')) return; now += dt;     const e = 1 - Math.exp(-dt * 2.6); M.x += (M.tx - M.x) * e; M.y += (M.ty - M.y) * e; show(dt, real);
   }
   /* ---------- sound: made here, silent until asked ---------- */
-  const sound = { on: false, ctx: null, to(id) { if (!this.ctx) return; const t = this.ctx.currentTime, L = { wheel: [.20, 0], silk: [.03, .05], flat: [0, .05], ring: [0, .05], chair: [0, .05], fay: [.09, .03], yard: [.13, .03], letter: [.04, .035], chess: [0, .06], start: [0, .03] }[id] || [0, 0]; this.w.gain.setTargetAtTime(this.on ? L[0] : 0, t, 1.1); this.d.gain.setTargetAtTime(this.on ? L[1] : 0, t, 1.6); },
+  const sound = { on: false, ctx: null, to(id) { if (!this.ctx) return; const t = this.ctx.currentTime, L = { wheel: [.20, 0], silk: [.03, .05], flat: [0, .05], ring: [0, .05], chair: [0, .05], fay: [.09, .03], hall: [0, .05], yard: [.13, .03], letter: [.04, .035], chess: [0, .06], start: [0, .03] }[id] || [0, 0]; this.w.gain.setTargetAtTime(this.on ? L[0] : 0, t, 1.1); this.d.gain.setTargetAtTime(this.on ? L[1] : 0, t, 1.6); },
     toggle() { this.on = !this.on; if (!this.ctx) { const c = this.ctx = new (window.AudioContext || webkitAudioContext)(), len = c.sampleRate * 6, b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); let l = 0; for (let i = 0; i < len; i++) { l = (l + .035 * (Math.random() * 2 - 1)) / 1.02; x[i] = l * 3.2; } for (let i = 0; i < 8000; i++) x[i] = x[i] * i / 8000 + x[len - 8000 + i] * (1 - i / 8000);
         const s = c.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = 6 - 8000 / c.sampleRate; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 720; f.Q.value = .35; this.w = c.createGain(); this.w.gain.value = 0; s.connect(f).connect(this.w).connect(c.destination); s.start();
         const lf = c.createOscillator(), lg = c.createGain(); lf.frequency.value = .17; lg.gain.value = 260; lf.connect(lg).connect(f.frequency); lf.start(); this.d = c.createGain(); this.d.gain.value = 0; const lp = c.createBiquadFilter(); lp.frequency.value = 420; this.d.connect(lp).connect(c.destination); for (const q of [73.4, 110, 146.8, 220.5]) { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = q; g.gain.value = .28; o.connect(g).connect(this.d); o.start(); } }
       this.ctx.resume(); this.to(root.dataset.now); return this.on; } };
 
+  let like_ = () => go('start');
   /* ---------- page controls ---------- */
   const menu = $('#menu'), btn = $('#menuBtn'); const setMenu = o => { root.classList.toggle('menu', o); btn.setAttribute('aria-expanded', o); menu.inert = !o; if (o) $('a', menu).focus(); };
   btn.onclick = () => setMenu(!root.classList.contains('menu')); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) { setMenu(false); btn.focus(); } });
@@ -622,17 +642,17 @@ const SHADERS = (() => {
   const snd = $('#sound'); snd.onclick = () => { try { const o = sound.toggle(); snd.setAttribute('aria-pressed', o); } catch { snd.hidden = true; } };
   addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { M.tx = e.clientX / innerWidth * 2 - 1; M.ty = e.clientY / innerHeight * 2 - 1; } }, { passive: true });
   /* the sample website opens here, inside this page */
-  const box = $('#try'), ifr = $('iframe', box), shut = () => { box.close(); };
+  if ($('#tryBtn')) { const box = $('#try'), ifr = $('iframe', box), shut = () => { box.close(); };
   $('#tryBtn').onclick = () => { root.classList.add('trying'); box.showModal(); if (!ifr.src) { ifr.onload = () => box.classList.add('shown'); ifr.src = ifr.dataset.src; } };
-  $('#tryClose').onclick = shut; box.addEventListener('close', () => { root.classList.remove('trying'); dirty = true; $('#tryBtn').focus({ preventScroll: true }); }); box.addEventListener('click', e => { if (e.target === box) shut(); });
+  $('#tryClose').onclick = shut; box.addEventListener('close', () => { root.classList.remove('trying'); dirty = true; $('#tryBtn').focus({ preventScroll: true }); }); box.addEventListener('click', e => { if (e.target === box) shut(); }); } else $('#try')?.remove();
 
 
   /* the request for a call: three answers, written into one WhatsApp message */
   const call = $('#call'), wa = $('#wa');
   if (call && wa) {
-    const note = $('#note'), name = $('#f-project'), L = call.dataset;
+    const note = $('#note'), name = $('#f-project'), L = call.dataset; like_ = w => { call.like_ = w.label; if (w.field) for (const r of call.elements.field) if (r.value === w.field) r.checked = true; put(); go('start'); };      /* he has seen a website of the gallery and wants one like it: the message says which, and his trade is already chosen */
     const put = () => { const d = new FormData(call), row = (l, v) => v ? l + ' ' + v : '';
-      wa.href = wa.dataset.to + encodeURIComponent([L.hello, row(L.project, (d.get('project') || '').trim()), row(L.field, d.get('field')), row(L.time, d.get('time'))].filter(Boolean).join('\n')); };
+      wa.href = wa.dataset.to + encodeURIComponent([L.hello, row(L.project, (d.get('project') || '').trim()), row(L.field, d.get('field')), row(L.like || '', call.like_ && L.like ? call.like_ : ''), row(L.time, d.get('time'))].filter(Boolean).join('\n')); };
     for (const n of ['input', 'change']) call.addEventListener(n, () => { put(); if (name.value.trim()) note.textContent = ''; });
     call.addEventListener('submit', e => e.preventDefault()); put();
     addEventListener('resize', () => { if (document.activeElement === name) setTimeout(() => name.scrollIntoView({ block: 'center' }), 60); });      /* a keyboard that opens never hides the box being written in */
@@ -645,8 +665,8 @@ const SHADERS = (() => {
   if (gl) {
     fx.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; day = dusk = false; cloth = null; root.classList.remove('live'); fx.style.visibility = 'hidden'; fx.on_ = 0; });
     fx.addEventListener('webglcontextrestored', () => { gen++; for (const k in tex) delete tex[k]; for (const k in prog) delete prog[k]; initGL(); soft.reset(); lost = false; dirty = true;
-      wheelLive(); wheelDusk(); water('fay'); water('yard'); load('king'); dark(); if (clothData) hang(); });
+      wheelLive(); wheelDusk(); if (!hall) water('fay'); water('yard'); load('king'); dark(); if (clothData) hang(); });
   }
-  window.__stage = { secs, shots, tex, locate, get L() { return locate(sy); }, get sy() { return sy; }, get marks() { return marks; }, get stage() { return stage; }, room: R, get kind() { return kind; }, get live() { return day; }, get cloth() { return cloth; }, get jobs() { return jobs.length; }, pump() { if (jobs.length) jobs.shift()(); }, get loaded() { return !!(shots.chess.pics[0].on_) && (!gl || tex.king !== undefined && !Object.values(tex).includes(null)); }, gl, set turn(v) { turn = v; dirty = true; }, get turn() { return turn; }, set speed(v) { speed = v; }, jump(y) { hand.set(vOf(y)); scrollTo(0, y); sy = y; dirty = true; }, hand, get v() { return hand.v; }, now(v) { now = v; dirty = true; },
+  window.__stage = { secs, shots, tex, locate, get L() { return locate(sy); }, get sy() { return sy; }, get marks() { return marks; }, get stage() { return stage; }, room: R, get kind() { return kind; }, hall, get EX() { return EX; }, get live() { return day; }, get cloth() { return cloth; }, get jobs() { return jobs.length; }, pump() { if (jobs.length) jobs.shift()(); }, get loaded() { return !!(shots.chess.pics[0].on_) && (!gl || tex.king !== undefined && !Object.values(tex).includes(null)); }, gl, set turn(v) { turn = v; dirty = true; }, get turn() { return turn; }, set speed(v) { speed = v; }, jump(y) { hand.set(vOf(y)); scrollTo(0, y); sy = y; dirty = true; }, hand, get v() { return hand.v; }, now(v) { now = v; dirty = true; },
     get part() { return { SILK, COURT, fx: fxQ, room: R && R.q, ease, beat }; }, paint(id, k) { on_(fxQ); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); now += .016; turn += .003; if (id === 'curtain') { cloth.pose(k, now, fx.width / fx.height); pass('shade', null, {}, u => { gl.uniform1fv(u.eL, cloth.eL); gl.uniform1fv(u.eR, cloth.eR); gl.uniform1f(u.asp, W / H); }); cloth.draw(W / H, DYE); } else { camera(shots[id], k); moving(shots[id], 1); } soft.end(); dirty = true; } };
 })();

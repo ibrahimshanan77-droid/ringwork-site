@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصور موقع: رودوس للعقارات، مشروع دمر</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1417">
+<link rel="preload" href="fonts/tajawal-arabic-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css"><link rel="modulepreload" href="main.js"><link rel="modulepreload" href="kit.js"><link rel="modulepreload" href="scene.js"><link rel="modulepreload" href="windows.js">
+</head>
+<body>
+<p class="concept">تصور من <a href="https://ringwork.co/sy" target="_blank" rel="noopener">رينغ وورك</a> لرودوس للعقارات، ليس الموقع الرسمي</p>
+<header class="top" id="hd">
+  <a class="brand" href="#top"><b>رودوس</b><span>للعقارات</span></a>
+  <nav aria-label="أقسام الصفحة"><a href="#pay">احسب دفعتك</a><a href="#in">شو في بالمشروع</a><a href="#stone">حجر الواجهة</a><a href="#where">الموقع</a></nav>
+  <a class="btn sm" href="https://wa.me/963930379594" target="_blank" rel="noopener">واتساب</a>
+</header>
+<main id="top">
+  <section class="film" id="film" aria-label="البناء من الورشة للتسليم، والدفع شباك شباك">
+    <div class="stick view">
+      <div class="world" id="world" aria-hidden="true"><picture class="v" id="v-day"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/view-day-p.webp"><img src="img/view-day-l.webp" srcset="img/view-day-m.webp 1500w, img/view-day-l.webp 2400w" sizes="100vw" decoding="async" alt="" fetchpriority="high"></picture><picture class="v" id="v-dusk"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/view-dusk-p.webp"><img src="img/view-dusk-l.webp" srcset="img/view-dusk-m.webp 1500w, img/view-dusk-l.webp 2400w" sizes="100vw" decoding="async" alt=""></picture><picture class="v" id="v-night"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/view-night-p.webp"><img src="img/view-night-l.webp" srcset="img/view-night-m.webp 1500w, img/view-night-l.webp 2400w" sizes="100vw" decoding="async" alt=""></picture></div>
+      <p class="word" id="w40" aria-hidden="true"><span id="pct">40%</span></p><p class="word ar" id="wnow" aria-hidden="true">هلق</p><p class="word ar" id="wtom" aria-hidden="true">بكرا</p>
+      <div class="set" id="set">
+        <div class="pic" id="raw"><picture><source media="(max-width:900px) and (orientation:portrait)" srcset="img/raw-m.webp"><img src="img/raw-l.webp" srcset="img/raw-m.webp 960w, img/raw-l.webp 1520w" sizes="(max-width:900px) 85vw, 45vw" width="1520" height="1900" decoding="async" alt="البناء هيكل بيتون مع سقالات"></picture></div>
+        <div class="up" id="day"><div class="inn"><picture><source media="(max-width:900px) and (orientation:portrait)" srcset="img/day-m.webp"><img src="img/day-l.webp" srcset="img/day-m.webp 960w, img/day-l.webp 1520w" sizes="(max-width:900px) 85vw, 45vw" width="1520" height="1900" decoding="async" alt="تصور للبناء بعد التسليم: واجهة حجر أبلق وبلكونات زجاج بتلف حوالين البناء، ووراه جبل قاسيون" fetchpriority="high"></picture></div></div>
+        <div class="pic" id="dusk"><picture><source media="(max-width:900px) and (orientation:portrait)" srcset="img/dusk-m.webp"><img src="img/dusk-l.webp" srcset="img/dusk-m.webp 960w, img/dusk-l.webp 1520w" sizes="(max-width:900px) 85vw, 45vw" width="1520" height="1900" decoding="async" alt="البناء وقت الغروب"></picture></div>
+        <div class="pic" id="dark"><picture><source media="(max-width:900px) and (orientation:portrait)" srcset="img/dark-m.webp"><img src="img/dark-l.webp" srcset="img/dark-m.webp 960w, img/dark-l.webp 1520w" sizes="(max-width:900px) 85vw, 45vw" width="1520" height="1900" decoding="async" alt="البناء بالليل"></picture></div>
+        <canvas id="lit" aria-hidden="true"></canvas>
+      </div>
+      <div class="world" id="front" aria-hidden="true"><picture class="v" id="f-day"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/front-day-p.webp"><img src="img/front-day-l.webp" decoding="async" alt=""></picture><picture class="v" id="f-dusk"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/front-dusk-p.webp"><img src="img/front-dusk-l.webp" decoding="async" alt=""></picture><picture class="v" id="f-night"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/front-night-p.webp"><img src="img/front-night-l.webp" decoding="async" alt=""></picture></div>
+      <div class="panel" id="panel"><i class="pb" id="pb"></i>
+        <div class="say" data-s="0"><h1>شقتك بمشروع دمر، بدفعة أولى <span class="num">40%</span> والباقي تقسيط.</h1><p>بناء قيد الإنشاء، 10 دقايق عن ساحة الأمويين. مسبح، نادي رياضي، موقف سيارات، ومصاعد على الطاقة البديلة.</p><div class="cta"><a class="btn big" href="#ask">اسأل عن الشقق المتاحة</a><a class="btn big line" href="#pay">احسب دفعتك</a></div></div>
+        <div class="say" data-s="1"><h2>هيك البناء هلق</h2><p>قيد الإنشاء بمشروع دمر. كمل نزول، وشوفه وهو عم يكمل.</p></div>
+        <div class="say" data-s="2"><h2>وهيك بيصير وقت التسليم</h2><p>واجهة حجر، وبلكونات بتلف حوالين البناء. الشكل تصور، وبيتبدل بتصميم الشركة.</p></div>
+        <div class="say" data-s="3"><h2>10 دقايق عن ساحة الأمويين</h2><p>بتطلع من الشغل، وبتلحق الغروب عالبلكون.</p></div>
+        <div class="say" data-s="4"><h2>كل شباك 1% من سعر شقتك</h2><p id="live">أول 40 شباك هم الدفعة الأولى.</p><p class="eg">مثال على تقسيط <span class="num">24</span> شهر.</p></div>
+        <div class="say" data-s="5"><h2>صار البيت كله إلك</h2><div class="cta"><a class="btn big" href="#pay">احسبها على سعرك</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pay" id="pay">
+    <div class="wrap">
+      <div class="calc">
+        <h2>احسبها على سعرك</h2>
+        <label for="p-price">سعر الشقة يلي ببالك<span class="in"><input id="p-price" name="p-price" inputmode="numeric" autocomplete="off" value="60,000"><i>دولار</i></span></label>
+        <div class="terms" role="group" aria-label="مدة التقسيط"><span>على كم شهر؟</span><button type="button" data-m="12" aria-pressed="false">12</button><button type="button" data-m="24" aria-pressed="true">24</button><button type="button" data-m="36" aria-pressed="false">36</button><button type="button" data-m="48" aria-pressed="false">48</button></div>
+        <dl><div><dt>الدفعة الأولى</dt><dd><b class="num" id="o-first"></b><i>دولار</i></dd></div><div><dt>كل شهر</dt><dd><b class="num" id="o-month"></b><i>دولار</i></dd></div></dl>
+        <a class="btn big" id="pay-wa" href="https://wa.me/963930379594" target="_blank" rel="noopener">ابعت هالحسبة لرودوس</a>
+        <p class="fine">حسبة تقريبية لتاخد فكرة. السعر ومدة التقسيط بيحددهم عقد الشركة.</p>
+      </div>
+      <div class="tower"><div class="shot"><div class="view">
+        <div class="world" aria-hidden="true"><img class="only" src="img/view-night-p.webp" width="1180" height="1755" loading="lazy" decoding="async" alt=""></div>
+        <div class="set"><div class="pic"><img src="img/dark-l.webp" srcset="img/dark-m.webp 960w, img/dark-l.webp 1520w" sizes="(max-width:900px) 80vw, 36vw" width="1520" height="1900" loading="lazy" decoding="async" alt="البناء بالليل، وكل شباك ضاوي هو جزء مدفوع من الشقة"></div><canvas id="lit2" aria-hidden="true"></canvas></div>
+        <div class="world" aria-hidden="true"><img class="low" src="img/front-night-p.webp" width="1180" height="396" loading="lazy" decoding="async" alt=""></div></div></div>
+        <p class="cap"><span id="w-cap">بعد الدفعة الأولى</span><b class="num" id="w-n">40%</b></p><input type="range" id="p-at" name="p-at" min="0" max="24" value="0" aria-label="بعد كم شهر"><p class="drag">اسحب النقطة، وشوف كم شباك صار إلك بعد كل شهر.</p></div>
+    </div>
+  </section>
+
+  <section class="inside" id="in" aria-label="شو في غير الشقة">
+    <div class="stick">
+      <picture class="roof" id="roof"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/roof-p.webp"><img src="img/roof-l.webp" srcset="img/roof-m.webp 1200w, img/roof-l.webp 1800w" sizes="100vw" width="1800" height="1110" loading="lazy" decoding="async" alt="ألواح طاقة شمسية على السطح، وقدامها جبل قاسيون"></picture>
+      <div class="lift" id="lift">
+        <div class="hole" id="hole"><div class="fl"><img src="img/park-l.webp" srcset="img/park-m.webp 640w, img/park-l.webp 1000w" sizes="(max-width:900px) 72vw, 38vw" width="1000" height="1468" loading="lazy" decoding="async" alt="موقف سيارات تحت البناء"></div><div class="fl"><img src="img/pool-l.webp" srcset="img/pool-m.webp 640w, img/pool-l.webp 1000w" sizes="(max-width:900px) 72vw, 38vw" width="1000" height="1468" loading="lazy" decoding="async" alt="مسبح قدام بناء سكني"></div><div class="fl"><img src="img/gym-l.webp" srcset="img/gym-m.webp 640w, img/gym-l.webp 1000w" sizes="(max-width:900px) 72vw, 38vw" width="1000" height="1468" loading="lazy" decoding="async" alt="نادي رياضي بشبابيك كبيرة"></div>
+          <i class="gap" id="gap"></i><img class="door" id="dr" src="img/door-r-l.webp" srcset="img/door-r-m.webp 400w, img/door-r-l.webp 407w" sizes="19vw" loading="lazy" decoding="async" alt=""><img class="door" id="dl" src="img/door-l-l.webp" srcset="img/door-l-m.webp 400w, img/door-l-l.webp 407w" sizes="19vw" loading="lazy" decoding="async" alt=""></div>
+        <picture class="cab"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/cab-p.webp"><img src="img/cab-l.webp" loading="lazy" decoding="async" alt=""></picture>
+      </div>
+      <i class="shade"></i><i class="shade end" id="shade"></i>
+      <h2 class="t0" id="t0">شو في غير الشقة؟</h2>
+      <ol id="perks">
+        <li><h3>موقف سيارات</h3><p>مكان لسيارتك ضمن المشروع.</p></li>
+        <li><h3>مسبح</h3><p>ضمن المشروع، للسكان.</p></li>
+        <li><h3>نادي رياضي</h3><p>بتتمرن وإنت بالبناء.</p></li>
+        <li class="last"><h3>مصاعد ما بتوقف</h3><p>شغالة على الطاقة البديلة، مو معتمدة بس على كهربا الشبكة.</p><a class="btn big" id="plans" href="https://wa.me/963930379594" target="_blank" rel="noopener">بدي شوف المخططات</a></li>
+      </ol>
+      <div class="keys" id="keys" role="group" aria-label="وقفات المصعد"><button type="button" data-go="3" aria-label="السطح والطاقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V2.500M12 14.500V13M17 9h1.500M5.500 9H7M15.600 5.400l1-1M7.400 5.400l-1-1M15 9a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM5.500 17h13l2 4.500h-17zM12 17v4.500"/></svg></button><button type="button" data-go="2" aria-label="النادي الرياضي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7v10M4.500 9v6M17 7v10M19.500 9v6M7 12h10M2.500 12h2M19.500 12h2"/></svg></button><button type="button" data-go="1" aria-label="المسبح"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c1.500 1.300 3 1.300 4.500 0s3-1.300 4.500 0 3 1.300 4.500 0 3-1.300 4.500 0M3 19c1.500 1.300 3 1.300 4.500 0s3-1.300 4.500 0 3 1.300 4.500 0 3-1.300 4.500 0M8 13V6.500A2 2 0 0 1 12 6M15 13V6.500A2 2 0 0 1 19 6M8 9.500h7"/></svg></button><button type="button" data-go="0" aria-label="موقف السيارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.2l1.7-4.6A2 2 0 0 1 7.6 7h8.8a2 2 0 0 1 1.9 1.2L20 12.800V16M4 12.500h16M4 16h16v2.500h-2.500V16M6.500 18.500H4V16M7.500 14.300h.01M16.500 14.300h.01"/></svg></button></div>
+      <p class="ph">الصور للتوضيح، وبتتبدل بصور المشروع.</p>
+    </div>
+  </section>
+
+  <section class="stone" id="stone">
+    <div class="face"><img data-s="white" src="img/stone-white-l.webp" srcset="img/stone-white-m.webp 680w, img/stone-white-l.webp 1120w" sizes="(max-width:900px) 100vw, 58vw" width="1120" height="1400" loading="lazy" decoding="async" alt="الواجهة بحجر أبيض"><img data-s="beige" src="img/stone-beige-l.webp" srcset="img/stone-beige-m.webp 680w, img/stone-beige-l.webp 1120w" sizes="(max-width:900px) 100vw, 58vw" width="1120" height="1400" loading="lazy" decoding="async" alt="الواجهة بحجر بيج"><img class="on" data-s="ablaq" src="img/stone-ablaq-l.webp" srcset="img/stone-ablaq-m.webp 680w, img/stone-ablaq-l.webp 1120w" sizes="(max-width:900px) 100vw, 58vw" width="1120" height="1400" loading="lazy" decoding="async" alt="الواجهة بالحجر الأبلق الشامي"></div>
+    <div class="vote">
+      <h2>أي حجر أحلى للواجهة؟</h2>
+      <p>الشركة سألت متابعينها عن إكساء الحجر. جرب الثلاثة على البناء، وابعت رأيك.</p>
+      <div class="tiles" role="group" aria-label="نوع الحجر">
+        <button type="button" data-s="ablaq" data-n="الأبلق الشامي" aria-pressed="true"><img src="img/tile-ablaq-480.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><b>أبلق شامي</b><span>أبيض مع صفوف سودا، مثل بيوت الشام القديمة</span></button>
+        <button type="button" data-s="white" data-n="الحجر الأبيض" aria-pressed="false"><img src="img/tile-white-480.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><b>أبيض</b><span>قطع كبيرة وملساء</span></button>
+        <button type="button" data-s="beige" data-n="الحجر البيج" aria-pressed="false"><img src="img/tile-beige-480.webp" width="480" height="320" loading="lazy" decoding="async" alt=""><b>بيج</b><span>خشن بخطوط أفقية</span></button>
+      </div>
+      <a class="btn big" id="vote-wa" href="https://wa.me/963930379594" target="_blank" rel="noopener">صوت للأبلق الشامي على واتساب</a>
+    </div>
+  </section>
+
+  <section class="where" id="where">
+    <div class="map"><div class="mi"><img src="img/map-2000.webp" srcset="img/map-1100.webp 1100w, img/map-2000.webp 2000w, img/map-2400.webp 2400w" sizes="(max-width:900px) 150vw, 100vw" width="2000" height="1500" loading="lazy" decoding="async" alt="خريطة دمشق بين مشروع دمر وساحة الأمويين">
+      <span class="lb" style="left:59%;top:33%">جبل قاسيون</span><span class="lb" style="left:21%;top:26%">دمر</span><span class="lb" style="left:33%;top:81%">المزة</span><span class="lb" style="left:84%;top:59%">ساروجة</span><span class="lb" style="left:47%;top:62.5%">الربوة</span><span class="lb" style="left:84%;top:24%">ركن الدين</span>
+      <span class="sq" style="left:63.1%;top:64%"><b>ساحة الأمويين</b></span><span class="pin" style="left:29%;top:42.7%"><b>مشروع دمر</b></span></div></div>
+    <div class="wrap info">
+      <div><h2>10 دقايق بالسيارة عن ساحة الأمويين</h2><p class="fine">النقطة على منطقة مشروع دمر. عنوان البناء بالضبط بينضاف من الشركة.</p><p class="credit">الخريطة مرسومة من بيانات <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمي OpenStreetMap</a></p></div>
+      <a class="btn big" href="https://www.google.com/maps/search/?api=1&amp;query=33.5277036,36.2263439" target="_blank" rel="noopener">افتح المنطقة بخرائط غوغل</a>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <div><h2>اسأل عن الشقق المتاحة هلق</h2><p>اختار، واكتب اسمك، ومنفتحلك رسالة جاهزة على واتساب رودوس.</p><p class="tel">أو اتصل مباشرة<a class="num" href="tel:+963930379594">0930 379 594</a></p></div>
+      <form id="buy" novalidate>
+        <fieldset><legend>بدك الشقة لـ</legend><div class="opt"><label><input type="radio" id="b-u1" name="b-use" value="للسكن" checked><span>السكن</span></label><label><input type="radio" id="b-u2" name="b-use" value="للاستثمار"><span>الاستثمار</span></label></div></fieldset>
+        <fieldset><legend>وينك هلق؟</legend><div class="opt"><label><input type="radio" id="b-p1" name="b-place" value="بالشام" checked><span>بالشام</span></label><label><input type="radio" id="b-p2" name="b-place" value="بمحافظة تانية"><span>محافظة تانية</span></label><label><input type="radio" id="b-p3" name="b-place" value="برا سوريا"><span>برا سوريا</span></label></div></fieldset>
+        <label class="f" for="b-name">اسمك<input id="b-name" name="b-name" autocomplete="name"></label>
+        <button class="btn big" type="submit">ابعت على واتساب</button>
+        <p class="msg" id="buy-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><p class="line">لدمشق سبعة أبواب، والثامن باب بيتك.</p><p class="fine">تصميم وتنفيذ <a href="https://ringwork.co/sy" target="_blank" rel="noopener">رينغ وورك</a>. هذا تصور لعرضه على الشركة، وليس موقعها الرسمي.</p><p class="fine cr">البناء والمصعد تصميم ثلاثي الأبعاد للتوضيح. المنظر وراه صورة حقيقية لجبل قاسيون من وسط الشام، مو من موقع المشروع: تصوير Frank Kidner، مجموعة Dumbarton Oaks، برخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>، مع تعديل السما والإضاءة. صور المسبح والنادي والموقف من <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p></footer>
+<script type="module" src="main.js"></script>
+
+</body>
+</html>

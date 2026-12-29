@@ -69,9 +69,47 @@ window.Room = (canvas, base) => {
       /* the stone keeps its grain when the camera comes near */
       c*=1.+(texture(P,u*vec2(3.1,6.7)).r-.5)*1.5*step(.02,u.y);
       o=vec4(c+grain()*(1.6/255.),1.);}`;
+  /* the gallery (hall.js): one long ledge of the same limestone, with the wall behind it. Nothing of it is a picture: for every pixel of the screen this works out where on the wall or the stone it lies, and how much of each light arrives there.
+     The lamps are the lamps of the 3D room, in numbers (they were laid over its pictures and fit to within a few hundredths). The light of a screen on the stone in front of it follows its film.
+     Units as above, only z = 0 is the top of the ledge and y = 0 the middle of the phones. ph: is there a phone (x), light on its left and right edge (y, z), how far the light has climbed it (w); g: three bands of light of each screen, from its foot to its head */
+  const LATER = { hall: `uniform sampler2D S,P;uniform vec4 at,eye,pool;uniform vec2 set,beam,fall,shine;uniform vec3 cL,cK,cA,cR;uniform vec4 ph[8];uniform vec3 g[24];
+    const float T=.104,YW=1.55,YF=-.62,YB=.62,GY=.066,FR=484./752.,TF=490./752.,TB=624./752.,TH=128./752.;const vec3 AX=vec3(.06220,.63894,-.76673),KD=vec3(.58390,.49190,-.64583),PLASTER=vec3(.46,.355,.265);
+    float lamp(vec2 p,float X){vec3 v=vec3((p.x-X)/beam.x+.45,5.65,p.y-beam.y-8.2);float r=dot(v,v),q=sqrt(r),c=dot(v,AX)/q;return 227.97*c*smoothstep(.97630,1.,c)*v.y/(r*q);}
+    float pools(vec2 p){float l=0.;if(pool.y>.001)l+=lamp(p,pool.x)*pool.y;if(pool.w>.001)l+=lamp(p,pool.z)*pool.w;return l;}
+    float side(vec3 p,bool top){vec3 v=p-vec3(set.x-3.1,-3.4,3.4);float r=dot(v,v),q=sqrt(r);return 15.2*max(dot(v,KD),0.)/q*(top?-v.z:v.y)/(q*r);}
+    float rr(vec2 p,vec2 h,float r){vec2 d=abs(p)-h+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+    float G(float a,float l,float r,float z){float q=sqrt(a*a+z*z);return a/q*(atan(r/q)-atan(l/q))*.159155;}
+    vec4 there(float j){int i=int(floor(j-set.y+.5));return i<0||i>7?vec4(0.):ph[i];}
+    /* which of the four blocks this is, turned round or not, and where on it */
+    vec3 stone(float x,float v,vec2 d){float b=x/eye.w,j=floor(b+.5),m=mod(j,8.),t=m>3.5?-1.:1.;return pow(textureGrad(S,vec2((mod(m,4.)+.5+(b-j)*t)*.25,v),vec2(d.x*t,0.),vec2(0.,d.y)).rgb,vec3(2.2));}
+    void main(){vec2 q=vec2(at.x+w.x*at.z,at.y-w.y*at.w),px=vec2(abs(dFdx(w.x))*at.z,abs(dFdy(w.y))*at.w),k=(q-eye.xy)/eye.z;float D=eye.z,J=eye.w,D0=D+T*.5,y=q.y<eye.y?D*eye.y/(eye.y-q.y)-D0:1e5,low=mix(1.,.10,smoothstep(fall.x,fall.y,q.y));vec3 c;
+      if(y>YB){vec2 p=eye.xy+k*(D0+YW);c=PLASTER*(1.+(texture(P,p*.5147).r-.5)*.625)*pools(p)*cL+vec3(.0064,.0078,.0106)*cA;}
+      else if(y<YF){float d=D0+YF;vec2 p=eye.xy+k*d;vec3 s=stone(p.x,clamp(-p.y/1.2,.002,.998)*FR,vec2(px.x*d/D/J*.25,px.y*d/D/1.2*FR));c=s*(side(vec3(p.x,YF,p.y),false)*cK+vec3(.0225,.0303,.0436)*cA)*low;}
+      else{float d=D0+y,x=eye.x+k.x*d,j=floor(x/J+.5),a=-T*.5-y;vec2 dg=vec2(px.x*d/D/J*.25,px.y*d*d/(D*eye.y)/.554*TH);bool fore=y<-GY,hind=y>GY;
+        vec3 s=stone(x,fore?TF+(-GY-y)/.554*TH:hind?TB+(YB-y)/.554*TH:.02,dg);float open_=1.,dark=1.;
+        /* what the stone mirrors, faintly and blurred: the light of the screens, and the wall between two phones */
+        vec2 m=vec2(x+a*k.x,a*eye.y/d);float far=(YW-y),blur=.03+.32*max(a,0.);vec3 glow=vec3(0.),mir=vec3(0.);
+        for(float i=-1.;i<1.5;i++){vec4 h=there(j+i);if(h.x<.5)continue;float X=(j+i)*J;int n=int(floor(j+i-set.y+.5))*3;
+          if(fore){open_*=1.-(1.-smoothstep(-blur,blur,rr(m-vec2(X,.981),vec2(.491,1.011),.152)));float l=X-.446-x,r=X+.446-x,A=G(a,l,r,.049),B=G(a,l,r,.55),C=G(a,l,r,1.2),E=G(a,l,r,1.98);glow+=(A-B)*g[n]+(B-C)*g[n+1]+(C-E)*g[n+2];mir+=g[n]*(1.-smoothstep(-blur,blur,rr(m-vec2(X,1.015),vec2(.446,.966),.107)));}
+          else{float z=abs(x-1.19*y-X);dark*=smoothstep(-.06-.3*max(y,0.),.06+.3*max(y,0.),z-.491);}}
+        float wall=pools(vec2(x+far*k.x,far*eye.y/d));float key=side(vec3(x,y,0.),true);vec3 back=PLASTER*wall*cL*mix(vec3(1.),s*1.9,.5);
+        if(fore)c=s*(key*cK+vec3(.0110,.0140,.0190)*cA+3.45*glow)+3.45*shine.x*mir+back*(.012+shine.y*open_)*2.2;
+        else if(hind)c=s*(key*cK*dark+vec3(.0110,.0140,.0190)*cA)+back*(.17+.35*y/YB)*2.2;
+        else{float u=(y+GY)/(2.*GY);c=vec3(.50,.40,.30)*(key*cK*dark*mix(.10,.72,u*u)+vec3(.006)*cA)+back*.10*u;}
+        c*=low;}
+      /* the side of a phone that can be seen from here */
+      {float j=floor(q.x/J+.5);vec4 h=there(j);if(h.x>.5&&q.y>-.004){vec2 o=vec2(j*J,.981),H=vec2(.491,1.011);float f=rr(q-o,H,.152),b=rr(eye.xy+k*(D+T)-o,H,.152),e=max(px.x,px.y);
+        if(f>-e*2.&&b<e){float t=clamp(f/max(f-b,1e-4),0.,1.),r=q.x>o.x?h.z:h.y,u=q.y/2.,l=smoothstep(h.w+.01,h.w-.22,u)+1.7*exp(-pow((u-h.w+.07)/.055,2.))*step(h.w,1.24)*step(.001,h.w);
+          c=mix(c,cR*r*l*(.16+.55*exp(-pow((t-.12)/.16,2.))+.75*smoothstep(.55,1.,t))*(.35+.65*smoothstep(0.,.5,u))+vec3(.010,.007,.005)*cA,smoothstep(e,-e*.2,b));}}}
+      o=vec4(shown(c),1.);}` };
   const prog = {}; let buf, lost = false;
-  const compile = n => { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('room ' + n + ': ' + gl.getShaderInfoLog(x)); return x; }, o = gl.createProgram(); gl.attachShader(o, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(o, sh(gl.FRAGMENT_SHADER, HEAD + FS[n])); gl.bindAttribLocation(o, 0, 'p'); gl.linkProgram(o);
-    const u = {}; for (let i = 0, c = gl.getProgramParameter(o, gl.ACTIVE_UNIFORMS), s = 0; i < c; i++) { const a = gl.getActiveUniform(o, i), k = a.name.replace('[0]', ''); u[k] = gl.getUniformLocation(o, k); if (a.type === gl.SAMPLER_2D || a.type === gl.SAMPLER_3D) { (o.units ||= {})[k] = s++; } } return prog[n] = { o, u, units: o.units, set: false }; };
+  const compile = n => { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error('room ' + n + ': ' + gl.getShaderInfoLog(x)); return x; }, o = gl.createProgram(); gl.attachShader(o, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(o, sh(gl.FRAGMENT_SHADER, HEAD + FS[n])); gl.bindAttribLocation(o, 0, 'p'); gl.linkProgram(o); return prog[n] = known(o); };
+  const known = o => { const u = {}; for (let i = 0, c = gl.getProgramParameter(o, gl.ACTIVE_UNIFORMS), s = 0; i < c; i++) { const a = gl.getActiveUniform(o, i), k = a.name.replace('[0]', ''); u[k] = gl.getUniformLocation(o, k); if (a.type === gl.SAMPLER_2D || a.type === gl.SAMPLER_3D) { (o.units ||= {})[k] = s++; } } return { o, u, units: o.units, set: false }; };
+  /* a program that is not needed at the opening: the browser builds it aside, and it is taken over when it is ready */
+  const aside = gl.getExtension('KHR_parallel_shader_compile'), later = async n => { if (prog[n]) return; let o, parts;
+    await put(() => { const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }; o = gl.createProgram(); parts = [sh(gl.VERTEX_SHADER, VS), sh(gl.FRAGMENT_SHADER, HEAD + LATER[n])]; for (const x of parts) gl.attachShader(o, x); gl.bindAttribLocation(o, 0, 'p'); gl.linkProgram(o); });
+    if (aside) for (let i = 0; i < 400 && !lost && !gl.getProgramParameter(o, aside.COMPLETION_STATUS_KHR); i++) await new Promise(r => setTimeout(r, 25));
+    await put(() => { if (!gl.getProgramParameter(o, gl.LINK_STATUS)) throw new Error('room ' + n + ': ' + parts.map(x => gl.getShaderInfoLog(x)).join(' ') + gl.getProgramInfoLog(o)); prog[n] = known(o); }); };
   const soft = window.__soft(gl, false, () => { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); });
   const init = () => { soft.reset(); for (const k in prog) delete prog[k]; buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); for (const n in FS) compile(n); };
   init();
@@ -134,6 +172,8 @@ window.Room = (canvas, base) => {
     /* what one courtyard costs this graphics chip at full size, in ms: drawn out of sight, a few times over */
     price() { if (!self.courtly) return 0; const w = canvas.width >> 1, h = canvas.height >> 1, f = gl.createFramebuffer(), t = gl.createRenderbuffer(), px = new Uint8Array(4), s = { map: [0, 0, 1, 1], lit: [1, 1, 1, 1] }, run = (a, b, n) => { const t0 = performance.now(); for (let i = 0; i < n; i++) yard(s, a, b); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return (performance.now() - t0) / n; };
       gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.bindRenderbuffer(gl.RENDERBUFFER, t); gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, t); run(w, h, 1); const c = (run(w, h, 6) - run(2, 2, 6)) * 4; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.deleteRenderbuffer(t); changed = true; return c; },
+    /* the gallery's stone and its program, asked for once */
+    async ledge() { if (!self.open) throw 0; await Promise.all([load('stone', `${base}/stone.webp`, { mips: true, aniso: true }), later('hall')]); await put(() => { }); }, get halls() { return !lost && !!prog.hall && has('stone', 'wall-t', 'film'); }, hall,
     walkable: i => self.ready(i) && self.ready(i + 1), full: i => has(`${NAME[i]}-lns`, `${NAME[i]}-lns-m`, `${NAME[i + 1]}-ds`, `${NAME[i + 1]}-ds-m`),
     draw
   };
@@ -170,6 +210,12 @@ window.Room = (canvas, base) => {
   const FLAT = new Float32Array([2, 0, 0, 0, 0, -2, 0, 0, 0, 0, 1, 0, -1, 1, 0, 1]);
   let plainly = null;                                                 /* the grain is only grain: it needs none of the care a slanted wall needs */
   function yard(s, w, h) { if (!self.courtly) return false; changed = false; gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); V.set(FLAT); const p = use('court'); bind(p, 'D', tex['court-d']); bind(p, 'B', tex['court-l']); bind(p, 'M', tex['court-m']); bind(p, 'P', tex['wall-t']); gl.bindSampler(p.units.P, plainly ||= (() => { const s = gl.createSampler(); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.samplerParameteri(s, k, v); return s; })()); gl.uniform4fv(p.u.map, s.map); gl.uniform4fv(p.u.lit, s.lit); rect([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]); gl.bindSampler(p.units.P, null); return true; }
+  /* s: X0, Z1, w, h what the screen shows of the phones' own plane; eye [x, z, how far, from phone to phone]; pool two lamps [x, strength, x, strength]; beam how broad and how high they stand; key where the side light stands, first the phone the lists begin with,
+     ph, g see the shader; room, rim how strongly the room and the metal are lit; fall where the light leaves the stone's front; shine how much the stone mirrors [screens, wall] */
+  function hall(s) { if (lost || !self.halls) return false; changed = false; seed = (seed + 1.618) % 64; soft.begin(Q); gl.disable(gl.BLEND); V.set(FLAT); const p = use('hall'), u = p.u, r = s.room; bind(p, 'S', tex.stone); bind(p, 'P', tex['wall-t']);
+    gl.uniform4f(u.at, s.X0, s.Z1, s.w, s.h); gl.uniform4fv(u.eye, s.eye); gl.uniform4fv(u.pool, s.pool); gl.uniform2fv(u.beam, s.beam); gl.uniform2f(u.set, s.key, s.first); gl.uniform2fv(u.fall, s.fall); gl.uniform2fv(u.shine, s.shine);
+    gl.uniform3f(u.cL, .68 * r, .68 * .49 * r, .68 * .215 * r); gl.uniform3f(u.cK, .5 * r, .3 * r, .17 * r); gl.uniform3f(u.cA, .55 * r, .55 * r, .55 * r); gl.uniform3f(u.cR, s.rim, .64 * s.rim, .36 * s.rim); gl.uniform4fv(u.ph, s.ph); gl.uniform3fv(u.g, s.g);
+    rect([0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]); soft.end(); return true; }
   /* which photographs of a piece belong to this point of the walk: [picture, its cut-out, matrix, cell, light kept in it, how strong, share] */
   function views(i, q, day, lamp, n) {
     const N = NAME[i], one = [0, 0, 1, 1], R = info.view[N + '_rest'].m[0], Dk = info.tex[N + '-d'].k, Lk = info.tex[N + '-ln'].k, low = .045 * n, rest = { D: [tex[N + '-d'], tex[N + '-m'], R, one, Dk], L: [tex[N + '-ln'], tex[N + '-m'], R, one, Lk] };
