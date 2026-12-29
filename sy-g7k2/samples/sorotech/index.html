@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تصور موقع: سوروتك للطاقة الشمسية، حلب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05060c">
+<link rel="preload" href="fonts/handjet-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/sun-1300.webp 1300w, img/sun-2600.webp 2600w" imagesizes="(max-width:900px) and (orientation:portrait) 250vw, 118vw" fetchpriority="high">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">تصور من <a href="https://ringwork.co/sy" target="_blank" rel="noopener">رينغ وورك</a> لسوروتك، ليس الموقع الرسمي</p>
+<header class="top" id="hd">
+  <a class="brand" href="#top"><b>سوروتك</b><span dir="ltr">SOROTECH</span></a>
+  <nav aria-label="أقسام الصفحة"><a href="#calc">احسب منظومتك</a><a href="#box">البطارية</a><a href="#points">نقاط البيع</a><a href="#visit">العنوان</a></nav>
+  <a class="btn sm" href="https://wa.me/963966299727" target="_blank" rel="noopener">واتساب</a>
+</header>
+<main id="top">
+  <section class="sky" id="sky" aria-label="ضو الشمس من الشمس لسطحك، ومن السطح للبطارية">
+    <div class="stick">
+      <canvas id="stars" aria-hidden="true"></canvas>
+      <img class="ball" id="earth" src="img/earth-1900.webp" srcset="img/earth-900.webp 900w, img/earth-1900.webp 1900w" sizes="(max-width:900px) and (orientation:portrait) 210vw, 150vh" decoding="async" loading="lazy" fetchpriority="low" alt="">
+      <img class="ball" id="mercury" src="img/mercury-1200.webp" srcset="img/mercury-640.webp 640w, img/mercury-1200.webp 1200w" sizes="(max-width:900px) and (orientation:portrait) 100vw, 80vh" decoding="async" loading="lazy" fetchpriority="low" alt="">
+      <img class="ball" id="venus" src="img/venus-1200.webp" srcset="img/venus-640.webp 640w, img/venus-1200.webp 1200w" sizes="(max-width:900px) and (orientation:portrait) 100vw, 80vh" decoding="async" loading="lazy" fetchpriority="low" alt="">
+      <div class="sunbox" id="sun"><i></i><img src="img/sun-2600.webp" srcset="img/sun-1300.webp 1300w, img/sun-2600.webp 2600w" sizes="(max-width:900px) and (orientation:portrait) 250vw, 118vw" fetchpriority="high" decoding="async" alt=""></div>
+      <div class="roofs" id="roofs"><div class="city" id="city"><picture class="far" id="far"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/city-p.webp"><img src="img/city-l.webp" width="2000" height="1333" decoding="async" loading="lazy" fetchpriority="low" alt="حلب من فوق وقت الشروق، سطوح لآخر الأفق"></picture><div class="nr"><picture class="rf" id="rf-rise"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/roofs-rise-p.webp"><img src="img/roofs-rise-l.webp" width="2100" height="1177" decoding="async" loading="lazy" fetchpriority="low" alt="بيوت بحلب وألواح شمسية على سطوحها، وقت الشروق"></picture><picture class="rf" id="rf-noon"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/roofs-noon-p.webp"><img src="img/roofs-noon-l.webp" width="2100" height="1177" decoding="async" loading="lazy" fetchpriority="low" alt="السطوح نفسها الظهر"></picture><picture class="rf" id="rf-set"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/roofs-set-p.webp"><img src="img/roofs-set-l.webp" width="2100" height="1177" decoding="async" loading="lazy" fetchpriority="low" alt="السطوح نفسها وقت الغروب"></picture><picture class="rf" id="rf-night"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/roofs-night-p.webp"><img src="img/roofs-night-l.webp" width="2100" height="1177" decoding="async" loading="lazy" fetchpriority="low" alt="السطوح نفسها بالليل والكهربا مقطوعة"></picture></div><picture class="lit" id="lit"><source media="(max-width:900px) and (orientation:portrait)" srcset="img/lit-p.webp"><img src="img/lit-l.webp" width="860" height="560" decoding="async" loading="lazy" fetchpriority="low" alt="بيت واحد ضاوي بين البيوت المعتمة"></picture><i class="gl" id="gl-a" aria-hidden="true"><b></b></i><i class="gl" id="gl-b" aria-hidden="true"><b></b></i></div><i class="dim" id="dim"></i></div>
+      <div class="clouds" id="clouds" aria-hidden="true"><img src="img/cloud-1.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="img/cloud-2.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="img/cloud-1.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="img/cloud-2.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="img/cloud-1.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""><img src="img/cloud-2.webp" width="1000" height="585" loading="lazy" fetchpriority="low" decoding="async" alt=""></div>
+      <i class="white" id="white"></i>
+      <div class="first" id="first">
+        <p class="big499" aria-hidden="true">499</p>
+        <p class="cap">ثانية من الشمس لسطحك</p>
+        <h1>بطاريات ليثيوم مجمعة بمعملنا بحلب، مع الإنفرتر والألواح والتركيب.</h1>
+        <div class="cta"><a class="btn xl" href="#calc">احسب منظومتك</a><a class="btn xl gh" href="https://wa.me/963966299727" target="_blank" rel="noopener">واتساب <span class="num">0966 299 727</span></a></div>
+      </div>
+      <p class="count" id="count" aria-hidden="true"><b id="sec">0</b><span>ثانية</span></p>
+      <p class="who" data-w="0"><b>عطارد</b><span>58 مليون كيلومتر عن الشمس</span></p>
+      <p class="who" data-w="1"><b>الزهرة</b><span>108 مليون كيلومتر</span></p>
+      <p class="who" data-w="2"><b>الأرض</b><span>150 مليون كيلومتر، والضو وصل</span></p>
+      <div class="dial" id="dial"><svg viewBox="-100 -100 200 200" preserveAspectRatio="none" aria-hidden="true"><ellipse rx="99" ry="99" pathLength="1"/><ellipse class="go" id="arc" rx="99" ry="99" pathLength="1"/></svg><i class="tick" style="--x:0;--y:50">6</i><i class="tick" style="--x:50;--y:0">12</i><i class="tick" style="--x:100;--y:50">6</i><button type="button" id="orb" aria-label="حرك الشمس"></button></div>
+      <p class="clock" id="clock" aria-hidden="true"><b id="hr">6:30</b><span id="ap">الصبح</span></p>
+      <div class="tale" data-t="0"><h2>وصل الضو لسطحك</h2><p>من هون الشغل علينا.</p></div>
+      <div class="tale" data-t="1"><h2>الألواح بتشغل البيت</h2><p>والزايد بيعبي البطارية.</p></div>
+      <div class="tale" data-t="2"><h2>غابت الشمس</h2><p>البطارية بتستلم.</p></div>
+      <div class="tale" data-t="3"><h2>الحارة معتمة، وبيتك ضاوي</h2><p><a class="btn xl" href="#calc">احسب منظومتك</a></p></div>
+      <dl class="gauge" id="gauge"><div class="cells" id="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><dt>البطارية</dt><dd><b id="soc">35</b>%</dd></div><div><dt>الألواح عم تعطي</dt><dd><b id="pw">0.2</b> كيلو واط</dd></div><p class="ex">مثال: إنفرتر 5 كيلو واط وبطارية 10 كيلو واط ساعي.</p></dl>
+    </div>
+  </section>
+
+  <section class="open" id="box">
+    <div class="stick">
+      <div class="lay" id="lay"><img class="l-base" src="img/battery-base-1300.webp" srcset="img/battery-base-720.webp 720w, img/battery-base-1300.webp 1300w" sizes="(max-width:900px) and (orientation:portrait) 84vw, 74vh" width="1300" height="1566" loading="lazy" decoding="async" alt="بطارية ليثيوم مفتوحة: الغطا، لوحة الحماية، الخلايا، والصندوق"><img class="l-pcb" id="l-pcb" src="img/battery-pcb-1300.webp" srcset="img/battery-pcb-720.webp 720w, img/battery-pcb-1300.webp 1300w" sizes="(max-width:900px) and (orientation:portrait) 84vw, 74vh" width="1300" height="1566" loading="lazy" decoding="async" alt=""><img class="l-lid" id="l-lid" src="img/battery-lid-1300.webp" srcset="img/battery-lid-720.webp 720w, img/battery-lid-1300.webp 1300w" sizes="(max-width:900px) and (orientation:portrait) 84vw, 74vh" width="1300" height="1566" loading="lazy" decoding="async" alt=""></div>
+      <div class="in" data-n="0"><h2>شو جوا البطارية؟</h2><p>هاد الصندوق بيشيل كهربا الليل. كمل نزول وافتحه.</p></div>
+      <div class="in" data-n="1"><h2>خلايا ليثيوم</h2><p>هون بتتخزن كهربا النهار.</p></div>
+      <div class="in" data-n="2"><h2>لوحة حماية BMS</h2><p>بتوقف الشحن أو التفريغ قبل ما تنأذى الخلايا.</p></div>
+      <div class="in" data-n="3"><h2>من معملنا بالعرقوب</h2><p>منجمعها بحلب، والكفالة من المصنع نفسه.</p><a class="btn xl" id="box-wa" href="https://wa.me/963966299727" target="_blank" rel="noopener">اسأل عن السعات والأسعار</a></div>
+    </div>
+  </section>
+
+  <section class="calc" id="calc">
+    <div class="wrap">
+      <div class="head"><h2>شو بدك يشتغل ببيتك؟</h2><p>زيد أو نقص، والنتيجة بتطلع مباشرة.</p></div>
+      <div class="cols">
+        <div class="left"><ul id="loads"></ul>
+          <label class="night" for="c-night"><span>كم ساعة بدك البطارية تحمل بالليل؟</span><b><span class="num" id="n-v">10</span> ساعات</b><input type="range" id="c-night" name="c-night" min="4" max="14" step="1" value="10"></label></div>
+        <div class="res" id="res" aria-live="polite">
+          <dl><div><dt>إنفرتر</dt><dd><b class="num" id="r-inv"></b><i>كيلو واط</i></dd></div><div><dt>بطارية</dt><dd><b class="num" id="r-bat"></b><i>كيلو واط ساعي</i></dd></div><div><dt>ألواح 585 واط</dt><dd><b class="num" id="r-pan"></b></dd></div></dl>
+          <div class="draw" aria-hidden="true"><div id="d-pan"></div><div id="d-bat"></div></div>
+          <a class="btn big yel" id="r-wa" href="https://wa.me/963966299727" target="_blank" rel="noopener">ابعت النتيجة وخود سعرها</a>
+          <p class="fine">حساب تقريبي: 5 ساعات شمس باليوم، و25% ضياع. بالشتي الإنتاج أقل. الفني بيأكد الأرقام بعد ما يشوف البيت.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kit" id="kit">
+    <div class="wrap">
+      <h2>ومعها باقي المنظومة</h2>
+      <ul>
+        <li><div><h3>الإنفرتر</h3><p>بيحول كهربا الألواح والبطارية لـ 220 فولت، وبيقرر لحاله من وين يسحب.</p></div><img src="img/inverter-860.webp" srcset="img/inverter-480.webp 480w, img/inverter-860.webp 860w" sizes="(max-width:700px) 60vw, 26vw" width="860" height="1711" loading="lazy" decoding="async" alt="إنفرتر جداري بشاشة"></li>
+        <li><div><h3>الألواح الشمسية</h3><p>بتولد الكهربا من الشمس. عددها حسب صرفك ومساحة السطح.</p></div><img src="img/panel-860.webp" srcset="img/panel-480.webp 480w, img/panel-860.webp 860w" sizes="(max-width:700px) 60vw, 26vw" width="860" height="828" loading="lazy" decoding="async" alt="لوحين شمسيين"></li>
+        <li class="photo"><img src="img/roof-1800.webp" srcset="img/roof-900.webp 900w, img/roof-1800.webp 1800w" sizes="(max-width:700px) 94vw, 62vw" width="1800" height="1080" loading="lazy" decoding="async" alt="فني عم يركب لوح شمسي على السطح"><div><h3>التصميم والتركيب</h3><p>منصمم المنظومة حسب صرفك، منركبها، ومنسلمك ياها شغالة. وبعدها في دعم فني.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="points" id="points">
+    <div class="wrap">
+      <h2>أقرب نقطة بيع إلك</h2>
+      <ul>
+        <li><b>حلب، الشركة</b><span>شارع القوتلي، زاوية سينما الحمراء</span><a class="num" href="tel:+963966299727">0966 299 727</a></li>
+        <li><b>حلب، المعمل</b><span>العرقوب، المنطقة الصناعية</span><a class="num" href="tel:+963993364793">0993 364 793</a></li>
+        <li><b>دمشق</b><span>المزرعة، شارع الشلال</span><a class="num" href="tel:+963997160041">0997 160 041</a></li>
+        <li><b>ريف دمشق</b><span>المليحة</span><a class="num" href="tel:+963997160041">0997 160 041</a></li>
+        <li><b>اللاذقية</b><span>شركة 12 فولت، المشروع السابع</span><a class="num" href="tel:+963934878101">0934 878 101</a></li>
+        <li><b>طرطوس</b><span>طارق درويش، العريض</span><a class="num" href="tel:+963992011915">0992 011 915</a></li>
+        <li><b>جبلة</b><span>البيت الهندسي</span><a class="num" href="tel:+963935487350">0935 487 350</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="map"><div class="mi"><img src="img/map-1800.webp" srcset="img/map-1000.webp 1000w, img/map-1800.webp 1800w, img/map-2400.webp 2400w" sizes="(max-width:900px) 130vw, 100vw" width="1800" height="1350" loading="lazy" decoding="async" alt="خريطة شارع القوتلي في حلب">
+      <span class="lb" style="left:32.5%;top:54%">شارع القوتلي</span><span class="lb" style="left:58%;top:60%">شارع الخندق</span><span class="lb" style="left:49%;top:37%">شارع التلل</span><span class="lb" style="left:21.5%;top:85.5%">المتحف الوطني</span><span class="lb" style="left:50.5%;top:71%">فندق شيراتون</span><span class="lb" style="left:75.5%;top:42.5%">الجديدة</span>
+      <span class="pin"><b>سوروتك</b></span></div></div>
+    <div class="info">
+      <h2>الشركة بشارع القوتلي، زاوية سينما الحمراء</h2>
+      <div class="cta"><a class="btn big" href="https://www.google.com/maps/search/?api=1&amp;query=36.2061231,37.1521073&amp;query_place_id=ChIJBQc6YwD5LxURnSfgvEMHh80" target="_blank" rel="noopener">افتح الموقع بخرائط غوغل</a><a class="btn big white" href="tel:+963966299727">اتصل بالشركة</a></div>
+      <p class="credit">الخريطة مرسومة من بيانات <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمي OpenStreetMap</a></p>
+    </div>
+  </section>
+</main>
+<footer><p class="line">شمس النهار سراج الليل.</p><p class="fine">البطارية والإنفرتر والألواح مجسمات توضيحية من عملنا، وبتتبدل بصور منتجات الشركة. سطوح حلب من تصوير <bdi>Khaled Damlakhi</bdi> على <a href="https://www.pexels.com/photo/34642771/" target="_blank" rel="noopener">Pexels</a>، والإضاءة تعديل منا. صورة التركيب من تصوير <bdi>Bill Mead</bdi> على <a href="https://unsplash.com/license" target="_blank" rel="noopener">Unsplash</a>. خرائط الكواكب من <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a> برخصة <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>، معدلة، وأحجامها مو على المقياس. تصميم وتنفيذ <a href="https://ringwork.co/sy" target="_blank" rel="noopener">رينغ وورك</a>.</p></footer>
+<script type="module" src="main.js"></script>
+
+</body>
+</html>
