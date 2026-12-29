@@ -14,7 +14,8 @@ html{background:var(--night);color-scheme:dark;overscroll-behavior-y:none;-webki
 p{text-wrap:pretty}
 body{font:400 18px/1.75 var(--text);color:var(--cream);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:4px}
+/* the gold ring is for the keyboard alone (.keys, set in stage.js): Safari would also draw it after a touch, and leave it on the next pages */
+:focus-visible{outline:0}.keys :focus-visible{outline:2px solid var(--brass);outline-offset:4px;border-radius:4px}
 main{position:relative;z-index:2}
 section[data-scene]{position:relative}
 .pin{position:fixed;inset:0 0 auto;height:100vh;height:100svh;overflow:clip;pointer-events:none}.pin [data-st=in]{pointer-events:auto}
@@ -155,7 +156,7 @@ form :is(input,textarea):focus{outline:0;border-color:var(--brass)}
 form .first{font-size:19px}form .first input{font-size:clamp(26px,2.6vw,38px);font-weight:700}
 fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}legend{font-size:17px;margin-bottom:10px;padding:0}
 .chip{display:block;cursor:pointer}.chip input{position:absolute;opacity:0}.chip span{display:flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid rgba(251,240,223,.4);border-radius:3px;transition:.25s}
-.chip input:checked+span{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:700}.chip input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
+.chip input:checked+span{background:var(--brass);border-color:var(--brass);color:var(--ink);font-weight:700}.keys .chip input:focus-visible+span{outline:2px solid var(--cream);outline-offset:3px}
 form .btn{margin-top:4px;width:fit-content}#note{min-height:1.8em}
 footer{max-width:1320px;margin:14vh auto 0;border-top:1px solid rgba(251,240,223,.2);padding:24px 0 calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:16px}
 footer a{display:inline-flex;min-height:44px;align-items:center}
@@ -330,7 +331,7 @@ html:root:not([data-kind=tall]) :is([data-scene=flat],[data-scene=ring],[data-sc
 :root[lang=en] .nm{font-weight:600;letter-spacing:-.005em}
 .back{position:absolute;background:0 0/100% 100% no-repeat;opacity:0}
 .hit{position:absolute;left:0;top:0;width:var(--ph);height:calc(var(--pt) + var(--py) + var(--pn)*1.6);border-radius:calc(var(--pu)*.152) calc(var(--pu)*.152) 6px 6px;pointer-events:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;outline-offset:6px}
-.hit.on{pointer-events:auto;cursor:pointer}
+.hit.on{pointer-events:auto;cursor:pointer}.hit:not(.on){outline:0!important}
 /* its words: one line above the phones on a wide screen, under them on a phone */
 .t.t4,:root[lang] .t.t4{left:var(--gut);right:var(--gut);width:auto;max-width:none;bottom:auto;text-align:center;--h:40px;--l:17px}
 .t4 .big,:root[lang=ar] .t4 .big{font-size:var(--h);line-height:1.42}:root[lang=en] .t4 .big{font-size:calc(var(--h)*.96);line-height:1.18}

@@ -633,6 +633,8 @@ const SHADERS = (() => {
 
   let like_ = () => go('start');
   /* ---------- page controls ---------- */
+  /* who moves with the keyboard sees where he stands; a finger or a mouse never does */
+  addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.add('keys'); }, true); addEventListener('pointerdown', () => root.classList.remove('keys'), true);
   const menu = $('#menu'), btn = $('#menuBtn'); const setMenu = o => { root.classList.toggle('menu', o); btn.setAttribute('aria-expanded', o); menu.inert = !o; if (o) $('a', menu).focus(); };
   btn.onclick = () => setMenu(!root.classList.contains('menu')); addEventListener('keydown', e => { if (e.key === 'Escape' && root.classList.contains('menu')) { setMenu(false); btn.focus(); } });
   const go = id => { const s = secs.find(x => x.id === id); measure(); hand.go(s ? marks.findIndex(m => m.s === s) : marks.length - 1); };
