@@ -165,7 +165,7 @@ const SHADERS = (() => {
   /* the camera: it leans a little with the hand and steps in with the scroll */
   function camera(h, p, dy = 0, more = 1) {
     if (!h.cam) return;
-    const s = h.s, b = h.box; if (h.view && kind === 'tall') { const [z0, fx_, fy] = h.view, z = z0 * 1.012 * more, x = clamp(W * .5 - b.w * fx_ * z, W - b.w * z, 0), y = clamp(H * .335 - b.h * fy * z, H - b.h * z, 0) + dy * H * .9; h.c = [x, z0 < 1.001 ? mix(b.y, y, 0) - (z - 1) * b.h * .3 + dy * H * .9 : y, b.w * z, b.h * z]; const t = `translate3d(${h.c[0].toFixed(2)}px,${h.c[1].toFixed(2)}px,0) scale(${z.toFixed(5)})`; if (h.last !== t) { h.cam.style.transform = h.last = t; dirty = true; } return; }
+    const s = h.s, b = h.box; if (h.view && kind === 'tall') { const [x, y, z0] = h.view, z = z0 * more; h.c = [x, y + dy * H * .9, b.w * z, b.h * z]; const t = `translate3d(${h.c[0].toFixed(2)}px,${h.c[1].toFixed(2)}px,0) scale(${z.toFixed(5)})`; if (h.last !== t) { h.cam.style.transform = h.last = t; dirty = true; } return; }
     const z = calm ? 1 : (1.012 + s.walk * p) * more, x = b.x + b.w * s.at[0] * (1 - z) - (calm ? 0 : M.x * .0045 * b.w), y = b.y + b.h * s.at[1] * (1 - z) + dy * H - (calm ? 0 : M.y * .003 * b.h); h.c = [x, y, b.w * z, b.h * z];
     const t = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${z.toFixed(5)})`; if (h.last !== t) { h.cam.style.transform = h.last = t; dirty = true; }
   }
@@ -391,6 +391,8 @@ const SHADERS = (() => {
   }
   const yard = secs.find(s => s.id === 'yard');
   const VIEW = [[1.42, .50, .275], [1.55, .90, .205], [1.62, .86, .300], [1.0, .5, .5]];      /* how near, and where to look: the arch, the lit window, the door between its lanterns, the whole court */
+  /* a view, as the place the courtyard's picture then has on the screen: its left, its top, and how large it is. The camera goes from one such place straight to the next, so every stone moves one way only: never down and then up again, as it did when nearness and direction were each followed on their own */
+  const aim = (h, v) => { const b = h.box, z = v[0] * 1.012, x = clamp(W * .5 - b.w * v[1] * z, W - b.w * z, 0), y = clamp(H * .335 - b.h * v[2] * z, H - b.h * z, 0); return [x, v[0] < 1.001 ? b.y - (z - 1) * b.h * .3 : y, z]; };
   const night = $('#night');                                          /* between two places the light dips for a moment, and comes up on the next */
   let sy = scrollY, last = 0, cur = null, busy = false, stage = -1;
   const CREAM = '#f6ecdb', DARK = '#090606', LIVE = ['wheel', 'fay', 'yard', 'chess'], tint = cream => { const v = cream ? CREAM : DARK; if (night.c_ !== v) night.style.background = night.c_ = v; }, inked = v => { if (root.dataset.ink !== v) root.dataset.ink = v; };
@@ -587,8 +589,10 @@ const SHADERS = (() => {
     const lit = (s, first) => { const h = s.shot, p = s === L_.s ? L_.p : first ? 1 : 0;
       if (h.s.two) return;
       if (s.id === 'fay') { if (first) h.read = (h.read || 0) + (u < .1 ? cd : 0); h.eve = calm ? 1 : clamp((h.eve || 0) + (first && h.read > 1.3 ? cd / 2.4 : 0)); h.m = ss(0, 1, h.eve); dim(h.pics[1], h.m); }
-      else if (s.id === 'yard') { const n = first ? c - 8 : 0, e = 1 - Math.exp(-cd * 3.4), here = first || k > .95 && c === 7 && !!b, q = first && !b ? sm(u) : 0, V0 = VIEW[here ? n : 0], V1 = VIEW[Math.min(3, (here ? n : 0) + (first && !b ? 1 : 0))], to = kind === 'tall' ? (here ? V0.map((x, i) => mix(x, V1[i], q)) : [1, .5, .5]) : [1, .5, .5], at = first && !b && u > .42 ? n + 1 : n; h.for_ = here ? (h.for_ || 0) + cd : 0; const g = calm ? 1 : 1 - Math.exp(-cd * (h.for_ > 1.6 ? 14 : 2.6));
-        h.lit = h.lit.map((x, i) => calm ? +(here && i <= at) : clamp(x + (here && i <= at ? cd / 1.05 : -cd / .45))); h.floor = catches(h.lit[3]); h.glow = (h.glow || [0, 0, 0, 0]).map((x, i) => x + ((at === 3 || i === at || kind !== 'tall' ? 1 : .20) - x) * (calm ? 1 : e)); h.view = kind === 'tall' ? (h.view || [1, .5, .5]).map((x, i) => x + (to[i] - x) * g) : null;
+      else if (s.id === 'yard') { const n = first ? c - 8 : 0, e = 1 - Math.exp(-cd * 3.4), here = first || k > .95 && c === 7 && !!b, q = first && !b ? sm(u) : 0, V0 = VIEW[here ? n : 0], V1 = VIEW[Math.min(3, (here ? n : 0) + (first && !b ? 1 : 0))], tall = kind === 'tall', P1 = tall && here ? aim(h, V1) : null, to = tall ? (here ? aim(h, V0).map((x, i) => mix(x, P1[i], q)) : aim(h, VIEW[3])) : null, at = first && !b && u > .42 ? n + 1 : n; h.for_ = here ? (h.for_ || 0) + cd : 0;
+        /* the camera follows in two soft steps, one behind the other: it sets off gently, arrives gently, and cannot go past the place it is going to. Slowly while the court is entered, close to the hand after that */
+        if (!tall) h.view = h.v1 = null; else { const bk = [W, H, h.box.w, h.box.h, h.box.y].join(), g = 1 - Math.exp(-cd * mix(4, 24, ss(.9, 2, h.for_))), near = p => p.every((x, i) => Math.abs(x - to[i]) < (i < 2 ? .02 : 2e-5)); if (calm || h.view && h.bk !== bk) h.view = h.v1 = to; else { const p = h.view || aim(h, VIEW[3]), p1 = h.view && h.v1 || p; h.v1 = p1.map((x, i) => x + (to[i] - x) * g); h.view = p.map((x, i) => x + (h.v1[i] - x) * g); if (near(h.view) && near(h.v1)) h.view = h.v1 = to; } h.bk = bk; }
+        h.lit = h.lit.map((x, i) => calm ? +(here && i <= at) : clamp(x + (here && i <= at ? cd / 1.05 : -cd / .45))); h.floor = catches(h.lit[3]); h.glow = (h.glow || [0, 0, 0, 0]).map((x, i) => x + ((at === 3 || i === at || kind !== 'tall' ? 1 : .20) - x) * (calm ? 1 : e));
         h.burn = h.lit.map((x, i) => (i === 3 ? h.floor : catches(x)) * h.glow[i]); if (!h.gone) h.lamps.forEach((x, i) => dim(x, Math.max(.004, h.burn[i]))); services(at); }
       else if (s.id !== 'letter' && s.id !== 'hall') pose(h, p, cd, first || u > .55); };
     lit(a, true); if (b) lit(b, false); if (!A.s.two) camera(A, a === L_.s ? L_.p : 1, 0); if (B && !B.s.two) camera(B, 0); { const w = A.s.two || !!B && B.s.two, g = hall && (A.id === 'hall' ? 1 : B && B.id === 'hall' && u >= DUSK ? 2 : 0); if (g) gallery(g, C, c, u, cd, real); else { if (hung) unhang(); if (w || !court_) develop(w); } }
@@ -605,7 +609,7 @@ const SHADERS = (() => {
     if (curtain || yard.shot.x_) { const h = yard.shot; if (!curtain) x = 0; if (h.x_ !== x) { h.x_ = x; h.el.style.transform = x ? `translate3d(${x}px,0,0)` : 'none'; h.el.firstElementChild.style.transform = x ? `translate3d(${-x}px,0,0)` : ''; } }
     /* while the visitor rests on the last words before the silk falls, both canvases are already awake behind it, too faint to see: switched on at the first touch, they cost the first moments of the fall */
     const wakes = c === 7 && k <= 0 && !calm && !lost && !!cloth && (owner === 'silk' || !u && hand.rest > .3);
-    { const y = yard.shot, h = A.id === 'yard' ? A : B && B.id === 'yard' ? B : null; if (wakes) { if (!court_) { y.view = kind === 'tall' ? [1, .5, .5] : null; y.burn = null; camera(y, 0); } courtyard(y, .004, 0); } else courtyard(h, h ? (h === A ? op[0] : op[1]) : 0, curtain && h ? x : 0); }
+    { const y = yard.shot, h = A.id === 'yard' ? A : B && B.id === 'yard' ? B : null; if (wakes) { if (!court_) { y.view = y.v1 = kind === 'tall' ? aim(y, VIEW[3]) : null; y.burn = null; camera(y, 0); } courtyard(y, .004, 0); } else courtyard(h, h ? (h === A ? op[0] : op[1]) : 0, curtain && h ? x : 0); }
     if (!gl) return; if (calm) turn = 0; else { speed += ((day && now - liveAt > 1.5 ? .175 : 0) - speed) * (1 - Math.exp(-dt * .9)); turn = (turn + dt * speed) % (Math.PI * 200); }
     /* the moving layer belongs to one place at a time */
     const live = s => s && LIVE.includes(s.id), w = lost || past ? null : curtain ? b : live(a) && op[0] > 0 ? a : live(b) && op[1] > 0 ? b : null;
