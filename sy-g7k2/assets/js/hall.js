@@ -41,13 +41,15 @@ window.Hall = ({ root, R, A, calm, light, clamp, mix, ss, walk, like, back: awak
      A film is fetched whole, a few at a time, the nearest first, and then plays from the visitor's own memory: it never stops half way, and never loads twice. Until it is there, the phone shows its first picture, and the film begins on that same picture.
      No browser may forbid it: a film without sound may start by itself. Where a phone saves its battery it may not; then the end of the visitor's next swipe starts it. If even that is refused, its best moments follow one another as pictures. There is never a button to press */
   const apple = /^Apple/.test(navigator.vendor || ''), line = []; let hold = false, busy = 0, blocked = false, stills = false, live = false, here = 0;
+  /* the three small pictures everything here stands on, the metal of the phones and the stone: they come before any film, and the lamp waits for them */
+  let kit_ = null, laid = false, up = 0; const kit = () => kit_ || (kit_ = Promise.all(['fx/phone-a', 'fx/phone-r', `room/ledge-${tall ? 'p' : 'l'}`].map(f => { const i = new Image(); i.fetchPriority = 'high'; i.src = `${A}/${f}.webp`; return i.decode().catch(() => { }); })).then(() => { laid = true; drawn = ''; awake?.(); }));
   const film = (p, k) => `${A}/films/${p.id}-${k}.mp4`, poster = p => { if (p.img.src) return p.first; p.img.src = `${A}/films/${p.id}.webp`; return p.first = p.img.decode().then(() => p.img.classList.add('in'), () => { }); };
   const attach = (p, src) => { if (p.v.src === src) return; p.v.src = src; p.v.preload = 'auto'; p.v.load(); };
   const start = p => { if (!p.v.src || !p.v.paused || document.hidden || calm || stills) return; const q = p.v.play(); if (q) q.then(() => { blocked = false; }, e => { if (e && e.name === 'NotAllowedError') blocked = true; }); };
   const stop = p => { if (!p.v.paused) p.v.pause(); };
   async function bring(p) { const k = light() ? 's' : apple ? 'a' : 'h'; for (const q of k === 'h' ? ['h', 's'] : [k, 'h']) try { const r = await fetch(film(p, q)); if (!r.ok) throw 0; const b = await r.blob(); p.src = URL.createObjectURL(b.type.startsWith('video') ? b : new Blob([b], { type: 'video/mp4' })); p.far = film(p, q); p.film = 2; return; } catch { } p.film = 0; p.lost = (p.lost || 0) + 1; }
   const run = () => { while (!hold && busy < (light() ? 1 : 2) && line.length) { const p = line.shift(); if (p.film) continue; p.film = 1; busy++; bring(p).then(() => { busy--; run(); }); } };
-  const want = list => { if (navigator.connection?.saveData || calm) return; line.length = 0; for (const p of list) if (!p.film && !(p.lost > 2)) line.push(p); run(); };
+  const want = list => { if (navigator.connection?.saveData || calm) return; line.length = 0; for (const p of list) if (!p.film && !(p.lost > 2)) line.push(p); kit().then(run); };
   for (const p of PH) { const v = p.v; v.addEventListener('playing', () => { p.moves = true; e_(p); }); v.addEventListener('error', () => { if (p.src && v.src === p.src && p.far) { p.src = new URL(p.far, location.href).href; attach(p, p.src); if (p.plays) start(p); } }); }      /* a browser that will not play a film out of its memory gets it from its address */
   const e_ = p => { if (p.moves && !p.shown) { const f = () => { p.shown = true; p.e.classList.add('run'); }; p.v.requestVideoFrameCallback ? p.v.requestVideoFrameCallback(f) : setTimeout(f, 60); } };
   /* a touch that ends is a wish the browser accepts */
@@ -65,7 +67,8 @@ window.Hall = ({ root, R, A, calm, light, clamp, mix, ss, walk, like, back: awak
   function show(o) {
     const { now, dt } = o, v = clamp(o.v, 0, rows - 1), r0 = Math.min(Math.floor(v + 1e-4), rows - 1), f = v - r0 < 1e-3 ? 0 : v - r0, r1 = Math.min(rows - 1, r0 + 1), t = walk(f), come = o.come, go = o.go, gone = 1 - (o.dark || 0), at = f > .5 ? r1 : r0;
     const x = mix(stops[r0], stops[r1], t) - .34 * (1 - ss(0, 1, come)) + .26 * ss(0, 1, go), rest = f === 0 && come >= 1 && go <= 0;
-    const room = ss(.36, 1, come) * (1 - ss(.05, .42, go)) * gone, rim = ss(0, .10, come) * mix(1.45, 1, ss(.45, 1, come)) * (1 - ss(.10, .46, go)) * gone, screens = ss(.60, .94, come) * (1 - ss(0, .34, go)) * gone;
+    if (!live) { up = +laid; kit(); } else if (laid && up < 1) up = calm ? 1 : Math.min(1, up + dt / .7); const lamps = ss(0, 1, up) * gone; if (row.up_ !== up) { row.up_ = up; row.style.opacity = up < 1 ? ss(0, 1, up).toFixed(3) : ''; }
+    const room = ss(.36, 1, come) * (1 - ss(.05, .42, go)) * lamps, rim = ss(0, .10, come) * mix(1.45, 1, ss(.45, 1, come)) * (1 - ss(.10, .46, go)) * lamps, screens = ss(.60, .94, come) * (1 - ss(0, .34, go)) * lamps;
     if (at !== here || !live) { here = at; plan(); } live = true;
     /* the lamp of the stop he leaves goes down while the next one comes up */
     const k0 = mix(1, .10, ss(.05, .95, t)), k1 = r1 === r0 ? 0 : mix(.10, 1, ss(.05, .95, t)), reach = per * P / 2 + (tall ? .55 : .75), lamp = px => { const q = (r, k) => k * (1 - ss(reach - .5, reach + .9, Math.abs(px - stops[r]))); return Math.min(1, q(r0, k0) + (r1 === r0 ? 0 : q(r1, k1))); };
@@ -77,13 +80,13 @@ window.Hall = ({ root, R, A, calm, light, clamp, mix, ss, walk, like, back: awak
         /* a screen wakes when its phone has come into the picture, one after the other */
         if (!p.awake && seen && screens > .9 && Math.abs(d) < half - BW * .2 && (calm || wakes > (tall ? .42 : .34))) { p.awake = true; wakes = 0; } if (p.awake) p.on = calm ? 1 : Math.min(1, p.on + dt / .75); const on = ss(0, 1, p.on) * screens; glow(p, g9, k * 9, on);
         if (seen) { const tx = W / 2 + d * s - wide / 2, key = `${tx.toFixed(2)},${floor}`; if (p.key !== key) { p.key = key; p.e.style.transform = `translate3d(${tx.toFixed(2)}px,${(floor - TOP * s).toFixed(2)}px,0)`; p.gl.style.transform = `translate3d(${(-d * 17 - (o.lean ? o.lean[0] * 60 : 0)).toFixed(1)}%,0,0)`; }
-          put(p.fr[0], 'o0', ss(0, .16, come) * (1 - ss(.30, .5, go)) * gone); put(p.fr[1], 'o1', R_); put(p.fr[2], 'o2', L_); if (climbing) { const c_ = c.toFixed(3); if (p.c_ !== c_) p.e.style.setProperty('--c', p.c_ = c_); } put(p.lum, 'o3', on); put(p.gl, 'o5', room * l); put(p.nm, 'o4', room * (.25 + .75 * l) * ss(.2, 1, p.on)); }
+          put(p.fr[0], 'o0', ss(0, .16, come) * (1 - ss(.30, .5, go)) * lamps); put(p.fr[1], 'o1', R_); put(p.fr[2], 'o2', L_); if (climbing) { const c_ = c.toFixed(3); if (p.c_ !== c_) p.e.style.setProperty('--c', p.c_ = c_); } put(p.lum, 'o3', on); put(p.gl, 'o5', room * l); put(p.nm, 'o4', room * (.25 + .75 * l) * ss(.2, 1, p.on)); }
         lit += on > 0 ? on.toFixed(2) : '-'; } else if (seen) p.e.style.display = 'none', p.seen = false;
       /* a film starts when the hand has come to rest beside it, and goes on until its phone is out of the picture */
       if (near && p.film === 2 && (seen || rest)) attach(p, p.src); const plays = seen && p.on > .02 && screens > .02; if (plays && !p.plays && (rested > .10 + .16 * (p.i - first(here)) || calm)) p.plays = true; else if (!plays && p.plays) { p.plays = false; stop(p); } if (p.plays && p.v.src && p.v.paused && !blocked && now - (p.tried || -9) > .8) { p.tried = now; start(p); }
       if (stills && p.st && seen && p.on > .5) { const q = Math.floor((now + p.i * .8) / 2.6) % 6; if (q !== p.at) { p.at = q; const [m, w] = p.st; if (p.top = !p.top) { m.style.backgroundPositionX = q * 20 + '%'; m.style.opacity = 1; } else { w.style.backgroundPositionX = q * 20 + '%'; m.style.opacity = 0; } } }
     }
-    hits(rest && rested > .12);
+    hits(rest && rested > .12 && up > .9);
     /* the wall and the stone: drawn again when something moves, and about twelve times a second while the films throw their light on the stone */
     if (!R || !R.halls) { back(room); return false; } if (still_) put(still_, 'o', 0); const lean = o.lean || [0, 0], key = [x, room, rim, k0, k1, lean[0], lean[1], W, H, s, R.canvas.width].map(q => Math.round(q * 4000)).join() + lit, plays = PH.some(p => p.plays && p.shown) && !stills; if (key !== drawn) still = 0; else if (R.dirty) still = 0; else if (plays && now - tick > .083) { } else if (++still > COPIES) return true;
     const lampK = tall ? .92 : .77; drawn = key; tick = now; R.hall({ X0: x - half, Z1: floor / s, w: W / s, h: H / s, eye: [x + lean[0], eye[0] + lean[1], eye[1], P], pool: [stops[r0], k0 * lampK, stops[r1], r1 === r0 ? 0 : k1 * lampK], beam: tall ? [1.0, -.05] : [Math.max(1, per * P / 3.65), -1.0], key: x, first: j0, ph, g: g9, room, rim: Math.min(1, rim), fall: tall ? [-.22, -1.02] : [-.12, -1.10], shine: tall ? [.105, .11] : [.125, .19] }); return true;
@@ -145,7 +148,7 @@ window.Hall = ({ root, R, A, calm, light, clamp, mix, ss, walk, like, back: awak
   if (hover && !calm) for (const p of PH) { p.a.addEventListener('pointerenter', () => { p.h = 1; drawn = ''; p.e.classList.add('near'); }); p.a.addEventListener('pointerleave', () => { p.h = 0; drawn = ''; p.e.classList.remove('near'); }); }
 
   return { n, PH, layout, show, leave, group, visit, bye, get visiting() { return box.open; }, sec, shot, get rows() { return rows; }, get per() { return per; }, get here() { return here; }, get geo() { return { W, H, s, P, per, rows, floor, wide, stops, tall }; }, first,
-    /* getting it: the stone and its light, the first pictures, then the first films */
-    ledge: () => Promise.all([R && !R.off ? R.ledge().catch(() => { }) : 0, ...group(here).map(poster)]), films: () => { want(group(here)); return Promise.race([new Promise(y => { const i = setInterval(() => { if (group(here).every(p => p.film === 2 || p.lost > 2) || !line.length && !busy) { clearInterval(i); y(); } }, 120); }), new Promise(y => setTimeout(y, 9000))]); },
+    /* getting it: the small pictures first and alone, the stone and its light, the first pictures, then the first films */
+    kit, ledge: () => Promise.all([kit(), R && !R.off ? R.ledge().catch(() => { }) : 0, ...group(here).map(poster)]), films: () => { want(group(here)); return Promise.race([new Promise(y => { const i = setInterval(() => { if (group(here).every(p => p.film === 2 || p.lost > 2) || !line.length && !busy) { clearInterval(i); y(); } }, 120); }), new Promise(y => setTimeout(y, 9000))]); },
     pause: () => PH.forEach(stop), resume: () => { for (const p of PH) if (p.plays) start(p); }, get state() { return { blocked, stills, live, here, films: PH.map(p => [p.id, p.film, p.plays, p.shown, +p.v.currentTime.toFixed(2)]) }; }, pictures, again: () => { drawn = ''; } };
 };
